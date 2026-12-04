@@ -31,6 +31,7 @@ import { gardenPalette } from './invitation/garden-stationery';
 import { HortensiaCover, hortensiaPalette } from './invitation/hortensia-stationery';
 import { CatatanCover } from './invitation/catatan-kita';
 import { SepucukCover } from './invitation/sepucuk-cerita';
+import { FrekuensiCover } from './invitation/satu-frekuensi';
 
 // Miniatur sampul template (statis, ringan) untuk kartu katalog. Memakai motif desain: ornamen sudut,
 // pola latar, dan font judul yang sama dengan undangan sungguhan.
@@ -64,6 +65,10 @@ export function TemplateThumb({
   seed?: string;
 }) {
   const liveCultural = usesLiveCulturalThumbnail(artwork?.designId, theme);
+  if ((theme.motif ?? theme.preset) === 'satu-frekuensi') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos }, photos);
+    return <div className={`relative h-full w-full ${className}`}><FrekuensiCover thumbnail decorative animated={false} photo={demo.cover} photos={[demo.gallery1, demo.gallery2, demo.gallery3, demo.gallery4].filter(Boolean)} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;
+  }
   if ((theme.motif ?? theme.preset) === 'sepucuk-cerita') {
     const demo = resolveTemplateSamplePhotos({ theme, samplePhotos }, photos);
     return <div className={`relative h-full w-full ${className}`}><SepucukCover thumbnail decorative animated={false} photo={demo.cover} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;

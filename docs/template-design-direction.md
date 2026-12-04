@@ -53,3 +53,7 @@ Pada 3 Desember 2026 pengguna menyukai rancangan Catatan Kita dan awalnya memint
 ## Sepucuk Cerita — rancangan kedua
 
 Pada 4 Desember 2026 pengguna meminta penerapan rancangan kedua dengan pencocokan ke preview. Identitas: foto penuh, surat ivory dalam amplop sage, cap pos terracotta, serif italic dan handwritten tipis, halaman mempelai bergaya korespondensi, kartu acara dan penutup berlipat. Desain ini mempunyai komposisi sendiri, bukan mengganti warna scrapbook Catatan Kita. Board: `artwork-handoff/basic/sepucuk-cerita/review-v1.png`; detail aset/prompt: `artwork-handoff/basic/sepucuk-cerita/ENGINEER-HANDOFF.md`. Target fidelity tinggi, tanpa klaim kesamaan piksel yang tidak terverifikasi; foto dan teks customer tetap dinamis.
+
+## Satu Frekuensi — rancangan ketiga
+
+Pada 4 Desember 2026 Sepucuk Cerita disetujui dan di-push ke development (`823d6b7`), lalu pengguna meminta melanjutkan rancangan ketiga. Nama kerja implementasi: Satu Frekuensi. Identitas board: peach–maroon–butter, dua strip photobooth, serif tebal, profil horizontal, kartu acara ivory di atas maroon, dan caption handwritten. Basic statis Rp20.000; tidak ada animasi atau navigasi bawah. Detail sumber, prompt raster, layering dan QA: `artwork-handoff/basic/satu-frekuensi/ENGINEER-HANDOFF.md`. Foto demo direkonstruksi dengan imagegen; teks dan unggahan customer tetap terpisah.

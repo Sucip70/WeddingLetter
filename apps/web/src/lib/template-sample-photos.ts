@@ -19,6 +19,13 @@ import sepucukCover from '../components/invitation/assets/sepucuk-demo-cover.web
 import sepucukGroom from '../components/invitation/assets/sepucuk-demo-groom.webp';
 import sepucukBride from '../components/invitation/assets/sepucuk-demo-bride.webp';
 import sepucukGallery from '../components/invitation/assets/sepucuk-demo-gallery.webp';
+import frekuensiCover from '../components/invitation/assets/frekuensi-demo-1.webp';
+import frekuensiGroom from '../components/invitation/assets/frekuensi-demo-groom.webp';
+import frekuensiBride from '../components/invitation/assets/frekuensi-demo-bride.webp';
+import frekuensi2 from '../components/invitation/assets/frekuensi-demo-2.webp';
+import frekuensi3 from '../components/invitation/assets/frekuensi-demo-3.webp';
+import frekuensi4 from '../components/invitation/assets/frekuensi-demo-4.webp';
+import frekuensi5 from '../components/invitation/assets/frekuensi-demo-5.webp';
 
 export type TemplateSamplePhotoSlot = 'cover' | 'groom' | 'bride' | 'gallery1' | 'gallery2' | 'gallery3' | 'gallery4';
 export type TemplateSamplePhotos = Partial<Record<TemplateSamplePhotoSlot, string>>;
@@ -44,5 +51,6 @@ export function resolveTemplateSamplePhotos(
 ): Record<string, string> {
   const designId = layout.artwork?.designId ?? layout.theme?.motif ?? layout.theme?.preset;
   const builtIn = designId === 'sepucuk-cerita' ? { cover: sepucukCover.src, groom: sepucukGroom.src, bride: sepucukBride.src, gallery1: sepucukGallery.src, gallery2: '', gallery3: '', gallery4: '' } : designId === 'catatan-kita' ? { cover: catatanCover.src, groom: catatanGroom.src, bride: catatanBride.src, gallery1: catatanMemory.src, gallery2: catatanGroom.src, gallery3: catatanBride.src, gallery4: catatanClosing.src } : SAMPLE_PHOTOS[designId ?? ''] ?? {};
-  return { ...globalPhotos, ...builtIn, ...layout.samplePhotos };
+  const booth = designId === 'satu-frekuensi' ? { cover: frekuensiCover.src, groom: frekuensiGroom.src, bride: frekuensiBride.src, gallery1: frekuensi2.src, gallery2: frekuensi3.src, gallery3: frekuensi4.src, gallery4: frekuensi5.src } : {};
+  return { ...globalPhotos, ...builtIn, ...booth, ...layout.samplePhotos };
 }
