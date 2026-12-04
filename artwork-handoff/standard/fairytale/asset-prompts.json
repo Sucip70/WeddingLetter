@@ -1,0 +1,105 @@
+{
+  "prompts": {
+    "photo": {
+      "mode": "built-in",
+      "prompt": "Use case: photorealistic-natural. ONE wedding photography contact sheet, precisely aligned 2 equal columns and 3 equal rows, six equal square cells, no gutters or borders, portrait 2:3 canvas. Reference is the approved Fairytale invitation board: reconstruct the same fictional adult Indonesian couple consistently, not UI. Groom early thirties wavy dark hair wearing sage-green formal jacket and ivory open-collar shirt; bride late twenties wearing ivory hijab and refined ivory embellished long-sleeve wedding gown. Natural luminous garden dawn/daylight, tiny pale mauve/lilac blossoms and ivory flowers softly out of focus, genuine editorial prewedding photography. No fantasy scenery in photos. Top-left: full couple knees-up standing very close, groom left smiling upward, bride right resting against his shoulder smiling with small baby's-breath bouquet, 15% quiet pale sky headroom, faces in upper third, both fully inside center 80% of square. Top-right: groom solo chest-up smiling looking slightly upward, 12% headroom, garden backdrop. Middle-left: bride solo chest-up smiling gently looking left over shoulder, 12% headroom. Middle-right: couple waist-up laughing toward each other, both complete heads in upper-middle area with generous headroom, wide-crop safe. Bottom-left: couple walking gently through sunlit garden, groom looking back toward bride, natural waist-up, space around both heads. Bottom-right: couple seated close, bride leaning on groom shoulder, both joyful, waist-up with both full heads completely inside central band y20%-65%, usable wide banner crop. Same identities and outfits throughout. Photos only, no words, lettering, price, UI, drawn couple, illustrations, arches, borders, watermark, painted overlays or magical special effects. Anatomically believable hands and realistic skin. Warm luminous soft light, not oversaturated."
+    },
+    "page": {
+      "mode": "built-in",
+      "prompt": "Use case: illustration-story. Production text-free portrait 2:3 raster stationery background for an elegant Indonesian wedding invitation FAIRYTALE. Reference image 1 shows the approved painting style, not a target to copy typography/photos from. Luminous handmade ivory paper #FBF7F0, faint translucent dusty-mauve #B9A9C8 and blush #EEDDD9 watercolor washes at outer margins, refined watercolor/gouache foxgloves, tiny white blossoms and antique moss #51634F stems. A few delicate climbing flowers at upper left and upper right corners. Tall flower stems only inside the extreme outer 7% left and right edges, pale and restrained. The CENTRAL 84% WIDTH from y10% through y91% must be uninterrupted near-ivory paper, no leaves, branches, flowers, paint blotches, bright speckles or objects under live text. Bottommost 9% can show a tiny softly winding garden path among low lilac and ivory flowers, very subtle dawn glow, no tower or building. Airy painted fade edges blend into paper. Flat front-on scan, no perspective/mockup shadows. Absolutely no letters, numbers, text, calligraphy, photographs, people, couple illustrations, frames, UI, large roses, gold curls, cartoon scenery or fantasy game aesthetic. Wedding stationery first. Transparent not needed, fully opaque ivory paper."
+    },
+    "path": {
+      "mode": "built-in",
+      "prompt": "Use case: illustration-story. Text-free production watercolor storybook garden path illustration for Fairytale wedding invitation. Landscape 3:2 composition. Pale winding ivory/sandy garden footpath gently snakes in an S from bottom foreground through middle toward the upper center distance; low delicate lilac foxgloves, tiny white daisies, pale blush blossoms, moss-green stems, a few softly washed gray-lavender stones along BOTH OUTER EDGES. The path itself should remain quiet pale ivory and broad, with calm open areas near left upper third, right middle third and left lower third where dynamic chapter cards will later be overlaid, do not draw cards. Luminous dawn gouache/watercolor on warm ivory paper, softly dissolving at top edge into #FBF7F0, refined romantic stationery not a fantasy game. Inspired by approved reference panel 2 lower garden path. No people, characters, bride, groom, labels, numbers, text, signposts, buildings, towers, moon, gold frames or UI. Background opaque ivory, no hard outer border."
+    },
+    "bridge": {
+      "mode": "built-in",
+      "prompt": "Use case: illustration-story. One text-free watercolor/gouache decorative garden footbridge illustration for Fairytale wedding stationery, landscape 2:1 composition, flat scan on warm luminous ivory paper #FBF7F0. A SMALL refined pale wooden arched FOOTBRIDGE (garden scenery, not a photo frame) crosses a narrow softly flowing stream among pale lilac foxgloves, tiny white daisies, blush flowers, moss-green foliage and a few muted lavender-gray stones, romantic dawn. Painterly gentle detail, elegant light editorial watercolor, not photoreal. The upper 20% gently fades to completely empty near-ivory paper so this can sit BELOW live event information. Bridge stays in lower-middle half and never dominates. No buildings, real venue, palace, castle, people, animals, wedding couple, signs, text, typography, dates, UI, photo frames, gold borders or glitter. No saturated bright flowers. Fully opaque ivory watercolor background, no hard outer edge."
+    },
+    "divider": {
+      "mode": "built-in",
+      "prompt": "Use case: stylized-concept. ONE elegant tiny horizontal botanical divider ornament for Fairytale wedding stationery, isolated on a fully transparent background with genuine alpha. Long slender matte antique-moss/olive ink line #818462, a very small cluster of 5 delicate olive leaves at the center, line extends in graceful gentle curves to both sides. Hand-painted fine watercolor/engraved-ink craftsmanship, restrained and symmetrical enough for a centered wedding divider, refined not curly baroque. Very wide low silhouette about 7:1 ornament ratio, cropped with only modest transparent padding, large enough for clear high-resolution export. No words, letters, numbers, hearts, star, flowers, gold metal, ribbons, thick branches, shadow, paper, frame or background color. Thin quiet strokes. This is a reusable image layer, not a full layout."
+    }
+  },
+  "sources": {
+    "photos": "exec-bf458f0b-17e3-4994-b945-50bebf60815a.png",
+    "page": "exec-a729103c-4f2f-47bb-93f9-c7fad9cfe548.png",
+    "path": "exec-bc673645-c45a-4ae5-8332-6b89e47e1c30.png",
+    "bridge": "exec-40f04ed6-c92c-48f8-a613-b2b6e818d73c.png",
+    "divider": "exec-f560f065-621c-4b7a-a0fc-6d8fe80a44c8.png"
+  },
+  "assets": [
+    {
+      "name": "page",
+      "format": "webp",
+      "mediaType": "image/webp",
+      "width": 1200,
+      "height": 1800,
+      "space": "srgb",
+      "channels": 3,
+      "depth": "uchar",
+      "isProgressive": false,
+      "isPalette": false,
+      "hasProfile": false,
+      "hasAlpha": false,
+      "autoOrient": {
+        "width": 1200,
+        "height": 1800
+      }
+    },
+    {
+      "name": "path",
+      "format": "webp",
+      "mediaType": "image/webp",
+      "width": 1200,
+      "height": 800,
+      "space": "srgb",
+      "channels": 3,
+      "depth": "uchar",
+      "isProgressive": false,
+      "isPalette": false,
+      "hasProfile": false,
+      "hasAlpha": false,
+      "autoOrient": {
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "name": "bridge",
+      "format": "webp",
+      "mediaType": "image/webp",
+      "width": 1200,
+      "height": 600,
+      "space": "srgb",
+      "channels": 3,
+      "depth": "uchar",
+      "isProgressive": false,
+      "isPalette": false,
+      "hasProfile": false,
+      "hasAlpha": false,
+      "autoOrient": {
+        "width": 1200,
+        "height": 600
+      }
+    },
+    {
+      "name": "divider",
+      "format": "webp",
+      "mediaType": "image/webp",
+      "width": 900,
+      "height": 82,
+      "space": "srgb",
+      "channels": 4,
+      "depth": "uchar",
+      "isProgressive": false,
+      "isPalette": false,
+      "hasProfile": false,
+      "hasAlpha": true,
+      "autoOrient": {
+        "width": 900,
+        "height": 82
+      }
+    }
+  ]
+}

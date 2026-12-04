@@ -1,6 +1,6 @@
 # Coffee & Books — implementation review v1
 
-Implemented 4 December 2026 after the approved Standard concept. Starry Night was pushed separately as `be9da0d`; Coffee & Books is not yet pushed. Visual revision only; no immutable database artwork version assigned.
+Implemented 4 December 2026 after the approved Standard concept. Starry Night was pushed separately as `be9da0d`; Coffee & Books was subsequently pushed to development as `5a76389`. Visual revision only; no immutable database artwork version assigned.
 
 ## Design and editable source
 

@@ -59,6 +59,7 @@ export const MOTIFS: Record<string, Motif> = {
   'ruang-temu': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'sans', names: 'sans', body: 'source', copy: { kicker: 'Undangan Pernikahan', open: 'Buka Undangan' } },
   'starry-night': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'serif', names: 'serif', body: 'source', copy: { kicker: 'Undangan Pernikahan', open: 'Buka Undangan' } },
   'coffee-books': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'serif', names: 'serif', body: 'source', copy: { kicker: 'Undangan Pernikahan', open: 'Buka Cerita Kami' } },
+  'fairytale': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'serif', names: 'script', body: 'source', copy: { kicker: 'Undangan Pernikahan', open: 'Buka Undangan' } },
   // Klasik
   rustic: { ...m('twig', 'none', 'polaroid', 'ticket', 'none', ['leaf', 10, 'fall'], 'mid'), skin: 'kraft', heading: 'display' },
   // Floral Romantis: karangan mawar & peony merah muda di sudut/pemisah (ornamen 'romantic'), sudut dibuat besar seperti Buket.
