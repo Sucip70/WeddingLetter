@@ -1,6 +1,6 @@
 # Fairytale — implementation review v1
 
-Implemented 4 December 2026 as Standard design 5 of 6. Coffee & Books was pushed separately as `5a76389`; Fairytale is not yet pushed. Visual revision only; no immutable database artwork version assigned.
+Implemented 4 December 2026 as Standard design 5 of 6. Coffee & Books was pushed separately as `5a76389`; Fairytale was subsequently pushed to development as `715d1d7`. Visual revision only; no immutable database artwork version assigned.
 
 ## Composition and editable source
 

@@ -54,17 +54,19 @@ export function sampleView(layout: Pick<Layout, 'theme' | 'sections' | 'musik'> 
   const starry = (layout.theme.motif ?? layout.theme.preset) === 'starry-night';
   const coffee = (layout.theme.motif ?? layout.theme.preset) === 'coffee-books';
   const fairy = (layout.theme.motif ?? layout.theme.preset) === 'fairytale';
-  const dates = catatan || sepucuk || frekuensi || simpul || ruang || starry || coffee || fairy ? { akad_tanggal: '2026-11-28T10:00', resepsi_tanggal: '2026-11-28T12:00' } : sampleDates();
-  const texts: Record<string, string> = catatan || sepucuk || frekuensi || simpul || ruang || starry || coffee || fairy ? {
+  const senja = (layout.theme.motif ?? layout.theme.preset) === 'taman-senja';
+  const dates = catatan || sepucuk || frekuensi || simpul || ruang || starry || coffee || fairy || senja ? { akad_tanggal: '2026-11-28T10:00', resepsi_tanggal: '2026-11-28T12:00' } : sampleDates();
+  const texts: Record<string, string> = catatan || sepucuk || frekuensi || simpul || ruang || starry || coffee || fairy || senja ? {
     ...SAMPLE_TEXT,
     pria_lengkap: 'Andi Pratama', wanita_lengkap: 'Sinta Maharani',
     pria_ortu: 'Putra Bapak Hendra & Ibu Ratna', wanita_ortu: 'Putri Bapak Agus & Ibu Dewi',
-    cerita: sepucuk ? 'Dari pertemuan sederhana, tumbuh sebuah rasa. Kini kami memilih melanjutkan perjalanan bersama.' : JSON.stringify({ type: 'yearly-story', entries: [{ year: '2022', title: frekuensi || ruang || starry || coffee || fairy ? 'Bertemu' : 'Pertama bertemu', text: '' }, { year: '2026', title: frekuensi || ruang || starry || coffee || fairy ? 'Menikah' : 'Memilih selamanya', text: '' }] }),
+    cerita: sepucuk ? 'Dari pertemuan sederhana, tumbuh sebuah rasa. Kini kami memilih melanjutkan perjalanan bersama.' : JSON.stringify({ type: 'yearly-story', entries: [{ year: '2022', title: frekuensi || ruang || starry || coffee || fairy || senja ? 'Bertemu' : 'Pertama bertemu', text: '' }, { year: '2026', title: frekuensi || ruang || starry || coffee || fairy || senja ? 'Menikah' : 'Memilih selamanya', text: '' }] }),
     kutipan: '', pengantar: sepucuk ? '' : frekuensi ? 'Kehadiran serta doa Anda berarti bagi kami.' : 'Kehadiran dan doa Anda berarti bagi kami.',
   } : SAMPLE_TEXT;
   if (starry) Object.assign(texts, { kutipan: 'Dari sebuah sapa, tumbuh cerita yang ingin kami jaga selamanya.' });
   if (coffee) Object.assign(texts, { kutipan: 'Dari teman bertukar cerita, menjadi tempat pulang yang sama.' });
   if (fairy) Object.assign(texts, { kutipan: 'Dua langkah yang semula berjalan sendiri, perlahan menemukan arah yang sama.' });
+  if (senja) Object.assign(texts, { kutipan: '' });
   if (simpul) Object.assign(texts, {
     cerita: JSON.stringify({ type: 'yearly-story', entries: [
       { year: '2022', title: 'Pertama bertemu', text: 'Sebuah pertemuan sederhana, yang menjadi awal dari banyak cerita baik.' },
@@ -73,6 +75,7 @@ export function sampleView(layout: Pick<Layout, 'theme' | 'sections' | 'musik'> 
     ] }), pengantar: 'Kehadiran dan doa Anda melengkapi hari bahagia kami.',
   });
   if (fairy) texts.cerita = JSON.stringify({ type: 'yearly-story', entries: [{ year: '2022', title: 'Bertemu', text: '' }, { year: '2024', title: 'Bertumbuh', text: '' }, { year: '2026', title: 'Menikah', text: '' }] });
+  if (senja) texts.cerita = JSON.stringify({ type: 'yearly-story', entries: [{ year: '2022', title: 'Sebuah sapa', text: 'Kami mulai berkenalan, dari obrolan sederhana yang ternyata terus berlanjut.' }, { year: '2024', title: 'Bertumbuh bersama', text: 'Saling mendukung, belajar, dan melewati banyak cerita baik, hingga semakin yakin.' }, { year: '2026', title: 'Memilih selamanya', text: 'Dengan keyakinan dan doa, kami memutuskan untuk melangkah bersama dalam ikatan pernikahan.' }] });
   const photos = resolveTemplateSamplePhotos(layout, globalPhotos);
   const data: InvitationViewData['data'] = {};
   for (const section of layout.sections) {
@@ -99,7 +102,7 @@ export function sampleView(layout: Pick<Layout, 'theme' | 'sections' | 'musik'> 
     data[section] = { ...(data[section] ?? {}), [key]: list ? ids : ids[0]! };
   };
   const coverLayouts = layout.coverLayouts ?? [];
-  if (catatan || sepucuk || frekuensi || simpul || ruang || starry || coffee || fairy) put('cover', 'foto', ['cover']);
+  if (catatan || sepucuk || frekuensi || simpul || ruang || starry || coffee || fairy || senja) put('cover', 'foto', ['cover']);
   if (coverLayouts.length > 0 && has('cover', 'tata_letak')) {
     put('cover', 'foto', ['cover']);
     data.cover = { ...(data.cover ?? {}), tata_letak: coverLayout && coverLayouts.includes(coverLayout) ? coverLayout : defaultCoverLayout(coverLayouts, layout.coverDefault) };
