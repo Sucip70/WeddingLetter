@@ -32,12 +32,18 @@ import simpulBride from '../components/invitation/assets/simpul-demo-bride.webp'
 import simpulMemory from '../components/invitation/assets/simpul-demo-memory.webp';
 import ruangCover from '../components/invitation/assets/ruang-demo-cover.webp';
 import starryCover from '../components/invitation/assets/starry-demo-cover.webp';
+import coffeeCover from '../components/invitation/assets/coffee-demo-cover.webp';
 import ruangGroom from '../components/invitation/assets/ruang-demo-groom.webp';
 import starryGroom from '../components/invitation/assets/starry-demo-groom.webp';
+import coffeeGroom from '../components/invitation/assets/coffee-demo-groom.webp';
 import ruangBride from '../components/invitation/assets/ruang-demo-bride.webp';
 import starryBride from '../components/invitation/assets/starry-demo-bride.webp';
+import coffeeBride from '../components/invitation/assets/coffee-demo-bride.webp';
 import ruangMemory from '../components/invitation/assets/ruang-demo-memory.webp';
 import starryMemory from '../components/invitation/assets/starry-demo-memory.webp';
+import coffeeMemory from '../components/invitation/assets/coffee-demo-memory.webp';
+import coffeeClosing from '../components/invitation/assets/coffee-demo-closing.webp';
+import coffeeConversation from '../components/invitation/assets/coffee-demo-conversation.webp';
 
 export type TemplateSamplePhotoSlot = 'cover' | 'groom' | 'bride' | 'gallery1' | 'gallery2' | 'gallery3' | 'gallery4';
 export type TemplateSamplePhotos = Partial<Record<TemplateSamplePhotoSlot, string>>;
@@ -67,5 +73,6 @@ export function resolveTemplateSamplePhotos(
   const simpul: Record<string, string> = designId === 'simpul-bahagia' ? { cover: simpulCover.src, groom: simpulGroom.src, bride: simpulBride.src, gallery1: simpulCover.src, gallery2: simpulGroom.src, gallery3: simpulBride.src, gallery4: simpulMemory.src, gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
   const ruang: Record<string, string> = designId === 'ruang-temu' ? { cover: ruangCover.src, groom: ruangGroom.src, bride: ruangBride.src, gallery1: ruangMemory.src, gallery2: '', gallery3: '', gallery4: '', gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
   const starry: Record<string, string> = designId === 'starry-night' ? { cover: starryCover.src, groom: starryGroom.src, bride: starryBride.src, gallery1: starryMemory.src, gallery2: '', gallery3: '', gallery4: '', gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
-  return { ...globalPhotos, ...builtIn, ...booth, ...simpul, ...ruang, ...starry, ...layout.samplePhotos };
+  const coffee: Record<string, string> = designId === 'coffee-books' ? { cover: coffeeCover.src, groom: coffeeGroom.src, bride: coffeeBride.src, gallery1: coffeeMemory.src, gallery2: coffeeConversation.src, gallery3: coffeeClosing.src, gallery4: '', gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
+  return { ...globalPhotos, ...builtIn, ...booth, ...simpul, ...ruang, ...starry, ...coffee, ...layout.samplePhotos };
 }

@@ -44,7 +44,7 @@ const SEKAR_KERATON_REVIEW_COVERS: CoverKind[] = ['ornamen', 'penuh', 'bingkai',
 
 export function coverLayoutsFor(tier: Tier, motif: string): CoverKind[] {
   if (tier === 'BASIC') return [];
-  if (motif === 'simpul-bahagia' || motif === 'ruang-temu' || motif === 'starry-night') return [...SEKAR_KERATON_REVIEW_COVERS];
+  if (motif === 'simpul-bahagia' || motif === 'ruang-temu' || motif === 'starry-night' || motif === 'coffee-books') return [...SEKAR_KERATON_REVIEW_COVERS];
   if (motif === 'jawa-sekar-keraton') return [...SEKAR_KERATON_REVIEW_COVERS];
   const themed = THEME_BY_DESIGN[motif];
   const special = tier === 'PREMIUM' || (tier === 'STANDARD' && themed && STANDARD_THEME_COVERS.includes(themed)) ? themed : undefined;
