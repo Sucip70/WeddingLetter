@@ -11,6 +11,7 @@ describe('registry desain', () => {
       'sepucuk-cerita',
       'satu-frekuensi',
       'simpul-bahagia',
+      'ruang-temu',
       'rustic', 'floral', 'buket', 'garden', 'lavender', 'hortensia', 'marigold', 'elegant', 'wisteria', 'jawa-sekar-keraton', 'pusako-minang', 'horas-nauli', 'pawiwahan-agung', 'hong-xi', 'noor-e-nikah', 'vivaha-rani',
       'galaksi', 'sihir', 'semi', 'panas', 'gugur', 'salju',
     ]);

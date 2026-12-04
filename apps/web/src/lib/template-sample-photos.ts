@@ -30,6 +30,10 @@ import simpulCover from '../components/invitation/assets/simpul-demo-cover.webp'
 import simpulGroom from '../components/invitation/assets/simpul-demo-groom.webp';
 import simpulBride from '../components/invitation/assets/simpul-demo-bride.webp';
 import simpulMemory from '../components/invitation/assets/simpul-demo-memory.webp';
+import ruangCover from '../components/invitation/assets/ruang-demo-cover.webp';
+import ruangGroom from '../components/invitation/assets/ruang-demo-groom.webp';
+import ruangBride from '../components/invitation/assets/ruang-demo-bride.webp';
+import ruangMemory from '../components/invitation/assets/ruang-demo-memory.webp';
 
 export type TemplateSamplePhotoSlot = 'cover' | 'groom' | 'bride' | 'gallery1' | 'gallery2' | 'gallery3' | 'gallery4';
 export type TemplateSamplePhotos = Partial<Record<TemplateSamplePhotoSlot, string>>;
@@ -57,5 +61,6 @@ export function resolveTemplateSamplePhotos(
   const builtIn = designId === 'sepucuk-cerita' ? { cover: sepucukCover.src, groom: sepucukGroom.src, bride: sepucukBride.src, gallery1: sepucukGallery.src, gallery2: '', gallery3: '', gallery4: '' } : designId === 'catatan-kita' ? { cover: catatanCover.src, groom: catatanGroom.src, bride: catatanBride.src, gallery1: catatanMemory.src, gallery2: catatanGroom.src, gallery3: catatanBride.src, gallery4: catatanClosing.src } : SAMPLE_PHOTOS[designId ?? ''] ?? {};
   const booth = designId === 'satu-frekuensi' ? { cover: frekuensiCover.src, groom: frekuensiGroom.src, bride: frekuensiBride.src, gallery1: frekuensi2.src, gallery2: frekuensi3.src, gallery3: frekuensi4.src, gallery4: frekuensi5.src } : {};
   const simpul: Record<string, string> = designId === 'simpul-bahagia' ? { cover: simpulCover.src, groom: simpulGroom.src, bride: simpulBride.src, gallery1: simpulCover.src, gallery2: simpulGroom.src, gallery3: simpulBride.src, gallery4: simpulMemory.src, gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
-  return { ...globalPhotos, ...builtIn, ...booth, ...simpul, ...layout.samplePhotos };
+  const ruang: Record<string, string> = designId === 'ruang-temu' ? { cover: ruangCover.src, groom: ruangGroom.src, bride: ruangBride.src, gallery1: ruangMemory.src, gallery2: '', gallery3: '', gallery4: '', gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
+  return { ...globalPhotos, ...builtIn, ...booth, ...simpul, ...ruang, ...layout.samplePhotos };
 }

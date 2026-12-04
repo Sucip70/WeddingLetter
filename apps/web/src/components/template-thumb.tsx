@@ -33,6 +33,7 @@ import { CatatanCover } from './invitation/catatan-kita';
 import { SepucukCover } from './invitation/sepucuk-cerita';
 import { FrekuensiCover } from './invitation/satu-frekuensi';
 import { SimpulCover } from './invitation/simpul-bahagia';
+import { RuangCover } from './invitation/ruang-temu';
 
 // Miniatur sampul template (statis, ringan) untuk kartu katalog. Memakai motif desain: ornamen sudut,
 // pola latar, dan font judul yang sama dengan undangan sungguhan.
@@ -66,6 +67,10 @@ export function TemplateThumb({
   seed?: string;
 }) {
   const liveCultural = usesLiveCulturalThumbnail(artwork?.designId, theme);
+  if ((theme.motif ?? theme.preset) === 'ruang-temu') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos }, photos);
+    return <div className={`relative h-full w-full ${className}`}><RuangCover kind={defaultCoverLayout(coverLayouts, coverDefault)} thumbnail decorative animated={false} photo={demo.cover} groom={demo.groom} bride={demo.bride} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;
+  }
   if ((theme.motif ?? theme.preset) === 'simpul-bahagia') {
     const demo = resolveTemplateSamplePhotos({ theme, samplePhotos }, photos);
     return <div className={`relative h-full w-full ${className}`}><SimpulCover kind={defaultCoverLayout(coverLayouts, coverDefault)} thumbnail decorative animated={false} photo={demo.cover} groom={demo.groom} bride={demo.bride} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;

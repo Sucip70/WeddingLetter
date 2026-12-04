@@ -35,6 +35,7 @@ const libre = localFont({
   preload: false,
 });
 const source = localFont({ variable: '--font-source', src: [{ path: './fonts/source-normal-0.woff2', weight: '400 600', style: 'normal' }], display: 'swap', preload: false });
+const ruangDisplay = localFont({ variable: '--font-ruang-display', src: [{ path: './fonts/ruang-display-normal-0.woff2', weight: '600', style: 'normal' }, { path: './fonts/ruang-display-normal-1.woff2', weight: '700', style: 'normal' }, { path: './fonts/ruang-display-normal-2.woff2', weight: '800', style: 'normal' }], display: 'swap', preload: false });
 const catatanHand = localFont({ variable: '--font-catatan-hand', src: [{ path: './fonts/catatan-hand-normal-0.woff2', weight: '400 700', style: 'normal' }], display: 'swap', preload: false });
 const catatanBook = localFont({ variable: '--font-catatan-book', src: [{ path: './fonts/catatan-book-normal-1.woff2', weight: '400 700', style: 'normal' }, { path: './fonts/catatan-book-italic-0.woff2', weight: '400 700', style: 'italic' }], display: 'swap', preload: false });
 
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="id" className={`${jakarta.variable} ${fraunces.variable} ${script.variable} ${cormorant.variable} ${cinzel.variable} ${pixel.variable} ${fredoka.variable} ${playfair.variable} ${montserrat.variable} ${javanese.variable} ${libre.variable} ${source.variable} ${catatanHand.variable} ${catatanBook.variable} h-full`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="id" className={`${jakarta.variable} ${fraunces.variable} ${script.variable} ${cormorant.variable} ${cinzel.variable} ${pixel.variable} ${fredoka.variable} ${playfair.variable} ${montserrat.variable} ${javanese.variable} ${libre.variable} ${source.variable} ${ruangDisplay.variable} ${catatanHand.variable} ${catatanBook.variable} h-full`} data-scroll-behavior="smooth" suppressHydrationWarning>
       {/* Ekstensi browser (pengelola sandi, terjemahan, dsb.) sering menambah atribut ke <html>/<body> sebelum React aktif. */}
       <body className="flex min-h-full flex-col" suppressHydrationWarning>{children}</body>
     </html>
