@@ -10,6 +10,7 @@ import { StorageService } from "../src/storage/storage.service.js";
 import { autoPalettes, BASIC_DESIGN_IDS, BASIC_ONLY_DESIGN_IDS, BASIC_PALETTES, basicPalettes, DESIGNS } from "../src/templates/themes.js";
 import { RASTER_ARTWORK, seasonalArtworkFor } from "../src/templates/artwork.js";
 import { CATATAN_KITA_TEMPLATE } from "../src/templates/catatan-kita.js";
+import { SEPUCUK_CERITA_TEMPLATE } from "../src/templates/sepucuk-cerita.js";
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
@@ -60,6 +61,7 @@ function buildTemplates() {
   const rows: { name: string; category: string; tier: "BASIC" | "STANDARD" | "PREMIUM"; price: number; includedWeeks: number; status?: "DRAFT"; artworkVersionId?: string; layoutSchema: object }[] = [];
   for (const design of DESIGNS) {
     if (design.id === 'catatan-kita') { rows.push(CATATAN_KITA_TEMPLATE); continue; }
+    if (design.id === 'sepucuk-cerita') { rows.push(SEPUCUK_CERITA_TEMPLATE); continue; }
     const palettes = design.id === "rustic" ? BASIC_PALETTES : autoPalettes(design);
     for (const tier of ["BASIC", "STANDARD", "PREMIUM"] as const) {
       if (tier === "BASIC" && !BASIC_DESIGN_IDS.includes(design.id)) continue;

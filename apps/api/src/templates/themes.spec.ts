@@ -8,6 +8,7 @@ describe('registry desain', () => {
   it('hanya memuat desain yang masih memiliki template published', () => {
     expect(DESIGNS.map((x) => x.id)).toEqual([
       'catatan-kita',
+      'sepucuk-cerita',
       'rustic', 'floral', 'buket', 'garden', 'lavender', 'hortensia', 'marigold', 'elegant', 'wisteria', 'jawa-sekar-keraton', 'pusako-minang', 'horas-nauli', 'pawiwahan-agung', 'hong-xi', 'noor-e-nikah', 'vivaha-rani',
       'galaksi', 'sihir', 'semi', 'panas', 'gugur', 'salju',
     ]);
@@ -32,7 +33,7 @@ describe('registry desain', () => {
 
 describe('paket Basic', () => {
   it('desain Basic ada di registry: rustic, floral, elegant, buket, garden', () => {
-    expect([...BASIC_DESIGN_IDS]).toEqual(['rustic', 'floral', 'elegant', 'buket', 'garden', 'catatan-kita']);
+    expect([...BASIC_DESIGN_IDS]).toEqual(['rustic', 'floral', 'elegant', 'buket', 'garden', 'catatan-kita', 'sepucuk-cerita']);
     for (const id of BASIC_DESIGN_IDS) expect(designById(id)).toBeDefined();
   });
 });

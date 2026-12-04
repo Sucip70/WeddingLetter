@@ -1,11 +1,12 @@
 'use client';
 
 import { stationeryArtworkVars } from './cultural-artwork';
+import { SepucukCover, SepucukBlock, SepucukCouple, SepucukStory, SepucukEvents, SepucukGallery, SepucukClosing, LetterDivider, sepucukRootClass, sepucukVars } from './sepucuk-cerita';
 import { CatatanCover, CatatanBlock, CatatanCouple, CatatanClosing, CatatanDivider, CatatanEvents, CatatanStory, catatanRootClass, catatanVars } from './catatan-kita';
 import { parseYearlyStory } from '@/lib/invitation-content';
 
 /* eslint-disable @next/next/no-img-element */
-import { Fragment, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { Fragment, createContext, createElement, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { CSSProperties, FormEvent, ReactNode } from 'react';
 import { formatLocalDate, formatLocalTime, localToInstant, parseLocal } from '@/lib/format';
 import { findPreset } from '@/lib/presets';
@@ -59,6 +60,7 @@ export interface InvitationViewProps {
 
 // Konteks tema untuk sub-komponen (ornamen, gaya sudut, level animasi) tanpa oper-prop berlapis.
 interface ThemeCtx {
+  sepucuk: boolean;
   catatan: boolean;
   hortensia: boolean;
   lavender: boolean;
@@ -136,7 +138,9 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
   const serambi = (theme.motif ?? theme.preset) === 'garden';
   const hortensia = (theme.motif ?? theme.preset) === 'hortensia';
   const catatan = (theme.motif ?? theme.preset) === 'catatan-kita';
-  const lavender = (theme.motif ?? theme.preset) === 'lavender' || wisteria || marigold || hortensia || serambi || catatan;
+  const sepucuk = (theme.motif ?? theme.preset) === 'sepucuk-cerita';
+  const staticStationery = catatan || sepucuk;
+  const lavender = (theme.motif ?? theme.preset) === 'lavender' || wisteria || marigold || hortensia || serambi || staticStationery;
   const motif = motifFor(theme.motif ?? theme.preset);
   const artwork = view.layout.artwork;
   const [artworkFailed, setArtworkFailed] = useState(false);
@@ -144,8 +148,8 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
   const coverArtworkKey = artwork?.assets.coverBackground?.default?.storageKey ?? artwork?.assets.coverBackground?.mobile?.storageKey ?? '';
   const finalSeasonalCover = hasCoverArtwork && ['semi', 'panas', 'gugur', 'salju'].includes(artwork?.designId ?? '')
     && /\/cover-(standard|premium)\.webp$/.test(coverArtworkKey);
-  const fx = catatan ? 'none' : theme.fx ?? 'none';
-  const orn = catatan ? { ...LAVENDER_ORNAMENTS, Divider: CatatanDivider } : lavender ? LAVENDER_ORNAMENTS : ORNAMENTS[artwork?.fallback.ornament ?? motif.ornament];
+  const fx = staticStationery ? 'none' : theme.fx ?? 'none';
+  const orn = sepucuk ? { ...LAVENDER_ORNAMENTS, Divider: LetterDivider } : catatan ? { ...LAVENDER_ORNAMENTS, Divider: CatatanDivider } : lavender ? LAVENDER_ORNAMENTS : ORNAMENTS[artwork?.fallback.ornament ?? motif.ornament];
   const coverEffect = artwork?.fallback.coverEffect ?? motif.cover;
   const particleKind = artwork?.fallback.particle ?? motif.particles.kind;
   const radius = RADIUS[lavender ? 'sharp' : motif.radius];
@@ -198,7 +202,7 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
   }, []);
 
   // ----- Gerbang pembuka -----
-  const gateKind = !catatan && theme.gate && theme.gate !== 'none' ? theme.gate : null;
+  const gateKind = !staticStationery && theme.gate && theme.gate !== 'none' ? theme.gate : null;
   const gateMode = gate ?? (mode === 'live' ? 'show' : 'skip');
   const seasonalGate = hasSeasonalGate(artwork, theme.motif ?? theme.preset);
   const [gatePhase, setGatePhase] = useState<GatePhase | 'open'>(gateKind && gateMode === 'show' ? 'closed' : 'open');
@@ -290,10 +294,10 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
   const open = useCallback(() => {
     if (mode === 'live' && audioRef.current?.paused) void audioRef.current.play().catch(() => undefined);
     const top = (coverRef.current?.offsetHeight ?? 0) - 1;
-    const behavior = catatan || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+    const behavior = staticStationery || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
     if (embedded) rootRef.current?.scrollTo({ top, behavior });
     else window.scrollTo({ top, behavior });
-  }, [mode, embedded, catatan]);
+  }, [mode, embedded, staticStationery]);
 
   const groom = str(data, 'mempelai', 'pria_nama');
   const bride = str(data, 'mempelai', 'wanita_nama');
@@ -327,8 +331,9 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
     ...(marigold ? { ...marigoldArtworkVars, ...marigoldPalette(theme.primary, theme.text) } : null),
     ...(serambi ? { ...gardenArtworkVars, ...gardenPalette(theme.primary, theme.text) } : null),
     ...(hortensia ? { ...hortensiaRootVars, ...hortensiaPalette(theme.primary, theme.text) } : null),
-    ...(lavender && !catatan ? stationeryArtworkVars(hortensia ? 'hortensia' : serambi ? 'garden' : marigold ? 'marigold' : wisteria ? 'wisteria' : 'lavender', hortensia ? 'hortensia' : 'lavender', artwork) : null),
+    ...(lavender && !staticStationery ? stationeryArtworkVars(hortensia ? 'hortensia' : serambi ? 'garden' : marigold ? 'marigold' : wisteria ? 'wisteria' : 'lavender', hortensia ? 'hortensia' : 'lavender', artwork) : null),
     ...(catatan ? catatanVars : null),
+    ...(sepucuk ? sepucukVars : null),
   } as CSSProperties;
   const headingStyle: CSSProperties = {
     fontFamily: hf.family,
@@ -403,10 +408,10 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
 
   useReveal(rootRef, fx !== 'none', embedded, visible.map((s) => s.id).join(',') + galleryPhotos.length);
 
-  const themeCtx: ThemeCtx = { orn, motif, fx, radius, sectionFont, artwork, lavender, hortensia, catatan };
+  const themeCtx: ThemeCtx = { orn, motif, fx, radius, sectionFont, artwork, lavender, hortensia, catatan, sepucuk };
   const BotanicalCover = hortensia ? HortensiaCover : LavenderCover;
   const BotanicalPortrait = hortensia ? HortensiaPortrait : LavenderPortrait;
-  const BotanicalClosing = catatan ? CatatanClosing : hortensia ? HortensiaClosing : LavenderClosing;
+  const BotanicalClosing = sepucuk ? SepucukClosing : catatan ? CatatanClosing : hortensia ? HortensiaClosing : LavenderClosing;
   const animated = fx !== 'none';
   // Animasi masuk sampul bertahap (var(--d)); tanpa efek: langsung tampil.
   const enter = (ms: number) => (animated ? { className: 'wl-enter', style: { '--d': `${ms}ms` } as CSSProperties } : { className: '', style: undefined });
@@ -451,8 +456,8 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
         data-gate={coverKey === 'gate' ? 'closed' : undefined}
         // Terpasang sejak render server: keadaan awal "tersembunyi" sudah aktif sebelum hidrasi, jadi tidak ada kedipan.
         data-armed={animated ? '' : undefined}
-        data-stationery={catatan ? 'catatan-kita' : hortensia ? 'hortensia' : lavender ? serambi ? 'garden' : marigold ? 'marigold' : wisteria ? 'wisteria' : 'lavender' : undefined}
-        className={`wl-root relative ${catatan ? catatanRootClass : lavender ? lavenderRootClass : ''} ${hortensia ? hortensiaRootClass : ''} ${skin && !serambi ? `wl-${skin}` : ''} ${embedded ? 'phone-scroll h-full overflow-y-auto overflow-x-hidden' : 'mx-auto w-full max-w-[480px] overflow-x-clip shadow-[0_0_60px_rgba(0,0,0,0.08)]'}`}
+        data-stationery={sepucuk ? 'sepucuk-cerita' : catatan ? 'catatan-kita' : hortensia ? 'hortensia' : lavender ? serambi ? 'garden' : marigold ? 'marigold' : wisteria ? 'wisteria' : 'lavender' : undefined}
+        className={`wl-root relative ${sepucuk ? sepucukRootClass : catatan ? catatanRootClass : lavender ? lavenderRootClass : ''} ${hortensia ? hortensiaRootClass : ''} ${skin && !serambi ? `wl-${skin}` : ''} ${embedded ? 'phone-scroll h-full overflow-y-auto overflow-x-hidden' : 'mx-auto w-full max-w-[480px] overflow-x-clip shadow-[0_0_60px_rgba(0,0,0,0.08)]'}`}
       >
         {animated && (
           <noscript>
@@ -508,7 +513,8 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
             />
           )}
           {!lavender && !seasonalPhotoCover && !rasterCover && <TemplateArtwork artwork={artwork} context="cover" hasUserPhoto={!!(coverPhoto || photoCover)} onAssetError={() => setArtworkFailed(true)} />}
-          {catatan ? <CatatanCover photo={uploadedCover} secondary={galleryPhotos.find(src => src !== uploadedCover)} kicker={kicker} names={names} dateText={shortDate}
+          {sepucuk ? <SepucukCover photo={uploadedCover} kicker={kicker} names={names} dateText={shortDate} animated={false} onOpen={open} openLabel={openLabel}
+            guest={mode === 'live' || placeholders ? { dear: t.dear, name: guest ?? (mode === 'preview' && placeholders ? 'Bapak/Ibu Rahmat & Keluarga' : t.guestFallback) } : null} /> : catatan ? <CatatanCover photo={uploadedCover} secondary={galleryPhotos.find(src => src !== uploadedCover)} kicker={kicker} names={names} dateText={shortDate}
             guest={mode === 'live' || placeholders ? { dear: t.dear, name: guest ?? (mode === 'preview' && placeholders ? 'Bapak/Ibu Rahmat & Keluarga' : t.guestFallback) } : null} openLabel={openLabel} onOpen={open} animated={false} /> : lavender ? <BotanicalCover artwork={artwork} design={serambi ? 'garden' : marigold ? 'marigold' : wisteria ? 'wisteria' : 'lavender'} key={coverKey} kind={coverKind ?? 'ornamen'} photo={uploadedCover}
             groom={url(str(data, 'mempelai', 'pria_foto'))} bride={url(str(data, 'mempelai', 'wanita_foto'))}
             kicker={kicker} names={names} dateText={shortDate}
@@ -692,6 +698,9 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
         {visible.map((section) => {
           switch (section.id) {
             case 'mempelai':
+              if (sepucuk) return <SepucukCouple key="mempelai" title={t.couple} people={(['pria', 'wanita'] as const).map((who, i) => ({
+                nick: str(data, 'mempelai', `${who}_nama`) || (placeholders ? (i ? 'Sinta' : 'Andi') : ''), full: str(data, 'mempelai', `${who}_lengkap`), parents: str(data, 'mempelai', `${who}_ortu`), photo: url(str(data, 'mempelai', `${who}_foto`)), role: i ? t.bride : t.groom,
+              }))} />;
               if (catatan) return <CatatanCouple key="mempelai" title={t.couple} intro={lang === 'id' ? 'Dengan penuh rasa syukur, kami mengundang Anda merayakan pernikahan kami.' : 'With grateful hearts, we invite you to celebrate our wedding.'} people={(['pria', 'wanita'] as const).map((who, i) => ({
                 nick: str(data, 'mempelai', `${who}_nama`) || (placeholders ? (i ? 'Sinta' : 'Andi') : ''),
                 full: str(data, 'mempelai', `${who}_lengkap`), parents: str(data, 'mempelai', `${who}_ortu`),
@@ -793,9 +802,10 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
               );
 
             case 'cerita': {
-              const quote = str(data, 'cerita', 'kutipan') || (placeholders && !catatan ? 'Di antara sekian banyak pilihan, hatiku memilihmu.' : '');
+              const quote = str(data, 'cerita', 'kutipan') || (placeholders && !staticStationery ? 'Di antara sekian banyak pilihan, hatiku memilihmu.' : '');
               const story = str(data, 'cerita', 'cerita');
               const yearlyStory = parseYearlyStory(story);
+              if (sepucuk) return <SepucukStory key="cerita" title={t.story} quote={quote} story={story} />;
               if (catatan) return <CatatanStory key="cerita" title={t.story} quote={quote} story={story} photo={galleryPhotos.at(-1)} />;
               return (
                 <Block key="cerita" title={t.story} headingStyle={headingStyle} tint={soft}>
@@ -810,13 +820,13 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
             }
 
             case 'tanggal_lokasi':
-              if (catatan) return <CatatanEvents key="tanggal_lokasi" title={t.event} lang={lang} mapLabel={lang === 'id' ? 'Lihat Lokasi' : t.openMaps} calendarLabel={t.saveDate} events={(['akad', 'resepsi'] as const).flatMap(ev => {
+              if (staticStationery) return createElement(sepucuk ? SepucukEvents : CatatanEvents, { key: 'tanggal_lokasi', title: t.event, lang, mapLabel: lang === 'id' ? 'Lihat Lokasi' : t.openMaps, calendarLabel: t.saveDate, events: (['akad', 'resepsi'] as const).flatMap(ev => {
                 const when = str(data, 'tanggal_lokasi', `${ev}_tanggal`);
                 if (!when) return [];
                 const place = str(data, 'tanggal_lokasi', `${ev}_lokasi`), address = str(data, 'tanggal_lokasi', `${ev}_alamat`);
                 const title = ev === 'akad' ? t.akad : t.reception;
                 return [{ title, when, place, address, maps: str(data, 'tanggal_lokasi', `${ev}_maps`), calendar: gcalLink(`${title} ${names}`, when, [place, address].filter(Boolean).join(', ')) }];
-              })} />;
+              }) });
               return (
                 <Block key="tanggal_lokasi" title={t.event} headingStyle={headingStyle} tint={soft}>
                   <div className="space-y-6">
@@ -873,6 +883,7 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
               return <Countdown key="countdown" target={mainDate} t={t} />;
 
             case 'galeri':
+              if (sepucuk) return galleryPhotos.length ? <SepucukGallery key="galeri" title={t.gallery} photos={galleryPhotos} onPhoto={setLightbox} /> : null;
               return (
                 <Block key="galeri" title={t.gallery} headingStyle={headingStyle} wide>
                   {galleryPhotos.length > 0 ? (
@@ -907,7 +918,7 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
             case 'rsvp':
               return (
                 <Block key="rsvp" title={t.rsvp} headingStyle={headingStyle} tint={soft}>
-                  <p className={`mb-6 text-center opacity-85 ${bodyText}`}>{str(data, 'rsvp', 'pengantar') || t.rsvpIntro}</p>
+                  {(!sepucuk || str(data, 'rsvp', 'pengantar')) && <p className={`mb-6 text-center opacity-85 ${bodyText}`}>{str(data, 'rsvp', 'pengantar') || t.rsvpIntro}</p>}
                   {raster ? (
                     <RasterCard artwork={artwork}><RsvpForm slug={view.slug} preview={mode === 'preview'} t={t} accent="var(--p)" /></RasterCard>
                   ) : (
@@ -949,7 +960,7 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
         <footer className={`wl-art-footer relative overflow-hidden px-6 pb-24 pt-12 text-center text-xs ${gilded || airy || bloom || keraton ? '' : 'opacity-60'}`}>
           {!lavender && !raster && <TemplateArtwork artwork={artwork} context="closing" />}
           {lavender ? <BotanicalClosing {...(catatan ? { photo: galleryPhotos.at(-1) ?? uploadedCover } : {})} names={names} dateText={shortDate} thanks={lang === 'id' ? 'Terima kasih' : 'Thank you'}>
-            <p className="text-xs opacity-60">{t.madeWith}</p>{preset?.credit && <p className="text-xs opacity-50">{preset.credit}</p>}
+            <p className="text-xs opacity-60">{sepucuk ? 'WeddingLetter' : t.madeWith}</p>{preset?.credit && <p className="text-xs opacity-50">{preset.credit}</p>}
           </BotanicalClosing> : raster ? (
             <RasterFooter artwork={artwork} names={names}>
               <p className="mt-3 opacity-60">{t.madeWith}</p>
@@ -1039,7 +1050,8 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
 }
 
 function Block({ title, children, headingStyle, tint, wide }: { title: string; children: ReactNode; headingStyle: CSSProperties; tint?: string; wide?: boolean }) {
-  const { orn, motif, fx, sectionFont, artwork, lavender, hortensia, catatan } = useTheme();
+  const { orn, motif, fx, sectionFont, artwork, lavender, hortensia, catatan, sepucuk } = useTheme();
+  if (sepucuk) return <SepucukBlock title={title}>{children}</SepucukBlock>;
   if (catatan) return <CatatanBlock title={title}>{children}</CatatanBlock>;
   const BotanicalBlock = hortensia ? HortensiaBlock : LavenderBlock;
   if (lavender) return <BotanicalBlock title={title}>{children}</BotanicalBlock>;
@@ -1151,8 +1163,8 @@ const COUNTDOWN_LOOK: Record<CountdownKind, { section: CSSProperties; cell: CSSP
 };
 
 function Countdown({ target, t }: { target: string; t: Strings }) {
-  const { orn, motif, fx, radius, sectionFont, lavender, hortensia } = useTheme();
-  const BotanicalBlock = hortensia ? HortensiaBlock : LavenderBlock;
+  const { orn, motif, fx, radius, sectionFont, lavender, hortensia, sepucuk } = useTheme();
+  const BotanicalBlock = sepucuk ? SepucukBlock : hortensia ? HortensiaBlock : LavenderBlock;
   const keraton = motif.countdown === 'keraton';
   const luxe = motif.countdown === 'luxe' || keraton;
   const sky = motif.countdown === 'sky';
@@ -1217,7 +1229,8 @@ function CopyCard({ bank, number, holder, t }: { bank: string; number: string; h
 }
 
 function RsvpForm({ slug, preview, t, accent }: { slug: string; preview: boolean; t: Strings; accent: string }) {
-  const { catatan } = useTheme();
+  const { catatan, sepucuk } = useTheme();
+  const letterForm = catatan || sepucuk;
   const [name, setName] = useState('');
   const [attending, setAttending] = useState<boolean | null>(null);
   const [count, setCount] = useState(1);
@@ -1250,10 +1263,10 @@ function RsvpForm({ slug, preview, t, accent }: { slug: string; preview: boolean
   const field = 'w-full border bg-white/80 px-4 py-3 text-sm outline-none focus:ring-2';
   const fieldStyle = { borderColor: 'color-mix(in srgb, var(--p) 30%, transparent)', color: '#2b2420', borderRadius: 'var(--rf)' } as CSSProperties;
   return (
-    <form onSubmit={submit} className={`space-y-3 ${catatan ? 'catatan-rsvp' : ''}`}>
-      {catatan && <p aria-hidden="true">{t.name}</p>}
-      <input required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} placeholder={catatan ? '' : t.name} className={field} style={fieldStyle} aria-label={t.name} />
-      {catatan && <p aria-hidden="true">{t.rsvp}</p>}
+    <form onSubmit={submit} className={`space-y-3 ${catatan ? 'catatan-rsvp' : sepucuk ? 'sepucuk-rsvp' : ''}`}>
+      {letterForm && <p aria-hidden="true">{t.name}</p>}
+      <input required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} placeholder={letterForm ? '' : t.name} className={field} style={fieldStyle} aria-label={t.name} />
+      {letterForm && <p aria-hidden="true">{sepucuk && t.rsvp === 'Konfirmasi Kehadiran' ? 'Kehadiran' : t.rsvp}</p>}
       <div className="grid grid-cols-2 gap-2" role="group" aria-label="Kehadiran">
         {[true, false].map((v) => (
           <button
@@ -1264,7 +1277,7 @@ function RsvpForm({ slug, preview, t, accent }: { slug: string; preview: boolean
             style={{ borderRadius: 'var(--rf)', ...(attending === v ? { background: accent, color: '#fff', borderColor: accent } : { borderColor: 'color-mix(in srgb, var(--p) 30%, transparent)', background: 'rgba(255,255,255,.8)', color: '#2b2420' }) }}
             aria-pressed={attending === v}
           >
-            {v ? t.attending : catatan && t.notAttending === 'Tidak Hadir' ? 'Belum bisa hadir' : t.notAttending}
+            {v ? t.attending : letterForm && t.notAttending === 'Tidak Hadir' ? 'Belum bisa hadir' : t.notAttending}
           </button>
         ))}
       </div>
@@ -1278,11 +1291,11 @@ function RsvpForm({ slug, preview, t, accent }: { slug: string; preview: boolean
           </select>
         </label>
       )}
-      {catatan && <p aria-hidden="true">{t.message}</p>}
-      <textarea value={message} onChange={(e) => setMessage(e.target.value)} maxLength={500} rows={3} placeholder={catatan ? '' : t.message} className={field} style={fieldStyle} aria-label={t.message} />
+      {letterForm && <p aria-hidden="true">{t.message}</p>}
+      <textarea value={message} onChange={(e) => setMessage(e.target.value)} maxLength={500} rows={3} placeholder={letterForm ? '' : t.message} className={field} style={fieldStyle} aria-label={t.message} />
       {error && <p className="text-center text-sm" style={{ color: '#b42318' }} role="alert">{error}</p>}
       <button type="submit" disabled={state === 'sending'} className="w-full py-3 text-sm font-semibold text-white disabled:opacity-60" style={{ background: accent, borderRadius: 'var(--rf)' }}>
-        {state === 'sending' ? t.sending : catatan && t.send === 'Kirim' ? 'Kirim Ucapan' : t.send}
+        {state === 'sending' ? t.sending : letterForm && t.send === 'Kirim' ? 'Kirim Ucapan' : t.send}
       </button>
     </form>
   );

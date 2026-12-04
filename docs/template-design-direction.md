@@ -49,3 +49,7 @@ Pada 3 Desember 2026 pengguna menyukai rancangan Catatan Kita dan awalnya memint
 - Board empat bagian: sampul kolase foto dan penerima; mempelai dan cerita; kartu acara dan galeri; RSVP dan penutup.
 - Foto dan seluruh tulisan dalam PNG hanya mockup. Implementasi kelak wajib memisahkan artwork raster dari foto dan teks dinamis; gulir vertikal tanpa animasi dan tanpa navigasi bawah.
 - Dibuat dengan imagegen bawaan, bukan SVG atau CLI. Arah prompt: high-fidelity Indonesian digital wedding invitation review board, four consecutive mobile sections, blue-cream scrapbook stationery, rectangular replaceable couple photos, paper tape and small doodles, readable Indonesian sample text, static vertical scroll, no flowers or ornate gold, no app navigation.
+
+## Sepucuk Cerita — rancangan kedua
+
+Pada 4 Desember 2026 pengguna meminta penerapan rancangan kedua dengan pencocokan ke preview. Identitas: foto penuh, surat ivory dalam amplop sage, cap pos terracotta, serif italic dan handwritten tipis, halaman mempelai bergaya korespondensi, kartu acara dan penutup berlipat. Desain ini mempunyai komposisi sendiri, bukan mengganti warna scrapbook Catatan Kita. Board: `artwork-handoff/basic/sepucuk-cerita/review-v1.png`; detail aset/prompt: `artwork-handoff/basic/sepucuk-cerita/ENGINEER-HANDOFF.md`. Target fidelity tinggi, tanpa klaim kesamaan piksel yang tidak terverifikasi; foto dan teks customer tetap dinamis.

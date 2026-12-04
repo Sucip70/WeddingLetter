@@ -15,6 +15,10 @@ import catatanGroom from '../components/invitation/assets/catatan-demo-groom.web
 import catatanBride from '../components/invitation/assets/catatan-demo-bride.webp';
 import catatanMemory from '../components/invitation/assets/catatan-demo-memory.webp';
 import catatanClosing from '../components/invitation/assets/catatan-demo-closing.webp';
+import sepucukCover from '../components/invitation/assets/sepucuk-demo-cover.webp';
+import sepucukGroom from '../components/invitation/assets/sepucuk-demo-groom.webp';
+import sepucukBride from '../components/invitation/assets/sepucuk-demo-bride.webp';
+import sepucukGallery from '../components/invitation/assets/sepucuk-demo-gallery.webp';
 
 export type TemplateSamplePhotoSlot = 'cover' | 'groom' | 'bride' | 'gallery1' | 'gallery2' | 'gallery3' | 'gallery4';
 export type TemplateSamplePhotos = Partial<Record<TemplateSamplePhotoSlot, string>>;
@@ -39,6 +43,6 @@ export function resolveTemplateSamplePhotos(
   globalPhotos: Record<string, string> = {},
 ): Record<string, string> {
   const designId = layout.artwork?.designId ?? layout.theme?.motif ?? layout.theme?.preset;
-  const builtIn = designId === 'catatan-kita' ? { cover: catatanCover.src, groom: catatanGroom.src, bride: catatanBride.src, gallery1: catatanMemory.src, gallery2: catatanGroom.src, gallery3: catatanBride.src, gallery4: catatanClosing.src } : SAMPLE_PHOTOS[designId ?? ''] ?? {};
+  const builtIn = designId === 'sepucuk-cerita' ? { cover: sepucukCover.src, groom: sepucukGroom.src, bride: sepucukBride.src, gallery1: sepucukGallery.src, gallery2: '', gallery3: '', gallery4: '' } : designId === 'catatan-kita' ? { cover: catatanCover.src, groom: catatanGroom.src, bride: catatanBride.src, gallery1: catatanMemory.src, gallery2: catatanGroom.src, gallery3: catatanBride.src, gallery4: catatanClosing.src } : SAMPLE_PHOTOS[designId ?? ''] ?? {};
   return { ...globalPhotos, ...builtIn, ...layout.samplePhotos };
 }

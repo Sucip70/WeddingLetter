@@ -53,6 +53,7 @@ const m = (
 ): Motif => ({ ornament, pattern, frame, countdown, cover, particles: { kind: particles[0], count: particles[1], mode: particles[2] }, radius, reveal, copy });
 
 export const MOTIFS: Record<string, Motif> = {
+  'sepucuk-cerita': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'serif', names: 'serif', body: 'source', copy: { kicker: 'Undangan Pernikahan', open: 'Buka Undangan' } },
   // Klasik
   rustic: { ...m('twig', 'none', 'polaroid', 'ticket', 'none', ['leaf', 10, 'fall'], 'mid'), skin: 'kraft', heading: 'display' },
   // Floral Romantis: karangan mawar & peony merah muda di sudut/pemisah (ornamen 'romantic'), sudut dibuat besar seperti Buket.
