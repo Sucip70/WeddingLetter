@@ -31,9 +31,13 @@ import simpulGroom from '../components/invitation/assets/simpul-demo-groom.webp'
 import simpulBride from '../components/invitation/assets/simpul-demo-bride.webp';
 import simpulMemory from '../components/invitation/assets/simpul-demo-memory.webp';
 import ruangCover from '../components/invitation/assets/ruang-demo-cover.webp';
+import starryCover from '../components/invitation/assets/starry-demo-cover.webp';
 import ruangGroom from '../components/invitation/assets/ruang-demo-groom.webp';
+import starryGroom from '../components/invitation/assets/starry-demo-groom.webp';
 import ruangBride from '../components/invitation/assets/ruang-demo-bride.webp';
+import starryBride from '../components/invitation/assets/starry-demo-bride.webp';
 import ruangMemory from '../components/invitation/assets/ruang-demo-memory.webp';
+import starryMemory from '../components/invitation/assets/starry-demo-memory.webp';
 
 export type TemplateSamplePhotoSlot = 'cover' | 'groom' | 'bride' | 'gallery1' | 'gallery2' | 'gallery3' | 'gallery4';
 export type TemplateSamplePhotos = Partial<Record<TemplateSamplePhotoSlot, string>>;
@@ -62,5 +66,6 @@ export function resolveTemplateSamplePhotos(
   const booth = designId === 'satu-frekuensi' ? { cover: frekuensiCover.src, groom: frekuensiGroom.src, bride: frekuensiBride.src, gallery1: frekuensi2.src, gallery2: frekuensi3.src, gallery3: frekuensi4.src, gallery4: frekuensi5.src } : {};
   const simpul: Record<string, string> = designId === 'simpul-bahagia' ? { cover: simpulCover.src, groom: simpulGroom.src, bride: simpulBride.src, gallery1: simpulCover.src, gallery2: simpulGroom.src, gallery3: simpulBride.src, gallery4: simpulMemory.src, gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
   const ruang: Record<string, string> = designId === 'ruang-temu' ? { cover: ruangCover.src, groom: ruangGroom.src, bride: ruangBride.src, gallery1: ruangMemory.src, gallery2: '', gallery3: '', gallery4: '', gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
-  return { ...globalPhotos, ...builtIn, ...booth, ...simpul, ...ruang, ...layout.samplePhotos };
+  const starry: Record<string, string> = designId === 'starry-night' ? { cover: starryCover.src, groom: starryGroom.src, bride: starryBride.src, gallery1: starryMemory.src, gallery2: '', gallery3: '', gallery4: '', gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
+  return { ...globalPhotos, ...builtIn, ...booth, ...simpul, ...ruang, ...starry, ...layout.samplePhotos };
 }

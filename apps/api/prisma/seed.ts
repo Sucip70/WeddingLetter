@@ -14,6 +14,7 @@ import { SEPUCUK_CERITA_TEMPLATE } from "../src/templates/sepucuk-cerita.js";
 import { SATU_FREKUENSI_TEMPLATE } from "../src/templates/satu-frekuensi.js";
 import { SIMPUL_BAHAGIA_TEMPLATE } from "../src/templates/simpul-bahagia.js";
 import { RUANG_TEMU_TEMPLATE } from "../src/templates/ruang-temu.js";
+import { STARRY_NIGHT_TEMPLATE } from "../src/templates/starry-night.js";
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
@@ -68,6 +69,7 @@ function buildTemplates() {
     if (design.id === 'satu-frekuensi') { rows.push(SATU_FREKUENSI_TEMPLATE); continue; }
     if (design.id === 'simpul-bahagia') { rows.push(SIMPUL_BAHAGIA_TEMPLATE); continue; }
     if (design.id === 'ruang-temu') { rows.push(RUANG_TEMU_TEMPLATE); continue; }
+    if (design.id === 'starry-night') { rows.push(STARRY_NIGHT_TEMPLATE); continue; }
     const palettes = design.id === "rustic" ? BASIC_PALETTES : autoPalettes(design);
     for (const tier of ["BASIC", "STANDARD", "PREMIUM"] as const) {
       if (tier === "BASIC" && !BASIC_DESIGN_IDS.includes(design.id)) continue;
