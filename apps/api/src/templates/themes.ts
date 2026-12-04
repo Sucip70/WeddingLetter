@@ -77,6 +77,7 @@ const BASE_DESIGNS: Omit<Design, 'gate'>[] = [
   d('catatan-kita', 'Catatan Kita', 'klasik', 'Buku catatan krem, tinta biru, dan kolase foto personal. Statis tanpa animasi.', ['#234e7b', '#d66850', '#fbf4e6', '#234e7b'], ['libre', 'source'], true),
   d('sepucuk-cerita', 'Sepucuk Cerita', 'klasik', 'Sepucuk surat ivory di dalam amplop sage, foto hangat dan cap pos terracotta. Statis tanpa animasi.', ['#586845', '#b46340', '#fbf6e9', '#23341f'], ['serif', 'source'], true),
   d('satu-frekuensi', 'Satu Frekuensi', 'klasik', 'Photobooth personal, kertas peach dan judul maroon yang ceria. Statis tanpa animasi.', ['#78152e', '#efbb61', '#fff3df', '#73172e'], ['serif', 'sans'], true),
+  d('simpul-bahagia', 'Simpul Bahagia', 'klasik', 'Pita biru cornflower, kertas butter-ivory, dan foto romantis dalam stationery gingham.', ['#264d7d', '#668ec4', '#fff8eb', '#203f65'], ['serif', 'source'], true),
   d('rustic', 'Rustic Klasik', 'klasik', 'Hangat dan bersahaja dengan nuansa kayu dan tanah.', ['#8a5a3c', '#c9a27e', '#fbf6ef', '#3b2a20'], ['serif', 'sans']),
   d('floral', 'Floral Romantis', 'klasik', 'Bunga-bunga lembut dengan tulisan tangan yang manis.', ['#c4587a', '#e9b7c6', '#fff7f9', '#4a2c38'], ['script', 'sans']),
   d('buket', 'Buket Pengantin', 'klasik', 'Putih bersih dihiasi mawar, peony, dan bunga warna-warni dalam satu buket.', ['#4f7a63', '#ef8fa8', '#ffffff', '#33423a'], ['script', 'serif']),
@@ -103,6 +104,7 @@ const BASE_DESIGNS: Omit<Design, 'gate'>[] = [
 
 // Gerbang bawaan per desain (alasan pemilihan ada di riwayat diskusi: sesuaikan dengan adegan tema).
 const DESIGN_GATES: Record<string, GateSetting> = {
+  'simpul-bahagia': 'none',
   'catatan-kita': 'none',
   'sepucuk-cerita': 'none',
   'satu-frekuensi': 'none',

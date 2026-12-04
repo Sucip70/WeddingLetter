@@ -57,3 +57,7 @@ Pada 4 Desember 2026 pengguna meminta penerapan rancangan kedua dengan pencocoka
 ## Satu Frekuensi — rancangan ketiga
 
 Pada 4 Desember 2026 Sepucuk Cerita disetujui dan di-push ke development (`823d6b7`), lalu pengguna meminta melanjutkan rancangan ketiga. Nama kerja implementasi: Satu Frekuensi. Identitas board: peach–maroon–butter, dua strip photobooth, serif tebal, profil horizontal, kartu acara ivory di atas maroon, dan caption handwritten. Basic statis Rp20.000; tidak ada animasi atau navigasi bawah. Detail sumber, prompt raster, layering dan QA: `artwork-handoff/basic/satu-frekuensi/ENGINEER-HANDOFF.md`. Foto demo direkonstruksi dengan imagegen; teks dan unggahan customer tetap terpisah.
+
+## Simpul Bahagia — rancangan Standard pertama
+
+Setelah mengumpulkan enam konsep Standard (Simpul Bahagia, Ruang Temu, Starry Night, Coffee & Books, Fairytale, Taman Senja), pengguna meminta menerapkan yang pertama pada 4 Desember 2026. Simpul Bahagia kini diimplementasikan sebagai satu template Standard Rp75.000, bukan mengganti template sebelumnya. Identitas: pita cornflower biru, butter-ivory, gingham tipis, kartu scallop, foto persegi panjang dominan dan judul serif italic. Teks/foto/cerita/tanggal/countdown/RSVP tetap dinamis, lima pilihan cover didukung, animasi reveal ringan tanpa gerbang Premium. Detail aset/prompt/QA: `artwork-handoff/standard/simpul-bahagia/ENGINEER-HANDOFF.md`. Lima konsep lainnya tetap berupa preview, belum aset produksi atau kode.
