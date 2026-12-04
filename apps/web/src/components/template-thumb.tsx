@@ -29,6 +29,7 @@ import { wisteriaPalette } from './invitation/wisteria-stationery';
 import { marigoldPalette } from './invitation/marigold-stationery';
 import { gardenPalette } from './invitation/garden-stationery';
 import { HortensiaCover, hortensiaPalette } from './invitation/hortensia-stationery';
+import { CatatanCover } from './invitation/catatan-kita';
 
 // Miniatur sampul template (statis, ringan) untuk kartu katalog. Memakai motif desain: ornamen sudut,
 // pola latar, dan font judul yang sama dengan undangan sungguhan.
@@ -62,6 +63,12 @@ export function TemplateThumb({
   seed?: string;
 }) {
   const liveCultural = usesLiveCulturalThumbnail(artwork?.designId, theme);
+  if ((theme.motif ?? theme.preset) === 'catatan-kita') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos }, photos);
+    return <div className={`relative h-full w-full ${className}`}><CatatanCover thumbnail decorative animated={false}
+      photo={demo.cover} secondary={demo.gallery1} kicker="sebuah cerita tentang kita" names="Andi & Sinta" dateText="28 NOVEMBER 2026"
+      guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;
+  }
   const wisteria = (theme.motif ?? theme.preset) === 'wisteria';
   const marigold = (theme.motif ?? theme.preset) === 'marigold';
   const serambi = (theme.motif ?? theme.preset) === 'garden';

@@ -10,6 +10,11 @@ import pawiwahanAgung from '../../public/samples/pawiwahan-agung/manifest.json';
 import hongXi from '../../public/samples/hong-xi/manifest.json';
 import noorENikah from '../../public/samples/noor-e-nikah/manifest.json';
 import vivahaRani from '../../public/samples/vivaha-rani/manifest.json';
+import catatanCover from '../components/invitation/assets/catatan-demo-cover.webp';
+import catatanGroom from '../components/invitation/assets/catatan-demo-groom.webp';
+import catatanBride from '../components/invitation/assets/catatan-demo-bride.webp';
+import catatanMemory from '../components/invitation/assets/catatan-demo-memory.webp';
+import catatanClosing from '../components/invitation/assets/catatan-demo-closing.webp';
 
 export type TemplateSamplePhotoSlot = 'cover' | 'groom' | 'bride' | 'gallery1' | 'gallery2' | 'gallery3' | 'gallery4';
 export type TemplateSamplePhotos = Partial<Record<TemplateSamplePhotoSlot, string>>;
@@ -34,6 +39,6 @@ export function resolveTemplateSamplePhotos(
   globalPhotos: Record<string, string> = {},
 ): Record<string, string> {
   const designId = layout.artwork?.designId ?? layout.theme?.motif ?? layout.theme?.preset;
-  const builtIn = SAMPLE_PHOTOS[designId ?? ''] ?? {};
+  const builtIn = designId === 'catatan-kita' ? { cover: catatanCover.src, groom: catatanGroom.src, bride: catatanBride.src, gallery1: catatanMemory.src, gallery2: catatanGroom.src, gallery3: catatanBride.src, gallery4: catatanClosing.src } : SAMPLE_PHOTOS[designId ?? ''] ?? {};
   return { ...globalPhotos, ...builtIn, ...layout.samplePhotos };
 }

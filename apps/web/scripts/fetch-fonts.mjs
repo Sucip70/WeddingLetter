@@ -23,11 +23,13 @@ const FONTS = [
   ['javanese', 'Noto Sans Javanese', [400, 700], ['normal'], 'javanese'],
   ['libre', 'Libre Baskerville', [400, 700], ['normal', 'italic'], 'latin'],
   ['source', 'Source Sans 3', [400, 500, 600], ['normal'], 'latin'],
+  ['catatan-hand', 'Caveat', [400, 500, 600, 700], ['normal'], 'latin'],
+  ['catatan-book', 'Lora', [400, 500, 600, 700], ['normal', 'italic'], 'latin'],
 ];
 
 mkdirSync(OUT, { recursive: true });
 const manifest = {};
-for (const [id, family, weights, styles, subset] of FONTS) {
+for (const [id, family, weights, styles, subset] of FONTS.filter(([id]) => !process.argv.includes('--catatan') || id.startsWith('catatan-'))) {
   const ital = styles.includes('italic');
   const axis = ital ? `ital,wght@${styles.flatMap((s) => weights.map((w) => `${s === 'italic' ? 1 : 0},${w}`)).join(';')}` : `wght@${weights.join(';')}`;
   const url = `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, '+')}:${axis}&display=swap`;

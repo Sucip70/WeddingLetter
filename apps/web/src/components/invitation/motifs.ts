@@ -59,6 +59,7 @@ export const MOTIFS: Record<string, Motif> = {
   floral: { ...m('romantic', 'leaves', 'oval', 'soft', 'none', ['petal', 14, 'fall']), cornerSize: { top: 'w-36 [@media(max-height:700px)]:w-28', bottom: 'w-28 [@media(max-height:700px)]:w-24' } },
   // Taman Botani: kertas gading berbintik, bingkai berukir bersudut filigran, ranting daun teh & bunga liar hijau (skin 'garden').
   garden: { ...m('botani', 'none', 'garden', 'outline', 'none', ['leaf', 12, 'fall']), skin: 'garden', heading: 'display', names: 'display', cornerSize: { top: 'w-40 [@media(max-height:700px)]:w-28', bottom: 'w-36 [@media(max-height:700px)]:w-24' } },
+  'catatan-kita': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'libre', names: 'libre', body: 'source', copy: { kicker: 'sebuah cerita tentang kita', open: 'Buka Undangan' } },
   elegant: { ...m('deco', 'diamond', 'deco', 'luxe', 'halo', ['dust', 22, 'rise'], 'mid', 'blur'), skin: 'gilded', heading: 'cinzel', names: 'script' },
 
   // Buket Pengantin: putih bersih dihiasi bunga warna-warni (mawar, peony, aster, anemon, kosmos)

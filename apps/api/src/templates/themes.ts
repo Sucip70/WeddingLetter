@@ -60,7 +60,7 @@ export interface Design {
   // Warna tetap (mis. Merah Putih): tidak dibuatkan varian warna otomatis.
   fixedColors?: boolean;
   // Gerbang pembuka bawaan (dipakai template Premium; admin bisa menggantinya di builder).
-  gate: GateKind;
+  gate: GateSetting;
 }
 
 const d = (
@@ -74,6 +74,7 @@ const d = (
 ): Omit<Design, 'gate'> => ({ id, name, group, blurb, primary: colors[0], secondary: colors[1], background: colors[2], text: colors[3], headingFont: fonts[0], bodyFont: fonts[1], ...(fixedColors ? { fixedColors } : {}) });
 
 const BASE_DESIGNS: Omit<Design, 'gate'>[] = [
+  d('catatan-kita', 'Catatan Kita', 'klasik', 'Buku catatan krem, tinta biru, dan kolase foto personal. Statis tanpa animasi.', ['#234e7b', '#d66850', '#fbf4e6', '#234e7b'], ['libre', 'source'], true),
   d('rustic', 'Rustic Klasik', 'klasik', 'Hangat dan bersahaja dengan nuansa kayu dan tanah.', ['#8a5a3c', '#c9a27e', '#fbf6ef', '#3b2a20'], ['serif', 'sans']),
   d('floral', 'Floral Romantis', 'klasik', 'Bunga-bunga lembut dengan tulisan tangan yang manis.', ['#c4587a', '#e9b7c6', '#fff7f9', '#4a2c38'], ['script', 'sans']),
   d('buket', 'Buket Pengantin', 'klasik', 'Putih bersih dihiasi mawar, peony, dan bunga warna-warni dalam satu buket.', ['#4f7a63', '#ef8fa8', '#ffffff', '#33423a'], ['script', 'serif']),
@@ -99,7 +100,8 @@ const BASE_DESIGNS: Omit<Design, 'gate'>[] = [
 ];
 
 // Gerbang bawaan per desain (alasan pemilihan ada di riwayat diskusi: sesuaikan dengan adegan tema).
-const DESIGN_GATES: Record<string, GateKind> = {
+const DESIGN_GATES: Record<string, GateSetting> = {
+  'catatan-kita': 'none',
   rustic: 'twine', floral: 'sakura', elegant: 'ring',
   buket: 'bouquet', garden: 'taman', lavender: 'sakura', hortensia: 'sakura', marigold: 'leaves', wisteria: 'sakura',
   galaksi: 'portal', sihir: 'portal', semi: 'sakura', panas: 'sakura', gugur: 'leaves', salju: 'frost',
@@ -126,7 +128,8 @@ export const BASIC_PALETTES: Palette[] = [
 ];
 
 // Desain klasik yang punya paket Basic (Rp20.000, 8 warna siap pakai). Sisanya hanya Standard & Premium.
-export const BASIC_DESIGN_IDS: readonly string[] = ['rustic', 'floral', 'elegant', 'buket', 'garden'];
+export const BASIC_DESIGN_IDS: readonly string[] = ['rustic', 'floral', 'elegant', 'buket', 'garden', 'catatan-kita'];
+export const BASIC_ONLY_DESIGN_IDS: readonly string[] = ['catatan-kita'];
 
 function hexToHsl(hex: string): [number, number, number] {
   const n = parseInt(hex.slice(1), 16);
@@ -181,7 +184,7 @@ const GARDEN_PALETTES: Palette[] = [
 ];
 
 // Palet khusus paket Basic per desain; desain yang tidak tercantum memakai 8 warna siap pakai (BASIC_PALETTES).
-export const basicPalettes = (designId: string): Palette[] => (designId === 'buket' ? BUKET_PALETTES : designId === 'garden' ? GARDEN_PALETTES : BASIC_PALETTES);
+export const basicPalettes = (designId: string): Palette[] => (designId === 'catatan-kita' ? [{ id: 'tinta-biru', name: 'Tinta Biru & Krem', primary: '#234e7b', secondary: '#d66850', background: '#fbf4e6', text: '#234e7b' }] : designId === 'buket' ? BUKET_PALETTES : designId === 'garden' ? GARDEN_PALETTES : BASIC_PALETTES);
 
 // Tiga desain berwarna dominan. Warna utama = warna bunga utama (dilunakkan jadi nada pastel di ornamen) sekaligus judul & tombol,
 // jadi harus cukup gelap (≥ 4,5:1 di atas latar); sekunder = bunga pendamping & aksen tanggal.

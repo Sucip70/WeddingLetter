@@ -46,14 +46,16 @@ const GALLERY_SLOTS = ['gallery1', 'gallery2', 'gallery3', 'gallery4', 'gallery5
 // tema / Foto berbingkai). Hanya untuk template yang punya pilihan tata letak (Standard & Premium); Basic tetap
 // berornamen walau slot foto sampul terisi.
 export function sampleView(layout: Pick<Layout, 'theme' | 'sections' | 'musik'> & { galeri?: Layout['galeri']; coverLayouts?: string[]; coverDefault?: string; artwork?: Layout['artwork']; samplePhotos?: Layout['samplePhotos'] }, extra: Partial<InvitationViewData> = {}, globalPhotos: DemoPhotos = {}, coverLayout?: string): InvitationViewData {
-  const dates = sampleDates();
+  const catatan = (layout.theme.motif ?? layout.theme.preset) === 'catatan-kita';
+  const dates = catatan ? { akad_tanggal: '2026-11-28T10:00', resepsi_tanggal: '2026-11-28T12:00' } : sampleDates();
+  const texts: Record<string, string> = catatan ? { ...SAMPLE_TEXT, pria_lengkap: 'Andi Pratama', wanita_lengkap: 'Sinta Maharani', pria_ortu: 'Putra Bapak Hendra & Ibu Ratna', wanita_ortu: 'Putri Bapak Agus & Ibu Dewi', cerita: JSON.stringify({ type: 'yearly-story', entries: [{ year: '2022', title: 'Pertama bertemu', text: '' }, { year: '2026', title: 'Memilih selamanya', text: '' }] }), kutipan: '', pengantar: 'Kehadiran dan doa Anda berarti bagi kami.' } : SAMPLE_TEXT;
   const photos = resolveTemplateSamplePhotos(layout, globalPhotos);
   const data: InvitationViewData['data'] = {};
   for (const section of layout.sections) {
     const values: Record<string, string> = {};
     for (const f of section.fields) {
       if (f.type === 'text' || f.type === 'textarea' || f.type === 'url') {
-        if (SAMPLE_TEXT[f.key]) values[f.key] = SAMPLE_TEXT[f.key]!;
+        if (texts[f.key]) values[f.key] = texts[f.key]!;
       } else if (f.type === 'datetime') {
         const d = dates[f.key as keyof typeof dates];
         if (d) values[f.key] = d;
@@ -73,6 +75,7 @@ export function sampleView(layout: Pick<Layout, 'theme' | 'sections' | 'musik'> 
     data[section] = { ...(data[section] ?? {}), [key]: list ? ids : ids[0]! };
   };
   const coverLayouts = layout.coverLayouts ?? [];
+  if ((layout.theme.motif ?? layout.theme.preset) === 'catatan-kita') put('cover', 'foto', ['cover']);
   if (coverLayouts.length > 0 && has('cover', 'tata_letak')) {
     put('cover', 'foto', ['cover']);
     data.cover = { ...(data.cover ?? {}), tata_letak: coverLayout && coverLayouts.includes(coverLayout) ? coverLayout : defaultCoverLayout(coverLayouts, layout.coverDefault) };

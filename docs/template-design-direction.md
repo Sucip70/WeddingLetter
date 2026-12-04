@@ -1,0 +1,51 @@
+# Arah Desain Template WeddingLetter
+
+## Preferensi yang disetujui pengguna
+
+Diperbarui 3 Desember 2026. Panduan proyek untuk riset dan desain template berikutnya.
+
+- Acuan utama koleksi baru: undangan pernikahan digital Indonesia dengan demo website nyata, bukan undangan cetak luar negeri atau poster editorial semata.
+- Pengguna menyukai referensi Sketsa Asmara (Kala Bertemu), Floral 01 dan Minimalis 02 (INVIT), serta menyetujui kumpulan referensi lokal yang ditampilkan pada 3 Desember 2026.
+- Preferensi visual: muda, personal, romantis, mudah dikenali sebagai undangan digital; boleh memakai foto penuh, ilustrasi/sketsa, floral, kolase atau tanpa foto.
+- Pengguna menilai gaya tersebut diminati anak muda. Ini masukan produk dari pengguna, bukan hasil survei atau data penjualan yang sudah diverifikasi.
+- Jangan mengulang formula bunga pojok + foto persegi di tengah + nama di bawah untuk seluruh koleksi. Variasikan komposisi dan cara bercerita, bukan hanya warna atau jenis bunga.
+- Jangan membatasi seluruh koleksi ke editorial, retro, typography-only, atau color block; arah tersebut sebelumnya belum sesuai dengan referensi yang dicari pengguna.
+
+## Batas implementasi
+
+- Rencana koleksi Rp20.000: statis, tanpa animasi. Demo referensi boleh bergerak; adaptasi mengambil bahasa visual dan layout, bukan ketergantungan pada efek.
+- Nama, tanggal, penerima, foto, dan konten undangan tetap dinamis. Artwork produksi harus bebas tulisan dan foto permanen.
+- Ornamen raster PNG/WebP; jangan membuat ornamen SVG.
+- Foto berbingkai menggunakan persegi panjang, bukan jendela atau lengkungan. Bentuk pada situs referensi bukan persetujuan otomatis untuk mengubah aturan ini.
+- Gulir vertikal tanpa navigasi bawah. Lindungi area teks, penerima, dan CTA; uji nama panjang, tanpa foto, serta berbagai ukuran layar.
+- Riset dan preview dahulu sebelum produksi massal. Referensi tidak memberi izin menyalin, mengambil, atau mendistribusikan aset pihak lain.
+
+## Referensi lokal awal
+
+- [Sketsa Asmara — Kala Bertemu](https://kalabertemu.id/preview/sketsa-asmara): ilustrasi pasangan memegang foto, doodle floral, karakter tulisan santai.
+- [Floral 01 — INVIT](https://invitation.invit.id/tema/floral-01/?to=Nama+Tamu): warna hangat dan dedaunan yang menyatu dengan komposisi foto. Bentuk lingkaran pada referensi bukan aturan produksi WeddingLetter.
+- [Minimalis 02 — INVIT](https://invitation.invit.id/tema/minimalis-02/?to=Nama+Tamu): foto memenuhi latar dengan tulisan kontras dan sapaan penerima.
+- [Harmony Maroon — UndanganDigital.id](https://web.undangandigital.id/harmony-maroon/nama-tamu/): contoh komposisi karakter pengantin tanpa foto. Jangan menganggap karakter 3D sebagai gaya wajib.
+- [Cottage Garden — INVIT](https://invitation.invit.id/tema/cottage-garden/?to=Nama+Tamu): contoh pembuka berbasis foto penuh.
+- [Katalog Wedew](https://wedew.id/tema): sumber eksplorasi tema Indonesia; tiap desain perlu diperiksa demonya sebelum dinilai.
+
+## Referensi tambahan yang ditinjau
+
+Demo berikut dibuka dan dilihat pada 3 Desember 2026. Belum merupakan persetujuan pengguna terhadap masing-masing desain.
+
+- [Memori Kecil Kita — Kala Bertemu](https://kalabertemu.id/preview/memori-kecil-kita): dua foto bergaya cetak instan, selotip pastel, sedikit rotasi, judul dan sapaan dalam komposisi scrapbook krem-maroon. Pembelajaran: foto pengguna dapat membangun karakter desain tanpa dekorasi berat. Label masa kecil pada demo tidak boleh dipaksakan bila pengguna tidak mengunggah foto masa kecil.
+- [Coretan Ria — Kala Bertemu](https://kalabertemu.id/preview/coretan-ria): kertas titik, karakter doodle, bingkai gambar tangan, potongan selotip, label penerima, dan aksen coral-kuning. Pembelajaran: satu bahasa ilustrasi konsisten dapat memberi identitas muda tanpa material mewah.
+- [Surat Hijau — Kala Bertemu](https://kalabertemu.id/preview/surat-hijau): amplop olive bertekstur dengan lipatan diagonal, nama putih dan tanggal kecil. Pembelajaran: bentuk stationery dapat menjadi komposisi utama; untuk paket statis ambil tampilan visual tanpa animasi buka amplop.
+- [Wed Watercolor 01 — Ivanna Digital](https://ivannadigital.id/wed-watercolor-01/): sapuan watercolor maroon diagonal, dedaunan cokelat-emas, bidang putih, dan judul serif besar. Pembelajaran: sapuan warna asimetris dapat menghubungkan bagian halaman, tidak selalu memerlukan bingkai foto tengah.
+
+Tangkapan layar riset disimpan di `.tmp/indonesia-digital-references/` yang diabaikan Git; bukan aset produksi atau aset yang boleh didistribusikan ulang.
+
+## Konsep Catatan Kita yang disimpan
+
+Pada 3 Desember 2026 pengguna menyukai rancangan Catatan Kita dan awalnya meminta menyimpannya, lalu mengeksplorasi rancangan lain. Selanjutnya pengguna meminta menerapkan rancangan pertama: Catatan Kita kini diimplementasikan sebagai template Basic statis Rp20.000 dan ditambahkan ke katalog lokal. Belum diterbitkan ke lingkungan remote. Detail aset dan implementasi: `artwork-handoff/basic/catatan-kita/IMPLEMENTATION.md`.
+
+- Arsip preview: `artwork-handoff/basic/catatan-kita/review-v1.png`. PNG lokal disalin dari hasil imagegen; file mentah diabaikan Git sesuai aturan repositori, sehingga perlu backup terpisah sebelum membersihkan workspace.
+- Identitas: kertas buku krem bergaris dengan lubang binder, tinta biru, aksen coral dan mustard, foto persegi seperti cetakan instan, selotip, dan coretan kecil. Tanpa floral mewah, ornamen emas, atau bingkai jendela.
+- Board empat bagian: sampul kolase foto dan penerima; mempelai dan cerita; kartu acara dan galeri; RSVP dan penutup.
+- Foto dan seluruh tulisan dalam PNG hanya mockup. Implementasi kelak wajib memisahkan artwork raster dari foto dan teks dinamis; gulir vertikal tanpa animasi dan tanpa navigasi bawah.
+- Dibuat dengan imagegen bawaan, bukan SVG atau CLI. Arah prompt: high-fidelity Indonesian digital wedding invitation review board, four consecutive mobile sections, blue-cream scrapbook stationery, rectangular replaceable couple photos, paper tape and small doodles, readable Indonesian sample text, static vertical scroll, no flowers or ornate gold, no app navigation.

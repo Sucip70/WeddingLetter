@@ -7,8 +7,9 @@ import { PrismaClient } from "../src/generated/prisma/client.js";
 import { DEMO_SLOTS, defaultKey } from "../src/demo-photos/demo-photos.slots.js";
 import { uploadDefaultFile } from "../src/demo-photos/demo-photos.service.js";
 import { StorageService } from "../src/storage/storage.service.js";
-import { autoPalettes, BASIC_DESIGN_IDS, BASIC_PALETTES, basicPalettes, DESIGNS } from "../src/templates/themes.js";
+import { autoPalettes, BASIC_DESIGN_IDS, BASIC_ONLY_DESIGN_IDS, BASIC_PALETTES, basicPalettes, DESIGNS } from "../src/templates/themes.js";
 import { RASTER_ARTWORK, seasonalArtworkFor } from "../src/templates/artwork.js";
+import { CATATAN_KITA_TEMPLATE } from "../src/templates/catatan-kita.js";
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
@@ -58,9 +59,11 @@ const SEKAR_KERATON_SAMPLE_PHOTOS = {
 function buildTemplates() {
   const rows: { name: string; category: string; tier: "BASIC" | "STANDARD" | "PREMIUM"; price: number; includedWeeks: number; status?: "DRAFT"; artworkVersionId?: string; layoutSchema: object }[] = [];
   for (const design of DESIGNS) {
+    if (design.id === 'catatan-kita') { rows.push(CATATAN_KITA_TEMPLATE); continue; }
     const palettes = design.id === "rustic" ? BASIC_PALETTES : autoPalettes(design);
     for (const tier of ["BASIC", "STANDARD", "PREMIUM"] as const) {
       if (tier === "BASIC" && !BASIC_DESIGN_IDS.includes(design.id)) continue;
+      if (tier !== "BASIC" && BASIC_ONLY_DESIGN_IDS.includes(design.id)) continue;
       const cfg = TIERS[tier];
       const seasonalArtwork = seasonalArtworkFor(design.id);
       const artwork = seasonalArtwork ?? RASTER_ARTWORK[design.id]?.();
