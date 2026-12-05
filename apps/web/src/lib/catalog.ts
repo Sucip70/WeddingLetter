@@ -40,9 +40,19 @@ export function groupByDesign(all: Template[]): DesignEntry[] {
     const i = GROUP_ORDER.indexOf(g as ThemeGroup);
     return i === -1 ? GROUP_ORDER.length : i;
   };
-  return [...map.values()]
+  const entries = [...map.values()]
     .map((e) => ({ ...e, rows: e.rows.sort((a, b) => a.price - b.price) }))
     .sort((a, b) => groupRank(a.group) - groupRank(b.group));
+  // Tukar slot katalog, bukan identitas, harga, atau timestamp template.
+  // Bila salah satu desain tidak tersedia, pertahankan urutan yang ada.
+  for (const [first, second] of [['satin-serenade', 'marigold'], ['pita-merah', 'hortensia']]) {
+    const a = entries.findIndex((e) => e.key === first);
+    const b = entries.findIndex((e) => e.key === second);
+    if (a !== -1 && b !== -1 && entries[a].group === entries[b].group) {
+      [entries[a], entries[b]] = [entries[b], entries[a]];
+    }
+  }
+  return entries;
 }
 
 // Home previews and links must use selected tiers only. The full catalog still

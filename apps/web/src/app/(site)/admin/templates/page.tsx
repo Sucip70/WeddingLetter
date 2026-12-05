@@ -26,6 +26,7 @@ interface Row {
   sections: string[];
   theme: Theme;
   artwork?: Layout['artwork'];
+  designAssets?: Layout['designAssets'];
 }
 
 const STATUS_LABEL: Record<Row['status'], string> = { PUBLISHED: 'Tersedia', DRAFT: 'Draf', ARCHIVED: 'Arsip' };
@@ -112,7 +113,7 @@ export default async function AdminTemplates({ searchParams }: PageProps<'/admin
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {cards.map((d) => (
             <Link key={d.key} href={`/admin/templates/${d.main.id}`} className="group flex overflow-hidden rounded-2xl border border-line bg-paper transition-shadow hover:shadow-lg hover:shadow-ink/5">
-              <div className="w-28 shrink-0"><TemplateThumb theme={d.main.theme} imageUrl={d.main.thumbnailUrl} artwork={d.main.artwork} /></div>
+              <div className="w-28 shrink-0"><TemplateThumb theme={d.main.theme} imageUrl={d.main.thumbnailUrl} artwork={d.main.artwork} designAssets={d.main.designAssets} /></div>
               <div className="min-w-0 flex-1 p-4">
                 <p className="truncate font-semibold text-ink">{d.name}</p>
                 {d.rows.some((r) => r.showOnHome && r.status === 'PUBLISHED') && <Badge tone="sage">Tampil di Home</Badge>}

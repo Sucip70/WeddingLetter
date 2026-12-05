@@ -5,6 +5,7 @@ import type { TemplateTier } from '../generated/prisma/client.js';
 import { COVER_KINDS, availableCoverLayouts } from './cover-layouts.js';
 import { artworkManifestSchema } from './artwork.js';
 import type { ArtworkManifest } from './artwork.js';
+import { designAssetsSchema, type DesignAssets } from './design-assets.js';
 import { DESIGNS, GATE_KINDS, baseColors } from './themes.js';
 import type { BodyFont, GateSetting, HeadingFont, Palette } from './themes.js';
 
@@ -76,6 +77,7 @@ export interface TemplateLayout {
   coverDefault?: string;
   // Manifest artwork immutable yang ikut disalin ke snapshot saat order dibuat.
   artwork?: ArtworkManifest;
+  designAssets?: DesignAssets;
   // Foto contoh khusus template untuk katalog dan pratinjau. Slot yang kosong memakai foto demo global.
   samplePhotos?: Partial<Record<'cover' | 'groom' | 'bride' | 'gallery1' | 'gallery2' | 'gallery3' | 'gallery4', string>>;
 }
@@ -237,6 +239,7 @@ export const layoutInputSchema = z.object({
   rsvp: z.object({ allowed: z.boolean().optional() }).optional(), // legacy: diabaikan
   coverDefault: z.string().max(40).optional(),
   artwork: artworkManifestSchema.optional(),
+  designAssets: designAssetsSchema.optional(),
   samplePhotos: z.object({
     cover: samplePhotoUrl.optional(),
     groom: samplePhotoUrl.optional(),
@@ -290,6 +293,7 @@ export function normalizeLayout(raw: unknown, category = 'rustic'): TemplateLayo
     sections.push(buildSection(cfg.id, 'title' in cfg ? cfg.title : undefined, 'fields' in cfg ? cfg.fields : undefined));
   }
 
+  if (input.designAssets && input.designAssets.designId !== theme.motif) throw new BadRequestException('Design asset manifest does not match the template design');
   const musikAllowed = input.musik?.allowed ?? false;
   return {
     theme,
@@ -300,6 +304,7 @@ export function normalizeLayout(raw: unknown, category = 'rustic'): TemplateLayo
     coverLayouts: [],
     ...(input.coverDefault && COVER_KINDS.includes(input.coverDefault) ? { coverDefault: input.coverDefault } : {}),
     ...(input.artwork ? { artwork: input.artwork } : {}),
+    ...(input.designAssets ? { designAssets: input.designAssets } : {}),
     ...(input.samplePhotos && Object.values(input.samplePhotos).some(Boolean) ? { samplePhotos: input.samplePhotos } : {}),
   };
 }
@@ -564,5 +569,5 @@ export function toAuthoring(raw: unknown, category = 'rustic') {
     };
   });
   // Palet mentah (tanpa "bawaan" otomatis) supaya round-trip dengan builder tidak menyimpan entri turunan.
-  return { theme: norm.theme, sections, galeri: norm.galeri, musik: norm.musik, palettes: input.palettes ?? [], coverDefault: norm.coverDefault, artwork: norm.artwork, samplePhotos: norm.samplePhotos };
+  return { theme: norm.theme, sections, galeri: norm.galeri, musik: norm.musik, palettes: input.palettes ?? [], coverDefault: norm.coverDefault, artwork: norm.artwork, designAssets: norm.designAssets, samplePhotos: norm.samplePhotos };
 }

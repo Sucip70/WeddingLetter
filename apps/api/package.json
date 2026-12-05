@@ -30,6 +30,7 @@
     "artwork:raster": "tsx scripts/sync-raster-artwork.ts",
     "storage:migrate-prefixes": "tsx scripts/migrate-storage-prefixes.ts",
     "catalog:export": "tsx scripts/catalog.ts export",
+    "catalog:assets": "tsx scripts/catalog.ts assets",
     "catalog:check": "tsx scripts/catalog.ts check",
     "catalog:sync": "tsx scripts/catalog.ts sync",
     "catalog:publish": "tsx scripts/catalog.ts publish",

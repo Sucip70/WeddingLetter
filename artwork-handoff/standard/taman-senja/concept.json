@@ -1,0 +1,33 @@
+{
+  "name": "Taman Senja",
+  "status": "new-template-visual-concept-only",
+  "tier": "STANDARD",
+  "proposedPrice": 75000,
+  "visualRevision": "concept-v1",
+  "direction": "Celebratory contemporary garden wedding stationery with expressive matte gouache citrus/cosmos, plum/apricot/ivory palette, soft bracketed display serif and large natural prewedding photographs.",
+  "palette": [
+    "#552C48",
+    "#EDAC7D",
+    "#FFF3DD",
+    "#68704D",
+    "#C96745"
+  ],
+  "layoutChanges": [
+    "Photo-free illustrated invitation cover for a distinct catalog identity",
+    "Dominant full-bleed photo introduction after opening; names and parents in a horizontal name block",
+    "Photo-led vertical story timeline with room for variable text",
+    "Horizontal date bar and open event blocks instead of a giant date card",
+    "Separate gallery, RSVP and closing pages in continuation review"
+  ],
+  "rules": [
+    "No permanent illustrative couple; uploaded photos replaceable",
+    "No arched/oval/window photo frame",
+    "Illustration outside live name, guest, CTA and form areas",
+    "Reusable text-free PNG/WebP decoration layers in production, no SVG",
+    "No bottom navigation or Premium gate",
+    "Preview only, no production assets or application changes before approval"
+  ],
+  "imagegen": {
+    "mode": "built-in"
+  }
+}

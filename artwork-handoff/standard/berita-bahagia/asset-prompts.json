@@ -1,0 +1,19 @@
+{
+  "tool": "built-in imagegen",
+  "source": "exec-04ff0be7-958c-4ad0-b55b-a78614426102.png",
+  "prompt": "Use case: photorealistic-natural. Asset type: six photo samples for an original Indonesian newspaper-style wedding invitation, no design mockup. A clean 2-column by 3-row contact sheet with equal square photographs, no gutters or frames, no text. Same fictional adult Indonesian couple throughout: man with neat short dark hair in dark charcoal tailored suit, open-neck white shirt; woman with long dark hair tied in a low bun, elegant modest ivory dress with long sleeves. Warm candid editorial prewedding photographs with subtle analog film grain, primarily rich black and white. Bright old-city cream plaster facade and simple indoor window light, no identifiable monuments. Top-left: couple walking close together laughing, framed knees up with generous headroom; top-right: groom alone, waist-up portrait; middle-left: bride alone waist-up; middle-right: couple sitting on steps leaning together, spontaneous candid; bottom-left: hands interlaced with sleeves and rings, close detail; bottom-right: couple standing cheek-to-cheek warmly laughing, shoulders-up, both faces fully inside central 60% of frame. No newspaper held, no lettering, no logos or watermark, no doodles or floating ornaments. Natural anatomy, polished but relaxed young adult wedding editorial, not dramatic fashion advertising. Whole atlas portrait 2:3.",
+  "files": [
+    "cover",
+    "groom",
+    "bride",
+    "memory",
+    "detail",
+    "closing"
+  ],
+  "export": {
+    "width": 900,
+    "height": 900,
+    "format": "webp",
+    "note": "Cropped and upscaled from six-cell master, not native 900px photographs."
+  }
+}

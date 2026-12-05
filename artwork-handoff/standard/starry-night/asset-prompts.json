@@ -1,0 +1,38 @@
+{
+  "prompts": {
+    "background": {
+      "mode": "built-in",
+      "prompt": "Use case: stylized-concept. Production raster background for elegant contemporary Indonesian digital wedding invitation Starry Night, portrait 2:3. Reference image: approved four-panel Starry Night review, use the first panel background ONLY as style reference. Create a full-bleed flat sheet of subtly tactile midnight-navy handmade paper #111E39 with restrained slate #354764 cloudy fiber variations, no vignette dark holes. Very thin delicate muted champagne #C7B28C double orbital arcs along the top edge curving from upper left to upper right, one small refined eight-point engraved star near upper-right OUTSIDE the central typography corridor. At very bottom left a tiny restrained constellation of 5 fine dots and small four-point stars. Keep central 82% width and y15%-92% completely free of stars, lines and any strong pigment marks, calm for live names, photo, date, guest and CTA. Wedding stationery first, no cosmic scenery. Absolutely no text, letters, numerals, photos, people, moon, zodiac, planets, nebulas, flowers, border frame, UI, mockup shadows or perspective. No added objects. High resolution, straight-on flat material, opaque background."
+    },
+    "photo": {
+      "mode": "built-in",
+      "prompt": "Use case: photorealistic-natural. Asset type: ONE precisely aligned square 2x2 wedding photography contact sheet for Starry Night demo slots, four equal square edge-to-edge cells, zero gutters, no frames or text. Reference: approved Starry Night board is a style/pose reference ONLY; reconstruct the same fictional adult Indonesian couple coherently throughout: groom early thirties with wavy black hair, navy suit and open ivory shirt, bride late twenties with ivory hijab and intricately embroidered champagne-ivory long-sleeved wedding gown. Elegant authentic blue-hour terrace wedding photographs with slate blue evening sky, distant tiny warm string-light bokeh, softly lit lifelike skin, subtle fine film grain, no fantasy scenery. Top-left: close medium shot of both shoulder-to-shoulder, groom on left inclining his head toward bride on right, she smiles warmly toward camera, visible from waist upwards with safe headroom. Top-right: groom solo chest-up portrait, slight smile looking toward camera, torso and head entirely inside cell. Bottom-left: bride solo chest-up portrait, modest ivory hijab, gentle smile looking over her shoulder toward camera, full head inside cell. Bottom-right: both seated together from waist up, groom left laughing with head tipped slightly back, bride right leaning on his shoulder laughing, both fully contained with safe headroom. Each cell full color, equal size, 4 different poses not duplicate images. No lettering, watermark, collage decorations, borders, stationery, UI, illustrations or flowers. Refined real editorial photography, consistent two identities, believable hands."
+    },
+    "orbit": {
+      "mode": "built-in",
+      "prompt": "Use case: stylized-concept. Asset type: ONE reusable transparent PNG celestial stationery corner ornament for Starry Night Indonesian wedding invitation. Reference board second panel top-right astronomical fine-line detail, not an edit target. On a square fully transparent canvas create three extremely fine antique-champagne curved orbital arcs sweeping from the very top near x35% toward right edge near y80%, confined entirely to the upper-right/right-edge region. Tiny muted champagne star engraving and 5 delicate tiny dots arranged only along arcs, no center object, no zodiac, moon, planet or astrology symbols. Refined engraved ink lines with restrained matte champagne color #B69D74, subtle hand-inked texture, not shiny metallic yellow or neon. Airy minimal craftsmanship, over 75% of canvas transparent; lower-left half absolutely empty. Isolated flat ornament, no text, no photos, no paper, no background color, no frame, no shadows. Actual alpha transparency, not checkerboard painted in."
+    }
+  },
+  "sources": {
+    "navy": "exec-57efe8cd-8218-4ddc-aa30-0a4d449666fc.png",
+    "orbit": "exec-8f4c5aad-8e01-475a-a316-b8c95169f42f.png",
+    "photos": "exec-85f6182a-4804-49ef-a2e5-c77d1aed8f6e.png"
+  },
+  "orbit": {
+    "format": "webp",
+    "mediaType": "image/webp",
+    "width": 900,
+    "height": 900,
+    "space": "srgb",
+    "channels": 4,
+    "depth": "uchar",
+    "isProgressive": false,
+    "isPalette": false,
+    "hasProfile": false,
+    "hasAlpha": true,
+    "autoOrient": {
+      "width": 900,
+      "height": 900
+    }
+  }
+}

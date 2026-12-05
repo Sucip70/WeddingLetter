@@ -1,0 +1,1430 @@
+{
+  "schemaVersion": 1,
+  "designs": {
+    "catatan-kita": {
+      "schemaVersion": 1,
+      "designId": "catatan-kita",
+      "assets": {
+        "catatan-arrow": {
+          "url": "source-asset://catatan-arrow.webp",
+          "storageKey": "templates/catatan-kita/v1/arrow-6d0712f9e606.webp",
+          "contentType": "image/webp",
+          "width": 220,
+          "height": 121,
+          "sizeBytes": 9138,
+          "sha256": "6d0712f9e606f8fa586044a0a71767fcf347010a9ea8f78d2e427b9f560d0625"
+        },
+        "catatan-camera": {
+          "url": "source-asset://catatan-camera.webp",
+          "storageKey": "templates/catatan-kita/v1/camera-bf2c340f2030.webp",
+          "contentType": "image/webp",
+          "width": 216,
+          "height": 214,
+          "sizeBytes": 34016,
+          "sha256": "bf2c340f2030cb2b20bb738a1010f0db7c90b23586708278ae4138d4ebcf41da"
+        },
+        "catatan-clip": {
+          "url": "source-asset://catatan-clip.webp",
+          "storageKey": "templates/catatan-kita/v1/clip-c42dee6fb6b2.webp",
+          "contentType": "image/webp",
+          "width": 120,
+          "height": 222,
+          "sizeBytes": 15878,
+          "sha256": "c42dee6fb6b25c6b3560101bc84fbfc59ff587b8bd13124e381d82c2e839e143"
+        },
+        "catatan-demo-bride": {
+          "url": "source-asset://catatan-demo-bride.webp",
+          "storageKey": "templates/catatan-kita/v1/demo-bride-22a7ddf478ef.webp",
+          "contentType": "image/webp",
+          "width": 640,
+          "height": 800,
+          "sizeBytes": 39646,
+          "sha256": "22a7ddf478ef9330849e3fb192e698bc32a778e4bd6cf07553d1c495a59a159f"
+        },
+        "catatan-demo-closing": {
+          "url": "source-asset://catatan-demo-closing.webp",
+          "storageKey": "templates/catatan-kita/v1/demo-closing-7f16cfdca151.webp",
+          "contentType": "image/webp",
+          "width": 1100,
+          "height": 733,
+          "sizeBytes": 83038,
+          "sha256": "7f16cfdca1511687913d4d410cc9caf89f2a93fdcf86d7b4e35af6a9826db7f0"
+        },
+        "catatan-demo-cover": {
+          "url": "source-asset://catatan-demo-cover.webp",
+          "storageKey": "templates/catatan-kita/v1/demo-cover-7ae05cf89256.webp",
+          "contentType": "image/webp",
+          "width": 960,
+          "height": 1200,
+          "sizeBytes": 110304,
+          "sha256": "7ae05cf89256c2ca60862c2ec105c362974d3f32822061773b782e17683d50cc"
+        },
+        "catatan-demo-groom": {
+          "url": "source-asset://catatan-demo-groom.webp",
+          "storageKey": "templates/catatan-kita/v1/demo-groom-dad3d1de6c8d.webp",
+          "contentType": "image/webp",
+          "width": 640,
+          "height": 800,
+          "sizeBytes": 45320,
+          "sha256": "dad3d1de6c8de2c1de7f5047a4272a40ebf1931517381bc27b818336aed95437"
+        },
+        "catatan-demo-memory": {
+          "url": "source-asset://catatan-demo-memory.webp",
+          "storageKey": "templates/catatan-kita/v1/demo-memory-8aba688ae488.webp",
+          "contentType": "image/webp",
+          "width": 700,
+          "height": 875,
+          "sizeBytes": 91976,
+          "sha256": "8aba688ae488d42de79689432c67c73b2cbce7f2babfe4c42b6cafc7b14796a7"
+        },
+        "catatan-heart": {
+          "url": "source-asset://catatan-heart.webp",
+          "storageKey": "templates/catatan-kita/v1/heart-fc5acf4e934f.webp",
+          "contentType": "image/webp",
+          "width": 150,
+          "height": 179,
+          "sizeBytes": 18302,
+          "sha256": "fc5acf4e934f6d903a6651d656c409e56c2a358a2ddabcc0ac369d38f2f2d93c"
+        },
+        "catatan-hearts": {
+          "url": "source-asset://catatan-hearts.webp",
+          "storageKey": "templates/catatan-kita/v1/hearts-43104a6b43c4.webp",
+          "contentType": "image/webp",
+          "width": 265,
+          "height": 203,
+          "sizeBytes": 30834,
+          "sha256": "43104a6b43c49235e3a53ce0ad11b09399f91b353d2c2f55e61d157eddf9c11f"
+        },
+        "catatan-note": {
+          "url": "source-asset://catatan-note.webp",
+          "storageKey": "templates/catatan-kita/v1/note-7ae00f23483e.webp",
+          "contentType": "image/webp",
+          "width": 1000,
+          "height": 289,
+          "sizeBytes": 73794,
+          "sha256": "7ae00f23483e9d0ef1bfe88f69ba8ffa1f288efd4aa029555c0f791bcbd5c360"
+        },
+        "catatan-paper": {
+          "url": "source-asset://catatan-paper.webp",
+          "storageKey": "templates/catatan-kita/v1/paper-bd67bbe413ef.webp",
+          "contentType": "image/webp",
+          "width": 780,
+          "height": 1170,
+          "sizeBytes": 20400,
+          "sha256": "bd67bbe413ef4be20fd92b5c9056e21aa08c7c5f6813d3e2acae4f3e629fafe3"
+        },
+        "catatan-rays": {
+          "url": "source-asset://catatan-rays.webp",
+          "storageKey": "templates/catatan-kita/v1/rays-149fe00e2dae.webp",
+          "contentType": "image/webp",
+          "width": 126,
+          "height": 154,
+          "sizeBytes": 9872,
+          "sha256": "149fe00e2dae8f471f1ba96669d8c20b7076ed333e22cb5b1e5a08257197aca6"
+        },
+        "catatan-tape-blue": {
+          "url": "source-asset://catatan-tape-blue.webp",
+          "storageKey": "templates/catatan-kita/v1/tape-blue-1b7989abaf17.webp",
+          "contentType": "image/webp",
+          "width": 332,
+          "height": 140,
+          "sizeBytes": 69472,
+          "sha256": "1b7989abaf17a8930bec8c63352b70c024c7473a9e2e0e35fe83f8e2ece98d98"
+        },
+        "catatan-tape-gold": {
+          "url": "source-asset://catatan-tape-gold.webp",
+          "storageKey": "templates/catatan-kita/v1/tape-gold-41e6ed7eb4f3.webp",
+          "contentType": "image/webp",
+          "width": 318,
+          "height": 137,
+          "sizeBytes": 62240,
+          "sha256": "41e6ed7eb4f3a73e421a9e4fd2c84a0c63ca111131677bd5aa8c771fbeac798a"
+        },
+        "catatan-underline": {
+          "url": "source-asset://catatan-underline.webp",
+          "storageKey": "templates/catatan-kita/v1/underline-75108988e61a.webp",
+          "contentType": "image/webp",
+          "width": 318,
+          "height": 85,
+          "sizeBytes": 15170,
+          "sha256": "75108988e61a6958b1137cd78a3bdd2b2a7f8948c47f945d3f456e88aa674493"
+        }
+      }
+    },
+    "sepucuk-cerita": {
+      "schemaVersion": 1,
+      "designId": "sepucuk-cerita",
+      "assets": {
+        "sepucuk-demo-bride": {
+          "url": "source-asset://sepucuk-demo-bride.webp",
+          "storageKey": "templates/sepucuk-cerita/v1/demo-bride-f26ceb2e150e.webp",
+          "contentType": "image/webp",
+          "width": 640,
+          "height": 800,
+          "sizeBytes": 68674,
+          "sha256": "f26ceb2e150ecba698e181b9c0ed192faaf2951e235e91eb4cda758d6e70879f"
+        },
+        "sepucuk-demo-cover": {
+          "url": "source-asset://sepucuk-demo-cover.webp",
+          "storageKey": "templates/sepucuk-cerita/v1/demo-cover-90b4db55c7c1.webp",
+          "contentType": "image/webp",
+          "width": 1100,
+          "height": 1650,
+          "sizeBytes": 296582,
+          "sha256": "90b4db55c7c1ef819d28fe2c630b7c051320b6c034bcb007d6bac2999bc49274"
+        },
+        "sepucuk-demo-gallery": {
+          "url": "source-asset://sepucuk-demo-gallery.webp",
+          "storageKey": "templates/sepucuk-cerita/v1/demo-gallery-9be6f7b98b4f.webp",
+          "contentType": "image/webp",
+          "width": 1100,
+          "height": 880,
+          "sizeBytes": 165990,
+          "sha256": "9be6f7b98b4fa725493fced28dd3d77606a8980b682d23d0c9773bd67d649aa2"
+        },
+        "sepucuk-demo-groom": {
+          "url": "source-asset://sepucuk-demo-groom.webp",
+          "storageKey": "templates/sepucuk-cerita/v1/demo-groom-f984c2f491f6.webp",
+          "contentType": "image/webp",
+          "width": 640,
+          "height": 800,
+          "sizeBytes": 60034,
+          "sha256": "f984c2f491f6f750e6243be947a1c8697d4955d4e10d6d77b7d2a2e7d33a6e31"
+        },
+        "sepucuk-flourish": {
+          "url": "source-asset://sepucuk-flourish.webp",
+          "storageKey": "templates/sepucuk-cerita/v1/flourish-3633927c6a25.webp",
+          "contentType": "image/webp",
+          "width": 400,
+          "height": 66,
+          "sizeBytes": 14528,
+          "sha256": "3633927c6a255dc4c515509aa674e6879110057732d0e1914d59d294755cd315"
+        },
+        "sepucuk-paper": {
+          "url": "source-asset://sepucuk-paper.webp",
+          "storageKey": "templates/sepucuk-cerita/v1/paper-bccf2118ab92.webp",
+          "contentType": "image/webp",
+          "width": 780,
+          "height": 1170,
+          "sizeBytes": 44716,
+          "sha256": "bccf2118ab9263da4cd7a7ef5caa96136a025223d276687571f813387003f022"
+        },
+        "sepucuk-stamp-botanical": {
+          "url": "source-asset://sepucuk-stamp-botanical.webp",
+          "storageKey": "templates/sepucuk-cerita/v1/stamp-botanical-1ff7dc22f1a7.webp",
+          "contentType": "image/webp",
+          "width": 237,
+          "height": 310,
+          "sizeBytes": 90460,
+          "sha256": "1ff7dc22f1a766f96f77190b0d2ab4a0ff758c3f1393a10f0c912dfdcf0319dc"
+        },
+        "sepucuk-stamp-date": {
+          "url": "source-asset://sepucuk-stamp-date.webp",
+          "storageKey": "templates/sepucuk-cerita/v1/stamp-date-4596a69a0f41.webp",
+          "contentType": "image/webp",
+          "width": 246,
+          "height": 313,
+          "sizeBytes": 91906,
+          "sha256": "4596a69a0f415bbe37fb51e9cf3178fc500cd7e8bb9a49819aa7535ae6aaa60b"
+        },
+        "sepucuk-stamp-heart": {
+          "url": "source-asset://sepucuk-stamp-heart.webp",
+          "storageKey": "templates/sepucuk-cerita/v1/stamp-heart-0c4f788a94c5.webp",
+          "contentType": "image/webp",
+          "width": 238,
+          "height": 310,
+          "sizeBytes": 86172,
+          "sha256": "0c4f788a94c5b8714ace8726544b851c7e374533d497fe856694db3fb8146a99"
+        },
+        "sepucuk-waves-rust": {
+          "url": "source-asset://sepucuk-waves-rust.webp",
+          "storageKey": "templates/sepucuk-cerita/v1/waves-rust-8dde72fc1956.webp",
+          "contentType": "image/webp",
+          "width": 333,
+          "height": 155,
+          "sizeBytes": 32262,
+          "sha256": "8dde72fc1956c617e2406e6fb1e885e5c47e0c53f2afc93bd1bcc0f20e77ab9b"
+        },
+        "sepucuk-waves-sage": {
+          "url": "source-asset://sepucuk-waves-sage.webp",
+          "storageKey": "templates/sepucuk-cerita/v1/waves-sage-7de98df06392.webp",
+          "contentType": "image/webp",
+          "width": 335,
+          "height": 156,
+          "sizeBytes": 31552,
+          "sha256": "7de98df06392776bc2fd7a52b89accd80eabbef1dc521e08e3029ef54d06e973"
+        }
+      }
+    },
+    "satu-frekuensi": {
+      "schemaVersion": 1,
+      "designId": "satu-frekuensi",
+      "assets": {
+        "frekuensi-demo-1": {
+          "url": "source-asset://frekuensi-demo-1.webp",
+          "storageKey": "templates/satu-frekuensi/v1/demo-1-c50ffed72803.webp",
+          "contentType": "image/webp",
+          "width": 800,
+          "height": 800,
+          "sizeBytes": 38332,
+          "sha256": "c50ffed7280373c93786fd8890ca29dbf7fffd9924bba65aefb90182d867ebc0"
+        },
+        "frekuensi-demo-2": {
+          "url": "source-asset://frekuensi-demo-2.webp",
+          "storageKey": "templates/satu-frekuensi/v1/demo-2-38460e91ea98.webp",
+          "contentType": "image/webp",
+          "width": 800,
+          "height": 800,
+          "sizeBytes": 42628,
+          "sha256": "38460e91ea9896a6c4a1a3e45b63198fcbd721ce318d1175ae578294a9e4a12e"
+        },
+        "frekuensi-demo-3": {
+          "url": "source-asset://frekuensi-demo-3.webp",
+          "storageKey": "templates/satu-frekuensi/v1/demo-3-adf84b46b6c6.webp",
+          "contentType": "image/webp",
+          "width": 800,
+          "height": 800,
+          "sizeBytes": 45094,
+          "sha256": "adf84b46b6c60e7120b96ad86bd27b6784789d9e082bdb75e253c794663cdf92"
+        },
+        "frekuensi-demo-4": {
+          "url": "source-asset://frekuensi-demo-4.webp",
+          "storageKey": "templates/satu-frekuensi/v1/demo-4-85bf421259a2.webp",
+          "contentType": "image/webp",
+          "width": 800,
+          "height": 800,
+          "sizeBytes": 42344,
+          "sha256": "85bf421259a22830ad1faf8dbb8837bde1c7b4dbf95a40e9c26251bfb266e5dc"
+        },
+        "frekuensi-demo-5": {
+          "url": "source-asset://frekuensi-demo-5.webp",
+          "storageKey": "templates/satu-frekuensi/v1/demo-5-b3a006e54ba0.webp",
+          "contentType": "image/webp",
+          "width": 800,
+          "height": 800,
+          "sizeBytes": 39686,
+          "sha256": "b3a006e54ba0bc947da4d283590027508341eb0dcfd209daf253a6672c170c3b"
+        },
+        "frekuensi-demo-bride": {
+          "url": "source-asset://frekuensi-demo-bride.webp",
+          "storageKey": "templates/satu-frekuensi/v1/demo-bride-f34cfa3d3788.webp",
+          "contentType": "image/webp",
+          "width": 1000,
+          "height": 563,
+          "sizeBytes": 28622,
+          "sha256": "f34cfa3d3788e41270358582a13b406f7bfc7e306bda2d901326dc7bc7dbd35f"
+        },
+        "frekuensi-demo-groom": {
+          "url": "source-asset://frekuensi-demo-groom.webp",
+          "storageKey": "templates/satu-frekuensi/v1/demo-groom-9822a7002e90.webp",
+          "contentType": "image/webp",
+          "width": 1000,
+          "height": 563,
+          "sizeBytes": 34920,
+          "sha256": "9822a7002e90930448b4057d7691e6a2b177b33981354f95a2d656a3258c33f1"
+        },
+        "frekuensi-hearts": {
+          "url": "source-asset://frekuensi-hearts.webp",
+          "storageKey": "templates/satu-frekuensi/v1/hearts-d4c74064bf61.webp",
+          "contentType": "image/webp",
+          "width": 300,
+          "height": 259,
+          "sizeBytes": 20076,
+          "sha256": "d4c74064bf61cc5d626bb9874ba89f90254961a6a9cb06c8d59eb272b2119b95"
+        },
+        "frekuensi-star": {
+          "url": "source-asset://frekuensi-star.webp",
+          "storageKey": "templates/satu-frekuensi/v1/star-d05c53d2ba48.webp",
+          "contentType": "image/webp",
+          "width": 300,
+          "height": 329,
+          "sizeBytes": 33640,
+          "sha256": "d05c53d2ba48fac5659d367ea07cf71e2afa7ec122d1fad844f4a25abea44d62"
+        },
+        "frekuensi-underline": {
+          "url": "source-asset://frekuensi-underline.webp",
+          "storageKey": "templates/satu-frekuensi/v1/underline-658ad1d6d92f.webp",
+          "contentType": "image/webp",
+          "width": 500,
+          "height": 58,
+          "sizeBytes": 7722,
+          "sha256": "658ad1d6d92f6038cc17589a4989e44b6acd3937aa3126e7ec747a9afec5fdc5"
+        },
+        "sepucuk-paper": {
+          "url": "source-asset://sepucuk-paper.webp",
+          "storageKey": "templates/satu-frekuensi/v1/sepucuk-paper-bccf2118ab92.webp",
+          "contentType": "image/webp",
+          "width": 780,
+          "height": 1170,
+          "sizeBytes": 44716,
+          "sha256": "bccf2118ab9263da4cd7a7ef5caa96136a025223d276687571f813387003f022"
+        }
+      }
+    },
+    "simpul-bahagia": {
+      "schemaVersion": 1,
+      "designId": "simpul-bahagia",
+      "assets": {
+        "sepucuk-paper": {
+          "url": "source-asset://sepucuk-paper.webp",
+          "storageKey": "templates/simpul-bahagia/v1/sepucuk-paper-bccf2118ab92.webp",
+          "contentType": "image/webp",
+          "width": 780,
+          "height": 1170,
+          "sizeBytes": 44716,
+          "sha256": "bccf2118ab9263da4cd7a7ef5caa96136a025223d276687571f813387003f022"
+        },
+        "simpul-bow": {
+          "url": "source-asset://simpul-bow.webp",
+          "storageKey": "templates/simpul-bahagia/v1/bow-4c646141e2d0.webp",
+          "contentType": "image/webp",
+          "width": 1000,
+          "height": 321,
+          "sizeBytes": 79510,
+          "sha256": "4c646141e2d0dd576027353023a2c36e0b4257f773f3389da43683ab9b82e4ae"
+        },
+        "simpul-demo-bride": {
+          "url": "source-asset://simpul-demo-bride.webp",
+          "storageKey": "templates/simpul-bahagia/v1/demo-bride-f6cb104503aa.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 72312,
+          "sha256": "f6cb104503aa0beca6bd954e856a360e13028516110dd879cd3a80508827f26d"
+        },
+        "simpul-demo-cover": {
+          "url": "source-asset://simpul-demo-cover.webp",
+          "storageKey": "templates/simpul-bahagia/v1/demo-cover-02b715338029.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 92254,
+          "sha256": "02b71533802952568bd9a5706cafb8a6e73b97e198af79a280015086e24b2a2e"
+        },
+        "simpul-demo-groom": {
+          "url": "source-asset://simpul-demo-groom.webp",
+          "storageKey": "templates/simpul-bahagia/v1/demo-groom-377a221c9c35.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 63588,
+          "sha256": "377a221c9c35595454d8aff336bd3b1af7913a4e74da62ff5619dd837ee185b4"
+        },
+        "simpul-demo-memory": {
+          "url": "source-asset://simpul-demo-memory.webp",
+          "storageKey": "templates/simpul-bahagia/v1/demo-memory-58c0190038e1.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 84916,
+          "sha256": "58c0190038e1ec574bb9cb8cccdb44b9ed5644debd0d1d53b02597958e3dec82"
+        },
+        "simpul-divider": {
+          "url": "source-asset://simpul-divider.webp",
+          "storageKey": "templates/simpul-bahagia/v1/divider-1acf3980339b.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 111,
+          "sizeBytes": 25658,
+          "sha256": "1acf3980339b0df66ba7cb1ae16c7e845b978ca786d1470fba2119fc7ccef281"
+        },
+        "simpul-flowers": {
+          "url": "source-asset://simpul-flowers.webp",
+          "storageKey": "templates/simpul-bahagia/v1/flowers-008779201414.webp",
+          "contentType": "image/webp",
+          "width": 400,
+          "height": 495,
+          "sizeBytes": 75212,
+          "sha256": "0087792014149ed0b4f33b5001d6ce88748f74b23b7972306f2a7a5c90bc5595"
+        },
+        "simpul-ribbon": {
+          "url": "source-asset://simpul-ribbon.webp",
+          "storageKey": "templates/simpul-bahagia/v1/ribbon-4145724ba538.webp",
+          "contentType": "image/webp",
+          "width": 480,
+          "height": 2068,
+          "sizeBytes": 117954,
+          "sha256": "4145724ba53825ab7481c9d41ea063f0ae03babae73775f58f27ddbd85fc340b"
+        },
+        "simpul-stem": {
+          "url": "source-asset://simpul-stem.webp",
+          "storageKey": "templates/simpul-bahagia/v1/stem-946433a26918.webp",
+          "contentType": "image/webp",
+          "width": 400,
+          "height": 976,
+          "sizeBytes": 133786,
+          "sha256": "946433a26918aa1346df7303a2327de4139c2e3365e530ff4afff6efecde05e4"
+        }
+      }
+    },
+    "ruang-temu": {
+      "schemaVersion": 1,
+      "designId": "ruang-temu",
+      "assets": {
+        "ruang-demo-bride": {
+          "url": "source-asset://ruang-demo-bride.webp",
+          "storageKey": "templates/ruang-temu/v1/demo-bride-15a7dc9b64a3.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 60394,
+          "sha256": "15a7dc9b64a34225b640cabe0b6248761a82060f45468effa4e027b9a83df349"
+        },
+        "ruang-demo-cover": {
+          "url": "source-asset://ruang-demo-cover.webp",
+          "storageKey": "templates/ruang-temu/v1/demo-cover-ce8aef2e784c.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 66656,
+          "sha256": "ce8aef2e784cf11f80df1c08e5c4cbe4a7edec5c3ef3f9d11ea369c3481f50b6"
+        },
+        "ruang-demo-groom": {
+          "url": "source-asset://ruang-demo-groom.webp",
+          "storageKey": "templates/ruang-temu/v1/demo-groom-d7cdfbe727b8.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 35636,
+          "sha256": "d7cdfbe727b8283ff532e5f783dca2f71c9e0a2458e5bde456e7dc114c90dbdb"
+        },
+        "ruang-demo-memory": {
+          "url": "source-asset://ruang-demo-memory.webp",
+          "storageKey": "templates/ruang-temu/v1/demo-memory-c36dfcff3361.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 54530,
+          "sha256": "c36dfcff33611102e0631dec113989653a440b7510b84ed5bacaec0294148cc5"
+        }
+      }
+    },
+    "starry-night": {
+      "schemaVersion": 1,
+      "designId": "starry-night",
+      "assets": {
+        "sepucuk-paper": {
+          "url": "source-asset://sepucuk-paper.webp",
+          "storageKey": "templates/starry-night/v1/sepucuk-paper-bccf2118ab92.webp",
+          "contentType": "image/webp",
+          "width": 780,
+          "height": 1170,
+          "sizeBytes": 44716,
+          "sha256": "bccf2118ab9263da4cd7a7ef5caa96136a025223d276687571f813387003f022"
+        },
+        "starry-demo-bride": {
+          "url": "source-asset://starry-demo-bride.webp",
+          "storageKey": "templates/starry-night/v1/demo-bride-73012b1cfdaa.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 56978,
+          "sha256": "73012b1cfdaa6d5d43d2ecb217f5fb5085750f9c1cf0cbfc9b39e13921cb0393"
+        },
+        "starry-demo-cover": {
+          "url": "source-asset://starry-demo-cover.webp",
+          "storageKey": "templates/starry-night/v1/demo-cover-d3887c4bbda1.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 72702,
+          "sha256": "d3887c4bbda1440855efb2250377c47c0e73b995cafc310f5f9137ce0bb650ae"
+        },
+        "starry-demo-groom": {
+          "url": "source-asset://starry-demo-groom.webp",
+          "storageKey": "templates/starry-night/v1/demo-groom-1793dc675fcc.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 40914,
+          "sha256": "1793dc675fcc8f6d42fa0d95d3035176fb9e8833c0b4d85402f30330756238e6"
+        },
+        "starry-demo-memory": {
+          "url": "source-asset://starry-demo-memory.webp",
+          "storageKey": "templates/starry-night/v1/demo-memory-c373094405be.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 78050,
+          "sha256": "c373094405be269b0dd0e4bfc707287c1a252440548c47067b77a767b0aa1ea4"
+        },
+        "starry-navy": {
+          "url": "source-asset://starry-navy.webp",
+          "storageKey": "templates/starry-night/v1/navy-a3f43fb18626.webp",
+          "contentType": "image/webp",
+          "width": 1200,
+          "height": 1800,
+          "sizeBytes": 152302,
+          "sha256": "a3f43fb18626bd24051ad8748f4180a8b55a030a90a231d0ddf7ae9d44efcb90"
+        },
+        "starry-orbit": {
+          "url": "source-asset://starry-orbit.webp",
+          "storageKey": "templates/starry-night/v1/orbit-dc54659ce71b.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 47672,
+          "sha256": "dc54659ce71bf08d76b3b1b40f530a76ea37d6d98484785445182ecf7f2868e5"
+        }
+      }
+    },
+    "coffee-books": {
+      "schemaVersion": 1,
+      "designId": "coffee-books",
+      "assets": {
+        "coffee-books": {
+          "url": "source-asset://coffee-books.webp",
+          "storageKey": "templates/coffee-books/v1/books-a4621fb9053e.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 450,
+          "sizeBytes": 134292,
+          "sha256": "a4621fb9053ed031f4de2c87d22743c0f1bfdae4a1b061b61deffbad97609428"
+        },
+        "coffee-cloth": {
+          "url": "source-asset://coffee-cloth.webp",
+          "storageKey": "templates/coffee-books/v1/cloth-9bf04f43e183.webp",
+          "contentType": "image/webp",
+          "width": 1000,
+          "height": 1000,
+          "sizeBytes": 379430,
+          "sha256": "9bf04f43e183e283cf996944bbb09714eecba0546a78c35da5736f423e8e75e2"
+        },
+        "coffee-cup": {
+          "url": "source-asset://coffee-cup.webp",
+          "storageKey": "templates/coffee-books/v1/cup-899e9206a998.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 600,
+          "sizeBytes": 51598,
+          "sha256": "899e9206a9983003e8067030bffcaf300cf7bb90fe40025bd7e3e1bc8857053d"
+        },
+        "coffee-demo-bride": {
+          "url": "source-asset://coffee-demo-bride.webp",
+          "storageKey": "templates/coffee-books/v1/demo-bride-b5a21137f769.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 52952,
+          "sha256": "b5a21137f76907836c92dbab51c64d69fbfd8599760fe2e7649bdc1581a2100b"
+        },
+        "coffee-demo-closing": {
+          "url": "source-asset://coffee-demo-closing.webp",
+          "storageKey": "templates/coffee-books/v1/demo-closing-23ef85b05575.webp",
+          "contentType": "image/webp",
+          "width": 1000,
+          "height": 749,
+          "sizeBytes": 110946,
+          "sha256": "23ef85b05575d6a58ce6cfc229517c48a42c0344bd21abe8770bd75807473e4a"
+        },
+        "coffee-demo-conversation": {
+          "url": "source-asset://coffee-demo-conversation.webp",
+          "storageKey": "templates/coffee-books/v1/demo-conversation-8e02dead4a81.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 76274,
+          "sha256": "8e02dead4a81665179afa7918d6b520ce10bae7332e38b9a9cd0b1667306bd15"
+        },
+        "coffee-demo-cover": {
+          "url": "source-asset://coffee-demo-cover.webp",
+          "storageKey": "templates/coffee-books/v1/demo-cover-3291f232964c.webp",
+          "contentType": "image/webp",
+          "width": 1000,
+          "height": 749,
+          "sizeBytes": 115716,
+          "sha256": "3291f232964c3d21f9f963c18849ee19e55ec35b07ae40c3065095151e2d3b8e"
+        },
+        "coffee-demo-groom": {
+          "url": "source-asset://coffee-demo-groom.webp",
+          "storageKey": "templates/coffee-books/v1/demo-groom-01a544641367.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 66846,
+          "sha256": "01a544641367375f026abf095ddc13f71faccd0ca7d4f5159590d1eb0fbe719f"
+        },
+        "coffee-demo-memory": {
+          "url": "source-asset://coffee-demo-memory.webp",
+          "storageKey": "templates/coffee-books/v1/demo-memory-791c29a56a4d.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 80186,
+          "sha256": "791c29a56a4ddb9cd8010d89c997b2cb459d0ccce5d26653c463f7fc1f13ec84"
+        },
+        "sepucuk-paper": {
+          "url": "source-asset://sepucuk-paper.webp",
+          "storageKey": "templates/coffee-books/v1/sepucuk-paper-bccf2118ab92.webp",
+          "contentType": "image/webp",
+          "width": 780,
+          "height": 1170,
+          "sizeBytes": 44716,
+          "sha256": "bccf2118ab9263da4cd7a7ef5caa96136a025223d276687571f813387003f022"
+        }
+      }
+    },
+    "fairytale": {
+      "schemaVersion": 1,
+      "designId": "fairytale",
+      "assets": {
+        "fairy-bridge": {
+          "url": "source-asset://fairy-bridge.webp",
+          "storageKey": "templates/fairytale/v1/bridge-c517c90ba788.webp",
+          "contentType": "image/webp",
+          "width": 1200,
+          "height": 600,
+          "sizeBytes": 156284,
+          "sha256": "c517c90ba7889a96ffe5e12c76d1c1e68ac94455caab099c753ddf5d3d9011a9"
+        },
+        "fairy-demo-bride": {
+          "url": "source-asset://fairy-demo-bride.webp",
+          "storageKey": "templates/fairytale/v1/demo-bride-31e84b909174.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 80800,
+          "sha256": "31e84b909174e59f7a39e2054d6698c6b144f554e22be7e3a2bded1e1802957c"
+        },
+        "fairy-demo-closing": {
+          "url": "source-asset://fairy-demo-closing.webp",
+          "storageKey": "templates/fairytale/v1/demo-closing-51b792733876.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 116400,
+          "sha256": "51b792733876bb36626145f8f71dd51180be485d119bebe55034fa32660bcbee"
+        },
+        "fairy-demo-conversation": {
+          "url": "source-asset://fairy-demo-conversation.webp",
+          "storageKey": "templates/fairytale/v1/demo-conversation-89490691a5f9.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 117218,
+          "sha256": "89490691a5f97ab7fb9e904d93152fceba8b8c75d8814e97fb689bb5b3ce9ac7"
+        },
+        "fairy-demo-cover": {
+          "url": "source-asset://fairy-demo-cover.webp",
+          "storageKey": "templates/fairytale/v1/demo-cover-5bc84798838f.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 122522,
+          "sha256": "5bc84798838f8f189a101a76c5abe287aee0443ebacf740a987c98e5854e9485"
+        },
+        "fairy-demo-groom": {
+          "url": "source-asset://fairy-demo-groom.webp",
+          "storageKey": "templates/fairytale/v1/demo-groom-b791d7973407.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 80290,
+          "sha256": "b791d79734077b7f47b2bc4ac80060872ba8a37dd0e2c7617a748c20ec4899fa"
+        },
+        "fairy-demo-memory": {
+          "url": "source-asset://fairy-demo-memory.webp",
+          "storageKey": "templates/fairytale/v1/demo-memory-993dd3069831.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 114516,
+          "sha256": "993dd306983145826431e6980c10685fbe6c90e7e1b1d99c482ce1fcdd9c99be"
+        },
+        "fairy-divider": {
+          "url": "source-asset://fairy-divider.webp",
+          "storageKey": "templates/fairytale/v1/divider-422ef299ecda.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 82,
+          "sizeBytes": 19722,
+          "sha256": "422ef299ecdac5f880c2ea8894b03234e6e524c1a3b6a91b2af557d82ca8a2ab"
+        },
+        "fairy-page": {
+          "url": "source-asset://fairy-page.webp",
+          "storageKey": "templates/fairytale/v1/page-0c3791cbf95f.webp",
+          "contentType": "image/webp",
+          "width": 1200,
+          "height": 1800,
+          "sizeBytes": 197220,
+          "sha256": "0c3791cbf95fcb0a4d093cb0656e3e71c960c40ffc26a0ab274817f86a34c295"
+        },
+        "fairy-path": {
+          "url": "source-asset://fairy-path.webp",
+          "storageKey": "templates/fairytale/v1/path-d5916b8d271a.webp",
+          "contentType": "image/webp",
+          "width": 1200,
+          "height": 800,
+          "sizeBytes": 249832,
+          "sha256": "d5916b8d271a3513a5108f1df1d9a35a24ce72a844b3b8eec99790c52bd9fa56"
+        }
+      }
+    },
+    "taman-senja": {
+      "schemaVersion": 1,
+      "designId": "taman-senja",
+      "assets": {
+        "senja-corner": {
+          "url": "source-asset://senja-corner.webp",
+          "storageKey": "templates/taman-senja/v1/corner-290da60d43be.webp",
+          "contentType": "image/webp",
+          "width": 1200,
+          "height": 800,
+          "sizeBytes": 232318,
+          "sha256": "290da60d43bef8b42db9eef562927d146c0233774aee62a15430c610c116832c"
+        },
+        "senja-cover": {
+          "url": "source-asset://senja-cover.webp",
+          "storageKey": "templates/taman-senja/v1/cover-18465d0af5b3.webp",
+          "contentType": "image/webp",
+          "width": 1200,
+          "height": 2612,
+          "sizeBytes": 399172,
+          "sha256": "18465d0af5b33d36bd55eb90262c1b7aa345dc583c12f24226e9b00f0f9160d3"
+        },
+        "senja-demo-bride": {
+          "url": "source-asset://senja-demo-bride.webp",
+          "storageKey": "templates/taman-senja/v1/demo-bride-72ddeb661e0a.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 90310,
+          "sha256": "72ddeb661e0a45e474138407a0e0a5ca36debd0eb1bb8a612ddbbe55a3c718c5"
+        },
+        "senja-demo-conversation": {
+          "url": "source-asset://senja-demo-conversation.webp",
+          "storageKey": "templates/taman-senja/v1/demo-conversation-0e2bb4c3ed82.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 204660,
+          "sha256": "0e2bb4c3ed82834b3c8b1918453bf18e0adfecc2408021e3d00bb77362c213eb"
+        },
+        "senja-demo-cover": {
+          "url": "source-asset://senja-demo-cover.webp",
+          "storageKey": "templates/taman-senja/v1/demo-cover-c000a4839b68.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 136206,
+          "sha256": "c000a4839b68af9ec8aa527c01336adc3eaae57244d3b8b320631d0b02bfeb0e"
+        },
+        "senja-demo-groom": {
+          "url": "source-asset://senja-demo-groom.webp",
+          "storageKey": "templates/taman-senja/v1/demo-groom-63fe2d4fd544.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 59556,
+          "sha256": "63fe2d4fd544e3917a07e3812257e141a95d09f717eddff64fe072b969956bd8"
+        },
+        "senja-demo-memory": {
+          "url": "source-asset://senja-demo-memory.webp",
+          "storageKey": "templates/taman-senja/v1/demo-memory-2ac66d86fea8.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 119168,
+          "sha256": "2ac66d86fea8ae19dbb93fd9fad3455cba85f389307079c4a0b8adc802f64245"
+        },
+        "senja-panel": {
+          "url": "source-asset://senja-panel.webp",
+          "storageKey": "templates/taman-senja/v1/panel-0e50cf9f8b98.webp",
+          "contentType": "image/webp",
+          "width": 1200,
+          "height": 1800,
+          "sizeBytes": 291044,
+          "sha256": "0e50cf9f8b983f75acf2070d68d01d20ab6c7f8146c661729ee1b775450313b9"
+        },
+        "senja-paper": {
+          "url": "source-asset://senja-paper.webp",
+          "storageKey": "templates/taman-senja/v1/paper-b811dfcc6d45.webp",
+          "contentType": "image/webp",
+          "width": 1200,
+          "height": 1800,
+          "sizeBytes": 138666,
+          "sha256": "b811dfcc6d457c64b69c14327d29c37b56c7d6a1cb1b6cc48d0210a68f2b57af"
+        }
+      }
+    },
+    "meja-kita": {
+      "schemaVersion": 1,
+      "designId": "meja-kita",
+      "assets": {
+        "meja-demo-bride": {
+          "url": "source-asset://meja-demo-bride.webp",
+          "storageKey": "templates/meja-kita/v1/demo-bride-e9604d58f4d2.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 63050,
+          "sha256": "e9604d58f4d25b5b3f88d37618c54b9b96706fdbfabdb37c8a4281d4df9ee156"
+        },
+        "meja-demo-closing": {
+          "url": "source-asset://meja-demo-closing.webp",
+          "storageKey": "templates/meja-kita/v1/demo-closing-69de8cac021c.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 54576,
+          "sha256": "69de8cac021cb36f9477ef9d54d8d762b4fba60b7eb6b133d365a63127f9dc91"
+        },
+        "meja-demo-cover": {
+          "url": "source-asset://meja-demo-cover.webp",
+          "storageKey": "templates/meja-kita/v1/demo-cover-7206ed1a2c0f.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 74288,
+          "sha256": "7206ed1a2c0f9e8a5c17ac710277b6089e5d2e1628b5635ef7eb0ac732e0b7ce"
+        },
+        "meja-demo-groom": {
+          "url": "source-asset://meja-demo-groom.webp",
+          "storageKey": "templates/meja-kita/v1/demo-groom-e879f3c5ed82.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 41866,
+          "sha256": "e879f3c5ed826904dbad7f177ada7f5a6bd443bd7afd9ad9905e1bf02f2504c6"
+        },
+        "meja-demo-memory": {
+          "url": "source-asset://meja-demo-memory.webp",
+          "storageKey": "templates/meja-kita/v1/demo-memory-36232999af7b.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 75532,
+          "sha256": "36232999af7b1ee71e6a647134d46e9a269c0af40fe2409500140c734a0536eb"
+        },
+        "meja-divider": {
+          "url": "source-asset://meja-divider.webp",
+          "storageKey": "templates/meja-kita/v1/divider-c1811bb60af2.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 138,
+          "sizeBytes": 18212,
+          "sha256": "c1811bb60af220acfb53aa8dac3abce947bbe58cb3c7d054d0cbaefe9fb843d8"
+        },
+        "meja-heart": {
+          "url": "source-asset://meja-heart.webp",
+          "storageKey": "templates/meja-kita/v1/heart-f2061e6591fb.webp",
+          "contentType": "image/webp",
+          "width": 1200,
+          "height": 1499,
+          "sizeBytes": 107218,
+          "sha256": "f2061e6591fbabef1b3d69ec7db0eeceac069a93e975c9c4e739178976406059"
+        },
+        "meja-lamp": {
+          "url": "source-asset://meja-lamp.webp",
+          "storageKey": "templates/meja-kita/v1/lamp-ec5afd88f69d.webp",
+          "contentType": "image/webp",
+          "width": 1200,
+          "height": 1600,
+          "sizeBytes": 145636,
+          "sha256": "ec5afd88f69d784129164322db2a56951df169c3f777a4c79ab2f07ec3b6011d"
+        },
+        "meja-table": {
+          "url": "source-asset://meja-table.webp",
+          "storageKey": "templates/meja-kita/v1/table-7079dea885b5.webp",
+          "contentType": "image/webp",
+          "width": 1200,
+          "height": 800,
+          "sizeBytes": 156560,
+          "sha256": "7079dea885b5d4f856b9e2a746176649a0d7c89f5b13e6f786025b20bd1091f1"
+        }
+      }
+    },
+    "berita-bahagia": {
+      "schemaVersion": 1,
+      "designId": "berita-bahagia",
+      "assets": {
+        "berita-demo-bride": {
+          "url": "source-asset://berita-demo-bride.webp",
+          "storageKey": "templates/berita-bahagia/v1/demo-bride-53ac54ac81c7.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 57534,
+          "sha256": "53ac54ac81c7acb08d5e7086da9736f257be5e00939668a69b27dae3c994ba0f"
+        },
+        "berita-demo-closing": {
+          "url": "source-asset://berita-demo-closing.webp",
+          "storageKey": "templates/berita-bahagia/v1/demo-closing-017cd981f17b.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 61312,
+          "sha256": "017cd981f17b5de82a7d4bb46996d1f707f387cc13443441d264f92a7989a5c8"
+        },
+        "berita-demo-cover": {
+          "url": "source-asset://berita-demo-cover.webp",
+          "storageKey": "templates/berita-bahagia/v1/demo-cover-bfbbd87e9a78.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 67888,
+          "sha256": "bfbbd87e9a78745cb2be967a61ddf20566e29ecd12e394bcabe4894601df5da1"
+        },
+        "berita-demo-detail": {
+          "url": "source-asset://berita-demo-detail.webp",
+          "storageKey": "templates/berita-bahagia/v1/demo-detail-508f83d0eb4e.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 59008,
+          "sha256": "508f83d0eb4e3c30cb8c4c9e62d2dbff327df5bf7f3bb48b36d56cdae6c3f83b"
+        },
+        "berita-demo-groom": {
+          "url": "source-asset://berita-demo-groom.webp",
+          "storageKey": "templates/berita-bahagia/v1/demo-groom-023a3b2c8050.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 51342,
+          "sha256": "023a3b2c80504e4a897c92c8f726e2091bf936a0e830cacca02a37085356b9cc"
+        },
+        "berita-demo-memory": {
+          "url": "source-asset://berita-demo-memory.webp",
+          "storageKey": "templates/berita-bahagia/v1/demo-memory-03ab8359fbe3.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 79610,
+          "sha256": "03ab8359fbe3d04b2ab14e0001f4c000b13f344005fef693e6c3d9a7e84236b3"
+        }
+      }
+    },
+    "satu-tujuan": {
+      "schemaVersion": 1,
+      "designId": "satu-tujuan",
+      "assets": {
+        "tujuan-cloth": {
+          "url": "source-asset://tujuan-cloth.webp",
+          "storageKey": "templates/satu-tujuan/v1/cloth-6e00b44e41a6.webp",
+          "contentType": "image/webp",
+          "width": 1200,
+          "height": 1800,
+          "sizeBytes": 301254,
+          "sha256": "6e00b44e41a61e3a27c0d1c66d96f5e963681b028c8afb776d12f6f8fa15aed1"
+        },
+        "tujuan-demo-bride": {
+          "url": "source-asset://tujuan-demo-bride.webp",
+          "storageKey": "templates/satu-tujuan/v1/demo-bride-b24f0f449293.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 50002,
+          "sha256": "b24f0f449293b976823aad42a89e50f95d6c33c80aa4514b7ba04e4edb2c41db"
+        },
+        "tujuan-demo-closing": {
+          "url": "source-asset://tujuan-demo-closing.webp",
+          "storageKey": "templates/satu-tujuan/v1/demo-closing-443528c37b2d.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 68782,
+          "sha256": "443528c37b2da8271294d32f8cbff9ba8406f90d0e654bee2e1f7d44e344586d"
+        },
+        "tujuan-demo-cover": {
+          "url": "source-asset://tujuan-demo-cover.webp",
+          "storageKey": "templates/satu-tujuan/v1/demo-cover-e67e14b58f43.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 84142,
+          "sha256": "e67e14b58f434ee000596c758118605889376791b070ac24016b7758aa0dbb55"
+        },
+        "tujuan-demo-detail": {
+          "url": "source-asset://tujuan-demo-detail.webp",
+          "storageKey": "templates/satu-tujuan/v1/demo-detail-e62556117fdb.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 67792,
+          "sha256": "e62556117fdb6779d6d2a5471521c0fe70e4a1cb4e92c3774bc10c3d017120c2"
+        },
+        "tujuan-demo-groom": {
+          "url": "source-asset://tujuan-demo-groom.webp",
+          "storageKey": "templates/satu-tujuan/v1/demo-groom-da6a9903efd0.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 54384,
+          "sha256": "da6a9903efd0408f1cac376ba33837d50516af32f4b09136844175eacb27e455"
+        },
+        "tujuan-demo-memory": {
+          "url": "source-asset://tujuan-demo-memory.webp",
+          "storageKey": "templates/satu-tujuan/v1/demo-memory-24d57891ebc9.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 66612,
+          "sha256": "24d57891ebc912769c58b8c61d6aa64a8658591a05bca4862c99a67af760f6d6"
+        }
+      }
+    },
+    "sisi-a-sisi-b": {
+      "schemaVersion": 1,
+      "designId": "sisi-a-sisi-b",
+      "assets": {
+        "sisi-demo-bride": {
+          "url": "source-asset://sisi-demo-bride.webp",
+          "storageKey": "templates/sisi-a-sisi-b/v1/demo-bride-f40b7bbb3b24.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 57860,
+          "sha256": "f40b7bbb3b24a696b875052b5eb72916788139d4c61953ce68681ae7abcb2295"
+        },
+        "sisi-demo-closing": {
+          "url": "source-asset://sisi-demo-closing.webp",
+          "storageKey": "templates/sisi-a-sisi-b/v1/demo-closing-3b62b702801b.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 60992,
+          "sha256": "3b62b702801b9dcc923f932acb5ac6f5f2372a651601511e629dd859caf66c16"
+        },
+        "sisi-demo-cover": {
+          "url": "source-asset://sisi-demo-cover.webp",
+          "storageKey": "templates/sisi-a-sisi-b/v1/demo-cover-edb171865ea8.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 55016,
+          "sha256": "edb171865ea8e359877bbad512525f1583ce23dbdcf82c260dc09da80fcc20d8"
+        },
+        "sisi-demo-detail": {
+          "url": "source-asset://sisi-demo-detail.webp",
+          "storageKey": "templates/sisi-a-sisi-b/v1/demo-detail-1e9530f00095.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 66042,
+          "sha256": "1e9530f00095cfac4267e9306cebeaba97268305daf20f18f960f4fbc02a0a6b"
+        },
+        "sisi-demo-groom": {
+          "url": "source-asset://sisi-demo-groom.webp",
+          "storageKey": "templates/sisi-a-sisi-b/v1/demo-groom-4026294386b9.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 47586,
+          "sha256": "4026294386b9c84b3625d3a24299e0436d3092735ad07ab812c42eae692096e9"
+        },
+        "sisi-demo-memory": {
+          "url": "source-asset://sisi-demo-memory.webp",
+          "storageKey": "templates/sisi-a-sisi-b/v1/demo-memory-18ae41e8add4.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 70978,
+          "sha256": "18ae41e8add4bf390e58e5ce39f21393e6683695ae3cf3e563c9c3be595cc578"
+        },
+        "sisi-record": {
+          "url": "source-asset://sisi-record.webp",
+          "storageKey": "templates/sisi-a-sisi-b/v1/record-2612d12e7ca9.webp",
+          "contentType": "image/webp",
+          "width": 1200,
+          "height": 1200,
+          "sizeBytes": 189374,
+          "sha256": "2612d12e7ca9b77f51e8a3cfd4e606330bc624f1d9b6754f61332b3f5b7b5d5a"
+        }
+      }
+    },
+    "sketsa-janji": {
+      "schemaVersion": 1,
+      "designId": "sketsa-janji",
+      "assets": {
+        "sketsa-demo-bride": {
+          "url": "source-asset://sketsa-demo-bride.webp",
+          "storageKey": "templates/sketsa-janji/v1/demo-bride-d43b0711505f.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 31196,
+          "sha256": "d43b0711505fb1381a3a4b82c4e50825b1a11c31d1fcec811bd3c0d08f7068bc"
+        },
+        "sketsa-demo-closing": {
+          "url": "source-asset://sketsa-demo-closing.webp",
+          "storageKey": "templates/sketsa-janji/v1/demo-closing-95ddd679f256.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 41628,
+          "sha256": "95ddd679f256426131e1958baf5d2ab3eaa82fd85238d0b6e008f4d684a73e12"
+        },
+        "sketsa-demo-cover": {
+          "url": "source-asset://sketsa-demo-cover.webp",
+          "storageKey": "templates/sketsa-janji/v1/demo-cover-23b9da765b13.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 41470,
+          "sha256": "23b9da765b135f7875303fa5d2aa21ac7206ee7bcab8fd6366acb9e7933cbc7f"
+        },
+        "sketsa-demo-detail": {
+          "url": "source-asset://sketsa-demo-detail.webp",
+          "storageKey": "templates/sketsa-janji/v1/demo-detail-4b64206c86a1.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 45964,
+          "sha256": "4b64206c86a19b82975ae8fe11f0832587517347bcefca81f1567b8e3c88181e"
+        },
+        "sketsa-demo-groom": {
+          "url": "source-asset://sketsa-demo-groom.webp",
+          "storageKey": "templates/sketsa-janji/v1/demo-groom-e796eb9af151.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 39066,
+          "sha256": "e796eb9af15166950882e85f7715d084df53571c0ccbf2d8ebf0bf95e599db91"
+        },
+        "sketsa-demo-memory": {
+          "url": "source-asset://sketsa-demo-memory.webp",
+          "storageKey": "templates/sketsa-janji/v1/demo-memory-0c9f51495a1b.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 51864,
+          "sha256": "0c9f51495a1b90cc9227381705f8798841233946ab7315da41c4248282ef5f4b"
+        },
+        "sketsa-hands": {
+          "url": "source-asset://sketsa-hands.webp",
+          "storageKey": "templates/sketsa-janji/v1/hands-c59f1a1819a8.webp",
+          "contentType": "image/webp",
+          "width": 1200,
+          "height": 800,
+          "sizeBytes": 59752,
+          "sha256": "c59f1a1819a810106a1d61385f5bebeefe75bb954bce4bbd0d0ca1896611420e"
+        },
+        "sketsa-sprig": {
+          "url": "source-asset://sketsa-sprig.webp",
+          "storageKey": "templates/sketsa-janji/v1/sprig-ceb4e8fa309d.webp",
+          "contentType": "image/webp",
+          "width": 585,
+          "height": 1400,
+          "sizeBytes": 245794,
+          "sha256": "ceb4e8fa309d287b21934b38971f74cec38f0209156c414edefe65c3963ee22e"
+        }
+      }
+    },
+    "renda-hening": {
+      "schemaVersion": 1,
+      "designId": "renda-hening",
+      "assets": {
+        "renda-band": {
+          "url": "source-asset://renda-band.webp",
+          "storageKey": "templates/renda-hening/v1/band-7de967606a5d.webp",
+          "contentType": "image/webp",
+          "width": 1000,
+          "height": 68,
+          "sizeBytes": 84434,
+          "sha256": "7de967606a5d20d378bb4032741226fb4322d303d4ed82439af276f638403369"
+        },
+        "renda-corner": {
+          "url": "source-asset://renda-corner.webp",
+          "storageKey": "templates/renda-hening/v1/corner-7c54b0229371.webp",
+          "contentType": "image/webp",
+          "width": 1200,
+          "height": 1200,
+          "sizeBytes": 334802,
+          "sha256": "7c54b0229371630f01d229111caedcf9f267bca7f531c701b24b7565d34628af"
+        },
+        "renda-demo-bride": {
+          "url": "source-asset://renda-demo-bride.webp",
+          "storageKey": "templates/renda-hening/v1/demo-bride-abaa2ce31804.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 72246,
+          "sha256": "abaa2ce318040e2f9b098d46b3029f5305df4362cdf07b56338f882de4d0631c"
+        },
+        "renda-demo-closing": {
+          "url": "source-asset://renda-demo-closing.webp",
+          "storageKey": "templates/renda-hening/v1/demo-closing-d2a13e47373d.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 64752,
+          "sha256": "d2a13e47373de91a05945ac5802848d6d9360049895a66bd38a2eddac2f075c7"
+        },
+        "renda-demo-cover": {
+          "url": "source-asset://renda-demo-cover.webp",
+          "storageKey": "templates/renda-hening/v1/demo-cover-8ff748442b99.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 64394,
+          "sha256": "8ff748442b996892ec1d9f783f94ed17a23c818afd71b69391717d0c48c229bd"
+        },
+        "renda-demo-detail": {
+          "url": "source-asset://renda-demo-detail.webp",
+          "storageKey": "templates/renda-hening/v1/demo-detail-b45ebdf88d90.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 80886,
+          "sha256": "b45ebdf88d9009b67c7d2af122146cb32c3bc15b9f617f7d23f3aeb81eb1f5de"
+        },
+        "renda-demo-groom": {
+          "url": "source-asset://renda-demo-groom.webp",
+          "storageKey": "templates/renda-hening/v1/demo-groom-a5931a8dd045.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 41298,
+          "sha256": "a5931a8dd045f60ef3ee0201263589f0b4ab80689fde8d7eb6563899ffdacab2"
+        },
+        "renda-demo-memory": {
+          "url": "source-asset://renda-demo-memory.webp",
+          "storageKey": "templates/renda-hening/v1/demo-memory-43bcdce7cad5.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 74042,
+          "sha256": "43bcdce7cad5e2a8ab2fa4adf886217a62f0a940e16a87d8ae810a2b50b17882"
+        }
+      }
+    },
+    "pita-merah": {
+      "schemaVersion": 1,
+      "designId": "pita-merah",
+      "assets": {
+        "pita-bow": {
+          "url": "source-asset://pita-bow.webp",
+          "storageKey": "templates/pita-merah/v1/bow-1ce0308a9869.webp",
+          "contentType": "image/webp",
+          "width": 850,
+          "height": 1400,
+          "sizeBytes": 180942,
+          "sha256": "1ce0308a986917adb07854f675c0c7037eea9f57e25ee7f76bead66638e8ec4f"
+        },
+        "pita-demo-bride": {
+          "url": "source-asset://pita-demo-bride.webp",
+          "storageKey": "templates/pita-merah/v1/demo-bride-b49f94730f2e.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 52150,
+          "sha256": "b49f94730f2eb273c0bca01a3b9b71eb6f68732178ae40384ed32f38e2b69e22"
+        },
+        "pita-demo-closing": {
+          "url": "source-asset://pita-demo-closing.webp",
+          "storageKey": "templates/pita-merah/v1/demo-closing-1ff014353abc.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 69718,
+          "sha256": "1ff014353abc98f42f658d1a73d4614c48b6c34e6067f40ae5fc763823ad6725"
+        },
+        "pita-demo-cover": {
+          "url": "source-asset://pita-demo-cover.webp",
+          "storageKey": "templates/pita-merah/v1/demo-cover-0b55c7029339.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 68060,
+          "sha256": "0b55c70293394f7ef9ad083568f3d679de38dec5697f082d7de0a05509010686"
+        },
+        "pita-demo-detail": {
+          "url": "source-asset://pita-demo-detail.webp",
+          "storageKey": "templates/pita-merah/v1/demo-detail-d99c02790719.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 42508,
+          "sha256": "d99c02790719b2e84b224a6607ed35cca84fc51a709023a5bc9b8e2ffc07e2c6"
+        },
+        "pita-demo-groom": {
+          "url": "source-asset://pita-demo-groom.webp",
+          "storageKey": "templates/pita-merah/v1/demo-groom-6b6330fa85cc.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 61856,
+          "sha256": "6b6330fa85ccfc2c01225dc3ef2dc992c2aec904fb85639a20794aa2c50c3810"
+        },
+        "pita-demo-memory": {
+          "url": "source-asset://pita-demo-memory.webp",
+          "storageKey": "templates/pita-merah/v1/demo-memory-d449e3d3baae.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 84864,
+          "sha256": "d449e3d3baaebe265c1825ee9741c2784c7be5119bdcc465f27026e6b2c925af"
+        }
+      }
+    },
+    "satin-serenade": {
+      "schemaVersion": 1,
+      "designId": "satin-serenade",
+      "assets": {
+        "satin-demo-bride": {
+          "url": "source-asset://satin-demo-bride.webp",
+          "storageKey": "templates/satin-serenade/v1/demo-bride-de96b86decc9.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 51430,
+          "sha256": "de96b86decc9fff4154698976658f5278bf1c20d5d536ea1badc6229a95ccb93"
+        },
+        "satin-demo-closing": {
+          "url": "source-asset://satin-demo-closing.webp",
+          "storageKey": "templates/satin-serenade/v1/demo-closing-814d62c9e3cd.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 64080,
+          "sha256": "814d62c9e3cd921fa38a51e45958521167ac53a833ea1aeba52bbc141f8512de"
+        },
+        "satin-demo-cover": {
+          "url": "source-asset://satin-demo-cover.webp",
+          "storageKey": "templates/satin-serenade/v1/demo-cover-3f0612143e24.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 65398,
+          "sha256": "3f0612143e241c08836a97349d5808026f925f9ead770fbac381411484a8bdcc"
+        },
+        "satin-demo-detail": {
+          "url": "source-asset://satin-demo-detail.webp",
+          "storageKey": "templates/satin-serenade/v1/demo-detail-15e821dee0e3.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 66870,
+          "sha256": "15e821dee0e3e1248d81bf3a6bf691b1c4b0396804349e0a6547185c51e9befa"
+        },
+        "satin-demo-groom": {
+          "url": "source-asset://satin-demo-groom.webp",
+          "storageKey": "templates/satin-serenade/v1/demo-groom-fea17da04140.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 49000,
+          "sha256": "fea17da041402405a4af6c536cc44197572f9274a72710f9af6d07cc0dbe620a"
+        },
+        "satin-demo-memory": {
+          "url": "source-asset://satin-demo-memory.webp",
+          "storageKey": "templates/satin-serenade/v1/demo-memory-e89e4aa6bf9a.webp",
+          "contentType": "image/webp",
+          "width": 900,
+          "height": 900,
+          "sizeBytes": 63746,
+          "sha256": "e89e4aa6bf9afd334a92db0337b7bcf6efa03b0e570f9d5994004067c1992fd2"
+        },
+        "satin-texture": {
+          "url": "source-asset://satin-texture.webp",
+          "storageKey": "templates/satin-serenade/v1/texture-82d619dd6eb7.webp",
+          "contentType": "image/webp",
+          "width": 1200,
+          "height": 1800,
+          "sizeBytes": 360950,
+          "sha256": "82d619dd6eb792993bc43ab65db262fa31412b5eda7da1c479ffa06f6bacd379"
+        }
+      }
+    }
+  }
+}

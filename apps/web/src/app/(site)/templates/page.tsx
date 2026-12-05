@@ -156,6 +156,7 @@ export default async function TemplatesPage({ searchParams }: PageProps<'/templa
                         photos={photos}
                         samplePhotos={t.layout.samplePhotos}
                         artwork={t.layout.artwork}
+                        designAssets={t.layout.designAssets}
                         seed={t.id}
                         phone={!row}
                         className="transition-transform duration-500 group-hover:scale-[1.03]"

@@ -1,0 +1,26 @@
+{
+  "tool": "built-in imagegen",
+  "sources": {
+    "record": "exec-71a6bdbe-7653-46dc-b62f-694587ee91ad.png",
+    "photos": "exec-36f039f4-554f-4fb3-bad0-a192973fe151.png"
+  },
+  "prompts": {
+    "record": "Use case: product-mockup. Asset type: reusable raster vinyl-record cutout for an original contemporary wedding album stationery UI. One complete circular black 12-inch vinyl record, exact front-on top-down orthographic view, on TRUE transparent background. Fine concentric grooves, very restrained soft charcoal highlights giving a tactile printed-photographic quality, not mirror-glossy. Large plain muted burnt-red center paper label #a34132 with a tiny spindle hole, no text or lettering, no logos. Disc fills 90% of a square canvas with fully transparent surrounding area, intact clean circular edge with no perspective, no sleeve, no turntable, no hands, no cast shadow outside disc, no extra objects, no decorative stars. Refined editorial music memorabilia, realistic material but graphic clarity at tiny card scale. No words, numbers or watermark.",
+    "photos": "Use case: photorealistic-natural. Six separate candid prewedding photographs in a clean 2-column by 3-row contact sheet, equal square cells, no gutters, frames or typography. Same fictional adult Indonesian couple throughout: man short wavy black hair in a dark charcoal relaxed suit and open-collar ivory shirt; woman shoulder-length dark hair in an elegant modest ivory long-sleeved dress. Contemporary vintage-music editorial in a warm understated listening room with walnut shelves, cream plaster walls, restrained vinyl sleeves with no readable art or logos. Daylight, warm natural film colors, subtle fine grain, unforced happy body language. Top-left: couple standing close laughing together, waist-up with generous headroom, room details secondary. Top-right: groom solo waist-up by cream wall. Middle-left: bride solo waist-up, smiling warmly. Middle-right: couple seated on a walnut bench listening with one pair of over-ear headphones between them, close intimate candid. Bottom-left: detail their hands picking a completely blank vinyl sleeve from a shelf, no words, hands anatomically believable. Bottom-right: couple standing cheek-to-cheek, eyes open smiling, shoulders-up, headroom and both faces entirely inside central 60% so wide crops work. No branded player interfaces, no text, no watermarks, no iconography, no fake music artist. Whole atlas portrait 2:3."
+  },
+  "exports": {
+    "record": {
+      "width": 1200,
+      "height": 1200,
+      "format": "webp",
+      "alpha": true
+    },
+    "photos": {
+      "width": 900,
+      "height": 900,
+      "format": "webp",
+      "alpha": false,
+      "note": "Six contact-sheet cells cropped/upscaled; not native 900px photos."
+    }
+  }
+}

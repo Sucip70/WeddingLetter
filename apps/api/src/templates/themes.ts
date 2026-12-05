@@ -60,7 +60,7 @@ export interface Design {
   // Warna tetap (mis. Merah Putih): tidak dibuatkan varian warna otomatis.
   fixedColors?: boolean;
   // Gerbang pembuka bawaan (dipakai template Premium; admin bisa menggantinya di builder).
-  gate: GateKind;
+  gate: GateSetting;
 }
 
 const d = (
@@ -74,6 +74,23 @@ const d = (
 ): Omit<Design, 'gate'> => ({ id, name, group, blurb, primary: colors[0], secondary: colors[1], background: colors[2], text: colors[3], headingFont: fonts[0], bodyFont: fonts[1], ...(fixedColors ? { fixedColors } : {}) });
 
 const BASE_DESIGNS: Omit<Design, 'gate'>[] = [
+  d('catatan-kita', 'Catatan Kita', 'klasik', 'Buku catatan krem, tinta biru, dan kolase foto personal. Statis tanpa animasi.', ['#234e7b', '#d66850', '#fbf4e6', '#234e7b'], ['libre', 'source'], true),
+  d('sepucuk-cerita', 'Sepucuk Cerita', 'klasik', 'Sepucuk surat ivory di dalam amplop sage, foto hangat dan cap pos terracotta. Statis tanpa animasi.', ['#586845', '#b46340', '#fbf6e9', '#23341f'], ['serif', 'source'], true),
+  d('satu-frekuensi', 'Satu Frekuensi', 'klasik', 'Photobooth personal, kertas peach dan judul maroon yang ceria. Statis tanpa animasi.', ['#78152e', '#efbb61', '#fff3df', '#73172e'], ['serif', 'sans'], true),
+  d('simpul-bahagia', 'Simpul Bahagia', 'klasik', 'Pita biru cornflower, kertas butter-ivory, dan foto romantis dalam stationery gingham.', ['#264d7d', '#668ec4', '#fff8eb', '#203f65'], ['serif', 'source'], true),
+  d('ruang-temu', 'Ruang Temu', 'klasik', 'Editorial burgundy dan blush, tipografi condensed besar dan fotografi monokrom.', ['#641c2c', '#b66b76', '#faf7f1', '#242323'], ['sans', 'source'], true),
+  d('starry-night', 'Starry Night', 'klasik', 'Stationery midnight dan ivory, orbit champagne tipis dan fotografi blue hour.', ['#111e39', '#c7b28c', '#f7f3e9', '#111e39'], ['serif', 'source'], true),
+  d('coffee-books', 'Coffee & Books', 'klasik', 'Stationery buku krem, kain espresso, bookmark terracotta dan fotografi kafe hangat.', ['#3b2923', '#ab6046', '#fbf7ed', '#3b2923'], ['serif', 'source'], true),
+  d('fairytale', 'Fairytale', 'klasik', 'Kisah taman watercolor mauve, foto menyatu ke kertas, kaligrafi plum dan kartu janji moss.', ['#51634f', '#b9a9c8', '#fbf7f0', '#49354f'], ['serif', 'source'], true),
+  d('taman-senja', 'Taman Senja', 'klasik', 'Gouache citrus dan cosmos, kertas plum–aprikot, serif ekspresif dan foto taman hangat.', ['#552c48', '#edac7d', '#fff3dd', '#552c48'], ['serif', 'source'], true),
+  d('meja-kita', 'Meja Kita', 'klasik', 'Doodle tinta hitam, kartu hati, lampu gantung dan suasana jamuan hangat di atas putih.', ['#171717', '#777777', '#ffffff', '#171717'], ['serif', 'source'], true),
+  d('berita-bahagia', 'Berita Bahagia', 'klasik', 'Koran pernikahan krem, headline serif tegas, fotografi editorial dan aksen merah tinta.', ['#27241f', '#a33528', '#f5f0e6', '#27241f'], ['display', 'source'], true),
+  d('satu-tujuan', 'Satu Tujuan', 'klasik', 'Buku perjalanan hijau paspor, kartu foto ivory, catatan kisah dan tiket acara bernuansa kuningan.', ['#173e40', '#b99a63', '#f7f2e8', '#173e40'], ['serif', 'source'], true),
+  d('sisi-a-sisi-b', 'Sisi A, Sisi B', 'klasik', 'Album pernikahan krem dan merah bata, vinyl hitam, tracklist kisah dan tiket perayaan.', ['#272422', '#a34132', '#f7f0e1', '#272422'], ['round', 'source'], true),
+  d('sketsa-janji', 'Sketsa Janji', 'klasik', 'Kertas ivory, sketsa tinta cokelat, foto lembut dan detail garis botanikal yang lapang.', ['#5a3b31', '#bb8b76', '#fbf4e9', '#5a3b31'], ['script', 'source'], true),
+  d('renda-hening', 'Renda Hening', 'klasik', 'Kertas ivory–pearl, renda timbul yang halus, foto persegi dan tipografi serif yang tenang.', ['#48413d', '#8b7b6b', '#f5f3ef', '#48413d'], ['libre', 'source'], true),
+  d('pita-merah', 'Pita Merah', 'klasik', 'Pita crimson, garis pink–cream, foto kasual dan tulisan tangan dengan aksen navy.', ['#7e242c', '#243c50', '#fff4e8', '#7e242c'], ['script', 'source'], true),
+  d('satin-serenade', 'Satin Serenade', 'klasik', 'Jurnal foto pernikahan bergaya social feed, satin dusty rose, profil pasangan dan caption personal.', ['#784c60', '#b08a8e', '#fcf8f5', '#3c3036'], ['sans', 'source'], true),
   d('rustic', 'Rustic Klasik', 'klasik', 'Hangat dan bersahaja dengan nuansa kayu dan tanah.', ['#8a5a3c', '#c9a27e', '#fbf6ef', '#3b2a20'], ['serif', 'sans']),
   d('floral', 'Floral Romantis', 'klasik', 'Bunga-bunga lembut dengan tulisan tangan yang manis.', ['#c4587a', '#e9b7c6', '#fff7f9', '#4a2c38'], ['script', 'sans']),
   d('buket', 'Buket Pengantin', 'klasik', 'Putih bersih dihiasi mawar, peony, dan bunga warna-warni dalam satu buket.', ['#4f7a63', '#ef8fa8', '#ffffff', '#33423a'], ['script', 'serif']),
@@ -99,7 +116,24 @@ const BASE_DESIGNS: Omit<Design, 'gate'>[] = [
 ];
 
 // Gerbang bawaan per desain (alasan pemilihan ada di riwayat diskusi: sesuaikan dengan adegan tema).
-const DESIGN_GATES: Record<string, GateKind> = {
+const DESIGN_GATES: Record<string, GateSetting> = {
+  'simpul-bahagia': 'none',
+  'ruang-temu': 'none',
+  'starry-night': 'none',
+  'coffee-books': 'none',
+  'fairytale': 'none',
+  'taman-senja': 'none',
+  'meja-kita': 'none',
+  'berita-bahagia': 'none',
+  'satu-tujuan': 'none',
+  'sisi-a-sisi-b': 'none',
+  'sketsa-janji': 'none',
+  'renda-hening': 'none',
+  'pita-merah': 'none',
+  'satin-serenade': 'none',
+  'catatan-kita': 'none',
+  'sepucuk-cerita': 'none',
+  'satu-frekuensi': 'none',
   rustic: 'twine', floral: 'sakura', elegant: 'ring',
   buket: 'bouquet', garden: 'taman', lavender: 'sakura', hortensia: 'sakura', marigold: 'leaves', wisteria: 'sakura',
   galaksi: 'portal', sihir: 'portal', semi: 'sakura', panas: 'sakura', gugur: 'leaves', salju: 'frost',
@@ -126,7 +160,8 @@ export const BASIC_PALETTES: Palette[] = [
 ];
 
 // Desain klasik yang punya paket Basic (Rp20.000, 8 warna siap pakai). Sisanya hanya Standard & Premium.
-export const BASIC_DESIGN_IDS: readonly string[] = ['rustic', 'floral', 'elegant', 'buket', 'garden'];
+export const BASIC_DESIGN_IDS: readonly string[] = ['rustic', 'floral', 'elegant', 'buket', 'garden', 'catatan-kita', 'sepucuk-cerita', 'satu-frekuensi'];
+export const BASIC_ONLY_DESIGN_IDS: readonly string[] = ['catatan-kita', 'sepucuk-cerita', 'satu-frekuensi'];
 
 function hexToHsl(hex: string): [number, number, number] {
   const n = parseInt(hex.slice(1), 16);
@@ -181,7 +216,7 @@ const GARDEN_PALETTES: Palette[] = [
 ];
 
 // Palet khusus paket Basic per desain; desain yang tidak tercantum memakai 8 warna siap pakai (BASIC_PALETTES).
-export const basicPalettes = (designId: string): Palette[] => (designId === 'buket' ? BUKET_PALETTES : designId === 'garden' ? GARDEN_PALETTES : BASIC_PALETTES);
+export const basicPalettes = (designId: string): Palette[] => (designId === 'satu-frekuensi' ? [{ id: 'peach-maroon', name: 'Peach, Maroon & Butter', primary: '#78152e', secondary: '#efbb61', background: '#fff3df', text: '#73172e' }] : designId === 'sepucuk-cerita' ? [{ id: 'sage-ivory', name: 'Sage, Ivory & Terracotta', primary: '#586845', secondary: '#b46340', background: '#fbf6e9', text: '#23341f' }] : designId === 'catatan-kita' ? [{ id: 'tinta-biru', name: 'Tinta Biru & Krem', primary: '#234e7b', secondary: '#d66850', background: '#fbf4e6', text: '#234e7b' }] : designId === 'buket' ? BUKET_PALETTES : designId === 'garden' ? GARDEN_PALETTES : BASIC_PALETTES);
 
 // Tiga desain berwarna dominan. Warna utama = warna bunga utama (dilunakkan jadi nada pastel di ornamen) sekaligus judul & tombol,
 // jadi harus cukup gelap (≥ 4,5:1 di atas latar); sekunder = bunga pendamping & aksen tanggal.

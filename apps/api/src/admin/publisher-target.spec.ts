@@ -22,6 +22,15 @@ describe('publisher environment file argument', () => {
 });
 
 describe('explicit production catalog target', () => {
+  it('isolates development from staging and production', () => {
+    expect(publisherTarget('development', true)).toBe('development');
+    expect(() => assertPublisherBucket('wedding-letter', 'https://dev.example.com', 'development')).not.toThrow();
+    expect(() => assertPublisherBucket('weddingletter-staging', 'https://dev.example.com', 'development')).toThrow();
+    expect(() => assertPublisherBucket('wedding-letter', 'https://media.weddingletter.id', 'development')).toThrow();
+    expect(() => assertPublisherBucket('wedding-letter', 'https://media-staging.weddingletter.id', 'development')).toThrow();
+    expect(() => assertPublisherApi('http://127.0.0.1:4000', 'development')).not.toThrow();
+    expect(() => assertPublisherApi('https://weddingletter.id', 'development')).toThrow();
+  });
   it('keeps staging as an independent target and requires confirmation for production apply', () => {
     expect(publisherTarget('staging', true)).toBe('staging');
     expect(publisherTarget('production', false)).toBe('production');

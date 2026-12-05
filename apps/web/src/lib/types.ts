@@ -107,6 +107,12 @@ export interface MusicPreset {
   credit?: string;
 }
 
+export interface DesignAssets {
+  schemaVersion: 1;
+  designId: string;
+  assets: Record<string, { url: string; storageKey: string; contentType: 'image/webp' | 'image/png' | 'image/avif'; width: number; height: number; sizeBytes: number; sha256: string }>;
+}
+
 export interface Layout {
   theme: Theme;
   sections: SectionDef[];
@@ -119,6 +125,7 @@ export interface Layout {
   // Tata letak sampul bawaan pilihan admin (kosong = otomatis: khusus tema / Foto berbingkai).
   coverDefault?: string;
   artwork?: ArtworkManifest;
+  designAssets?: DesignAssets;
   // Foto contoh khusus template; slot kosong jatuh ke foto demo global.
   samplePhotos?: TemplateSamplePhotos;
 }
@@ -173,7 +180,7 @@ export interface InvitationViewData {
   slug: string;
   status?: string;
   templateName?: string;
-  layout: { theme: Theme; sections: SectionDef[]; musik: { presets: MusicPreset[] }; coverLayouts?: string[]; artwork?: ArtworkManifest };
+  layout: { theme: Theme; sections: SectionDef[]; musik: { presets: MusicPreset[] }; coverLayouts?: string[]; artwork?: ArtworkManifest; designAssets?: DesignAssets };
   features: InvitationFeatures;
   data: InvitationData;
   media: Record<string, MediaRef>;
