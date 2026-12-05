@@ -42,6 +42,8 @@ import { MejaCover } from './invitation/meja-kita';
 import { BeritaCover } from './invitation/berita-bahagia';
 import { TujuanCover } from './invitation/satu-tujuan';
 import { SisiCover } from './invitation/sisi-a-sisi-b';
+import { SketsaCover } from './invitation/sketsa-janji';
+import { RendaCover } from './invitation/renda-hening';
 
 // Miniatur sampul template (statis, ringan) untuk kartu katalog. Memakai motif desain: ornamen sudut,
 // pola latar, dan font judul yang sama dengan undangan sungguhan.
@@ -75,6 +77,14 @@ export function TemplateThumb({
   seed?: string;
 }) {
   const liveCultural = usesLiveCulturalThumbnail(artwork?.designId, theme);
+  if ((theme.motif ?? theme.preset) === 'renda-hening') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos }, photos);
+    return <div className={`relative h-full w-full ${className}`}><RendaCover kind={defaultCoverLayout(coverLayouts.length ? coverLayouts : ['bingkai'], coverDefault ?? 'bingkai')} thumbnail decorative animated={false} photo={demo.cover} groom={demo.groom} bride={demo.bride} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;
+  }
+  if ((theme.motif ?? theme.preset) === 'sketsa-janji') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos }, photos);
+    return <div className={`relative h-full w-full ${className}`}><SketsaCover kind={defaultCoverLayout(coverLayouts.length ? coverLayouts : ['bingkai'], coverDefault ?? 'bingkai')} thumbnail decorative animated={false} photo={demo.cover} groom={demo.groom} bride={demo.bride} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;
+  }
   if ((theme.motif ?? theme.preset) === 'sisi-a-sisi-b') {
     const demo = resolveTemplateSamplePhotos({ theme, samplePhotos }, photos);
     return <div className={`relative h-full w-full ${className}`}><SisiCover kind={defaultCoverLayout(coverLayouts.length ? coverLayouts : ['bingkai'], coverDefault ?? 'bingkai')} thumbnail decorative animated={false} photo={demo.cover} groom={demo.groom} bride={demo.bride} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;

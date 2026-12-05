@@ -10,7 +10,7 @@ Local template ID: `cmxadtwqz0000jwv3cny57uah`.
 
 Preview: http://localhost:3000/templates/cmxadtwqz0000jwv3cny57uah
 
-Local-only idempotent installer: `npx tsx scripts/install-sisi-a-sisi-b.ts --apply` from apps/api. Without --apply it checks existence. Remote hosts are rejected; publishing the remote catalog/database is separate. Sisi A, Sisi B is not yet committed or pushed.
+Local-only idempotent installer: `npx tsx scripts/install-sisi-a-sisi-b.ts --apply` from apps/api. Without --apply it checks existence. Remote hosts are rejected; publishing the remote catalog/database is separate. Code was pushed to development as `4566368`.
 
 ## Visual / dynamic behavior
 

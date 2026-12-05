@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WeddingLetter — Penutup video</title>
+<style>
+@font-face{font-family:Fraunces;src:url('__FRAUNCES__');font-weight:100 900}
+@font-face{font-family:Jakarta;src:url('__JAKARTA__');font-weight:200 800}
+*{box-sizing:border-box}body{margin:0;background:#e8e1d8;display:flex;justify-content:center;overflow:hidden}
+#canvas{position:relative;flex-shrink:0;width:1080px;height:1920px;overflow:hidden;transform-origin:top center;background:#fbf7f1;color:#80051c}
+.paper{position:absolute;inset:0;background:radial-gradient(ellipse at 18% 24%,#fffdf9 0,transparent 58%),radial-gradient(ellipse at 90% 90%,#efe2d2 0,transparent 56%)}
+.grain{position:absolute;inset:0;opacity:.12;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.32' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sweep{position:absolute;width:1250px;height:1250px;border-radius:50%;border:1px solid #b8964f40;box-shadow:0 0 0 33px #b8964f08,0 0 0 35px #b8964f1c,0 0 0 95px #b8964f05}
+.sweep.a{left:-940px;top:-680px;background:linear-gradient(140deg,#80051c17,transparent 70%)}
+.sweep.b{right:-850px;bottom:-690px;background:linear-gradient(310deg,#80051c12,transparent 66%)}
+.arch{position:absolute;left:109px;top:245px;width:862px;height:1380px;border:1.5px solid #b8964f50;border-radius:445px 445px 24px 24px}
+.arch::before{content:'';position:absolute;inset:18px;border:1px solid #b8964f28;border-radius:inherit}
+.frame{position:absolute;inset:116px 70px 150px;border:1px solid #b8964f32;border-radius:25px}
+.ornaments{position:absolute;inset:0;width:100%;height:100%;color:#b8964f}
+.eyebrow{position:absolute;top:407px;width:100%;text-align:center;font:500 20px Jakarta,sans-serif;letter-spacing:6px;color:#89714f}
+#logo{position:absolute;left:405px;top:612px;width:270px;height:270px;object-fit:contain}
+#halo{position:absolute;left:345px;top:552px;width:390px;height:390px;border:1px solid #b8964f45;border-radius:50%}
+#halo::before{content:'';position:absolute;inset:13px;border:1px solid #b8964f20;border-radius:50%}
+.wordmark{position:absolute;top:969px;width:100%;text-align:center;font:600 78px Fraunces,Georgia,serif;letter-spacing:-3px}
+.tagline{position:absolute;top:1091px;width:100%;text-align:center;font:400 47px/1.3 Fraunces,Georgia,serif;letter-spacing:-.5px;color:#65544c}
+.cta{position:absolute;top:1299px;width:100%;text-align:center;font:600 20px Jakarta,sans-serif;letter-spacing:5px;color:#8f795d}
+.url{position:absolute;top:1352px;width:100%;text-align:center;font:600 53px Jakarta,sans-serif;letter-spacing:-1.8px;color:#80051c}
+#underline{position:absolute;left:285px;top:1441px;width:510px;height:25px;overflow:visible}
+.bottom{position:absolute;top:1550px;width:100%;text-align:center;font:500 15px Jakarta,sans-serif;letter-spacing:5px;color:#9a8669}
+#replay{position:fixed;right:18px;bottom:18px;padding:12px 19px;border:1px solid #b8964f66;border-radius:30px;background:#fbf7f1;color:#80051c;font:500 13px Jakarta;cursor:pointer}
+body.export #canvas{transform:none!important}body.export #replay{display:none}
+</style>
+</head>
+<body>
+<main id="canvas" aria-label="WeddingLetter. Undangan untuk cerita kalian. Pesan di weddingletter.id">
+  <div class="paper"></div><div class="grain"></div>
+  <div class="sweep a"></div><div class="sweep b"></div>
+  <div class="frame"></div><div class="arch"></div>
+  <svg class="ornaments" viewBox="0 0 1080 1920" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="1.3" opacity=".65">
+      <path d="M70 204V151Q70 116 105 116H158M922 116H975Q1010 116 1010 151V204M70 1682V1735Q70 1770 105 1770H158M922 1770H975Q1010 1770 1010 1735V1682"/>
+      <path d="M540 283l9 19-9 19-9-19ZM540 1590l7 14-7 14-7-14Z"/>
+      <path d="M497 1500h-65m151 0h65" opacity=".6"/>
+      <path d="M540 1489l11 11-11 11-11-11Z" fill="#b8964f" stroke="none"/>
+      <circle cx="176" cy="1138" r="3" fill="currentColor"/><circle cx="904" cy="1138" r="3" fill="currentColor"/>
+    </g>
+    <g stroke="currentColor" opacity=".28"><path d="M0 1640Q160 1460 120 1210M1080 340Q920 520 960 770"/>
+      <path d="M32 1598Q142 1538 128 1443M1048 382Q938 442 952 537"/>
+    </g>
+  </svg>
+  <div class="eyebrow" id="eyebrow">UNDANGAN PERNIKAHAN DIGITAL</div>
+  <div id="halo"></div>
+  <img id="logo" src="__LOGO__" alt="Logo WeddingLetter">
+  <div class="wordmark" id="wordmark">WeddingLetter</div>
+  <div class="tagline" id="tagline">Undangan untuk<br>cerita kalian.</div>
+  <div class="cta" id="cta">PESAN DI</div>
+  <div class="url" id="url">weddingletter.id</div>
+  <svg id="underline" viewBox="0 0 510 25" aria-hidden="true"><path id="ink" d="M5 15Q237-3 505 10" fill="none" stroke="#b8964f" stroke-width="2.5" stroke-linecap="round" pathLength="1"/></svg>
+  <div class="bottom" id="bottom">DIBUAT PERSONAL. DIBAGIKAN DENGAN CINTA.</div>
+</main>
+<button id="replay" type="button">↻ Putar ulang</button>
+<script>
+const DURATION=5.5;
+const clamp=x=>Math.max(0,Math.min(1,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const progress=(t,start,duration)=>ease((t-start)/duration);
+const el=id=>document.getElementById(id);
+function reveal(id,t,start,duration,dy=24){const p=progress(t,start,duration);el(id).style.opacity=p;el(id).style.transform=`translateY(${dy*(1-p)}px)`;}
+window.renderFrame=function(t){
+ // The original website mark fades into place, without an envelope prop or zoom.
+ reveal('logo',t,.15,.9,14);
+ reveal('halo',t,1.05,.8,0);reveal('eyebrow',t,.25,.8,12);
+ reveal('wordmark',t,1.05,.8,27);reveal('tagline',t,1.35,.8,22);
+ reveal('cta',t,1.85,.6,15);reveal('url',t,2.05,.6,18);
+ reveal('bottom',t,2.4,.7,10);
+ el('ink').style.strokeDasharray='1';el('ink').style.strokeDashoffset=1-progress(t,2.35,.65);
+ document.querySelector('.arch').style.opacity=progress(t,.05,1.1);
+};
+let start=performance.now(),request;
+function tick(now){const t=Math.min(DURATION,(now-start)/1000);renderFrame(t);if(t<DURATION)request=requestAnimationFrame(tick);}
+window.play=()=>{cancelAnimationFrame(request);start=performance.now();request=requestAnimationFrame(tick);};
+function fit(){el('canvas').style.transform=`scale(${Math.min(innerWidth/1080,innerHeight/1920)})`;}
+addEventListener('resize',fit);fit();el('replay').onclick=play;
+window.ready=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode())));
+if(!new URLSearchParams(location.search).has('export'))ready.then(play);
+</script>
+</body></html>
