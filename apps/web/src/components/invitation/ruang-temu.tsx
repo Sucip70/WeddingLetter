@@ -1,5 +1,7 @@
 'use client';
 
+import { useTemplateAssets } from './template-assets';
+
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import type { CoverProps } from './raster-cover';
@@ -17,8 +19,10 @@ function Photo({ src, label, className = '' }: { src?: string; label: string; cl
 }
 type Cover = Omit<CoverProps, 'kind' | 'artwork'> & { kind?: string; thumbnail?: boolean; lang?: Lang };
 export function RuangCover({ names, kicker, dateText, guest, photo, groom, bride, openLabel, onOpen, decorative, thumbnail, kind = 'bingkai', lang = 'id' }: Cover) {
+  const { assetStyle } = useTemplateAssets();
+
   const parts = names.split(/\s*&\s*/u);
-  return <div className={styles.coverHost} style={ruangVars} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-thumbnail={thumbnail || undefined} data-kind={kind} data-long={names.length > 26 || undefined}>
+  return <div className={styles.coverHost} style={assetStyle(ruangVars)} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-thumbnail={thumbnail || undefined} data-kind={kind} data-long={names.length > 26 || undefined}>
     <header className={styles.coverHeader}><div className={styles.overline}><p>{kicker}</p>{dateText && <p>{dateText.replace(/\s*[.·]\s*/gu, '.')}</p>}</div><h1 className={styles.names} aria-label={names}>{parts.map((n, i) => <span key={i}>{i ? '& ' : ''}{n}</span>)}</h1></header>
     {kind !== 'ornamen' && <figure className={styles.coverFigure}>{kind === 'berdua' ? <><Photo src={groom ?? photo} label={parts[0] ?? names} /><Photo src={bride ?? photo} label={parts[1] ?? names} /></> : <Photo src={photo} label={names} />}</figure>}
     <p className={styles.coverCaption}>{lang === 'id' ? 'akhirnya, kita.' : 'finally, us.'}</p>

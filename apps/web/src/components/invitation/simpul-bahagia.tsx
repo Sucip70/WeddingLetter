@@ -1,5 +1,7 @@
 'use client';
 
+import { useTemplateAssets } from './template-assets';
+
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import type { CoverProps } from './raster-cover';
@@ -18,7 +20,9 @@ export const simpulRootClass = styles.root;
 export const simpulVars = { '--p': '#264d7d', '--s': '#668ec4', '--bg': '#fff8eb', '--tx': '#203f65', '--simpul-paper': `url("${paper.src}")`, '--simpul-bow': `url("${bow.src}")`, color: '#203f65', backgroundColor: '#fff8eb', fontFamily: 'var(--font-catatan-book), Georgia, serif' } as CSSProperties;
 const marks = { ribbon, bow, stem, flowers, divider };
 export function SimpulMark({ kind, className = '' }: { kind: keyof typeof marks; className?: string }) {
-  return <span aria-hidden="true" className={`${styles.mark} ${className}`} style={{ backgroundImage: `url("${marks[kind].src}")` }} />;
+  const { assetUrl } = useTemplateAssets();
+
+  return <span aria-hidden="true" className={`${styles.mark} ${className}`} style={{ backgroundImage: `url("${assetUrl(marks[kind].src)}")` }} />;
 }
 export function SimpulDivider({ className = '' }: { className?: string }) { return <SimpulMark kind="divider" className={`${styles.divider} ${className}`} />; }
 function Photo({ src, label, className = '' }: { src?: string; label: string; className?: string }) {
@@ -31,8 +35,10 @@ function longDate(text: string, lang: Lang) {
 }
 type SimpulCoverProps = Omit<CoverProps, 'kind' | 'artwork'> & { kind?: string; thumbnail?: boolean; lang?: Lang };
 export function SimpulCover({ names, kicker, dateText, guest, photo, groom, bride, openLabel, onOpen, decorative, thumbnail, kind = 'bingkai', lang = 'id' }: SimpulCoverProps) {
+  const { assetStyle } = useTemplateAssets();
+
   const parts = names.split(/\s*&\s*/u);
-  return <div className={styles.coverHost} style={simpulVars} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-kind={kind} data-long={names.length > 26 || undefined} data-thumbnail={thumbnail || undefined}>
+  return <div className={styles.coverHost} style={assetStyle(simpulVars)} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-kind={kind} data-long={names.length > 26 || undefined} data-thumbnail={thumbnail || undefined}>
     <p className={styles.kicker}>{kicker}</p>
     <h1 className={styles.names} aria-label={names}>{parts.map((n, i) => <span key={i}>{i ? '& ' : ''}{n}</span>)}</h1>
     {kind !== 'ornamen' && <figure className={styles.coverFigure}><div className={styles.coverPhotos}>{kind === 'berdua' ? <><Photo src={groom ?? photo} label={parts[0] ?? names} /><Photo src={bride ?? photo} label={parts[1] ?? names} /></> : <Photo src={photo} label={names} />}</div><SimpulMark kind="ribbon" className={styles.coverRibbon} />{dateText && <figcaption>{longDate(dateText, lang)}</figcaption>}</figure>}

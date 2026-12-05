@@ -1,5 +1,7 @@
 'use client';
 
+import { useTemplateAssets } from './template-assets';
+
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import type { CoverProps } from './raster-cover';
@@ -20,8 +22,10 @@ function Photo({ src, label, className = '' }: { src?: string; label: string; cl
 }
 type Cover = Omit<CoverProps, 'kind' | 'artwork'> & { kind?: string; thumbnail?: boolean; lang?: Lang };
 export function StarryCover({ names, kicker, dateText, guest, photo, groom, bride, openLabel, onOpen, decorative, thumbnail, kind = 'bingkai', lang = 'id' }: Cover) {
+  const { assetStyle } = useTemplateAssets();
+
   const parts = names.split(/\s*&\s*/u);
-  return <div className={styles.coverHost} style={starryVars} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-thumbnail={thumbnail || undefined} data-kind={kind} data-long={names.length > 26 || undefined}>
+  return <div className={styles.coverHost} style={assetStyle(starryVars)} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-thumbnail={thumbnail || undefined} data-kind={kind} data-long={names.length > 26 || undefined}>
     <header className={styles.coverHeader}><p className={styles.kicker}>{kicker}</p><h1 className={styles.names} aria-label={names}>{parts.map((n, i) => <span key={i}>{i ? '& ' : ''}{n}</span>)}</h1><p className={styles.caption}>{lang === 'id' ? 'di bawah langit yang sama' : 'under the same sky'}</p></header>
     {kind !== 'ornamen' && <figure className={styles.coverFigure}>{kind === 'berdua' ? <><Photo src={groom ?? photo} label={parts[0] ?? names} /><Photo src={bride ?? photo} label={parts[1] ?? names} /></> : <Photo src={photo} label={names} />}</figure>}
     <div className={styles.coverBottom}>{dateText && <p className={styles.coverDate}>{dateText.replace(/\s*[.·]\s*/gu, ' · ')}</p>}<StarryDivider />{guest && <div className={styles.recipient}><p>{guest.dear}</p><strong>{guest.name}</strong></div>}{decorative ? <span className={styles.action}>{openLabel}</span> : <button type="button" className={styles.action} onClick={onOpen}>{openLabel}</button>}</div>

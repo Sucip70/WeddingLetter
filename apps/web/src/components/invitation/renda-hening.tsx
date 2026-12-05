@@ -1,5 +1,7 @@
 'use client';
 
+import { useTemplateAssets } from './template-assets';
+
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import type { CoverProps } from './raster-cover';
@@ -14,12 +16,18 @@ export const rendaRootClass = styles.root;
 export const rendaVars = { '--p': '#48413d', '--s': '#8b7b6b', '--bg': '#f5f3ef', '--tx': '#48413d', color: '#48413d', backgroundColor: '#f5f3ef', fontFamily: 'var(--font-source), Arial, sans-serif' } as CSSProperties;
 function Photo({ src, label, className = '' }: { src?: string; label: string; className?: string }) { const [failed, setFailed] = useState<string>(); return <div className={`${styles.photo} ${className}`}>{src && failed !== src ? <img src={src} alt={label} onError={() => setFailed(src)} /> : <div className={styles.initial} aria-label={label}>{label.split(/\s*&\s*/u).map(n => n.trim().charAt(0)).join(' & ')}</div>}</div>; }
 function Names({ names }: { names: string }) { return <span className={styles.names}>{names.split(/\s*&\s*/u).map((name, i) => <span key={i}>{i > 0 && <em>{' & '}</em>}{name}</span>)}</span>; }
-function Corners() { return <div className={styles.corners} aria-hidden="true">{[0,1,2,3].map(i => <img key={i} src={corner.src} alt="" />)}</div>; }
-export function RendaDivider() { return <div className={styles.divider} aria-hidden="true"><img src={band.src} alt="" /></div>; }
+function Corners() {
+  const { assetUrl } = useTemplateAssets();
+ return <div className={styles.corners} aria-hidden="true">{[0,1,2,3].map(i => <img key={i} src={assetUrl(corner.src)} alt="" />)}</div>; }
+export function RendaDivider() {
+  const { assetUrl } = useTemplateAssets();
+ return <div className={styles.divider} aria-hidden="true"><img src={assetUrl(band.src)} alt="" /></div>; }
 type Cover = Omit<CoverProps, 'kind' | 'artwork'> & { kind?: string; thumbnail?: boolean; lang?: Lang };
 export function RendaCover({ names, kicker, dateText, guest, photo, groom, bride, openLabel, onOpen, decorative, thumbnail, kind = 'bingkai', lang = 'id' }: Cover) {
+  const { assetStyle } = useTemplateAssets();
+
   const parts = names.split(/\s*&\s*/u), initials = parts.map(n => n.trim().charAt(0)).join(' & ');
-  return <div className={styles.coverHost} style={rendaVars} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-kind={kind} data-thumbnail={thumbnail || undefined} data-long={names.length > 26 || undefined}><Corners />
+  return <div className={styles.coverHost} style={assetStyle(rendaVars)} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-kind={kind} data-thumbnail={thumbnail || undefined} data-long={names.length > 26 || undefined}><Corners />
     <p className={styles.kicker}>{kicker}</p><h1><Names names={names} /></h1>{dateText && <p className={styles.date}>{dateText.replace(/\s*[.·]\s*/gu, ' · ')}</p>}
     {kind === 'ornamen' ? <div className={styles.monogram} aria-hidden="true"><span>{lang === 'id' ? 'DENGAN PENUH KASIH' : 'TOGETHER, WITH LOVE'}</span><strong>{initials}</strong><RendaDivider /><i>{lang === 'id' ? 'Dua hati, satu ikatan.' : 'Two hearts, one promise.'}</i></div> : <figure className={styles.coverFigure}>{kind === 'berdua' ? <><Photo src={groom ?? photo} label={parts[0] ?? names} /><Photo src={bride ?? photo} label={parts[1] ?? names} /></> : <Photo src={photo} label={names} />}</figure>}
     <RendaDivider /><div className={styles.dispatch}>{guest && <div className={styles.recipient}><p>{guest.dear}</p><strong>{guest.name}</strong></div>}{decorative ? <span className={styles.action}>{openLabel}</span> : <button type="button" className={styles.action} onClick={onOpen}>{openLabel}</button>}</div><p className={styles.coverNote}>{lang === 'id' ? 'Dengan penuh kasih, kami mengundang Anda.' : 'With love, we invite you to celebrate.'}</p>

@@ -1,5 +1,7 @@
 'use client';
 
+import { useTemplateAssets } from './template-assets';
+
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import type { CoverProps } from './raster-cover';
@@ -19,8 +21,10 @@ export function SatinDivider() { return <div className={styles.divider} aria-hid
 
 type Cover = Omit<CoverProps, 'kind' | 'artwork'> & { kind?: string; thumbnail?: boolean; lang?: Lang };
 export function SatinCover({ names, kicker, dateText, guest, photo, groom, bride, openLabel, onOpen, decorative, thumbnail, kind = 'bingkai', lang = 'id' }: Cover) {
+  const { assetStyle } = useTemplateAssets();
+
   const parts = names.split(/\s*&\s*/u);
-  return <div className={styles.coverHost} style={satinVars} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-kind={kind} data-thumbnail={thumbnail || undefined} data-long={names.length>26 || undefined}>
+  return <div className={styles.coverHost} style={assetStyle(satinVars)} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-kind={kind} data-thumbnail={thumbnail || undefined} data-long={names.length>26 || undefined}>
     <div className={styles.journalBar}><span>a little forever</span><small>THE WEDDING JOURNAL</small></div>
     <header className={styles.profile}><Photo src={kind === 'ornamen' ? undefined : photo} label={names} className={styles.avatar} /><div className={styles.profileText}><p className={styles.kicker}>{kicker}</p><h1><Names names={names} /></h1>{dateText && <p className={styles.date}>{dateText.replace(/\s*[.·]\s*/gu,' · ')}</p>}</div></header>
     <article className={styles.coverPost}><PostHeader label={names} detail={lang === 'id' ? 'Sebuah awal baru, bersama.' : 'A new chapter, together.'} />

@@ -1,5 +1,7 @@
 'use client';
 
+import { useTemplateAssets } from './template-assets';
+
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import type { CoverProps } from './raster-cover';
@@ -16,12 +18,16 @@ function Photo({ src, label, className = '' }: { src?: string; label: string; cl
   return <div className={`${styles.photo} ${className}`}>{src && failed !== src ? <img src={src} alt={label} onError={() => setFailed(src)} /> : <div className={styles.initial} aria-label={label}>{label.split(/\s*&\s*/u).map(n => n.trim().charAt(0)).join(' & ')}</div>}</div>;
 }
 function Names({ names }: { names: string }) { return <span className={styles.names}>{names.split(/\s*&\s*/u).map((name, i) => <span key={i}>{i > 0 && <em>{' & '}</em>}{name}</span>)}</span>; }
-function Record({ className = '' }: { className?: string }) { return <img className={`${styles.record} ${className}`} src={record.src} alt="" aria-hidden="true" />; }
+function Record({ className = '' }: { className?: string }) {
+  const { assetUrl } = useTemplateAssets();
+ return <img className={`${styles.record} ${className}`} src={assetUrl(record.src)} alt="" aria-hidden="true" />; }
 export function SisiDivider() { return <div className={styles.divider} aria-hidden="true"><span>●</span><span>●</span><span>●</span></div>; }
 type Cover = Omit<CoverProps, 'kind' | 'artwork'> & { kind?: string; thumbnail?: boolean; lang?: Lang };
 export function SisiCover({ names, kicker, dateText, guest, photo, groom, bride, openLabel, onOpen, decorative, thumbnail, kind = 'bingkai', lang = 'id' }: Cover) {
+  const { assetStyle } = useTemplateAssets();
+
   const parts = names.split(/\s*&\s*/u), initials = parts.map(n => n.trim().charAt(0)).join(' + ');
-  return <div className={styles.coverHost} style={sisiVars} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-kind={kind} data-thumbnail={thumbnail || undefined} data-long={names.length > 26 || undefined}>
+  return <div className={styles.coverHost} style={assetStyle(sisiVars)} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-kind={kind} data-thumbnail={thumbnail || undefined} data-long={names.length > 26 || undefined}>
     <div className={styles.sides}><span>SISI A / SISI B</span><span>THE WEDDING ALBUM</span></div><p className={styles.kicker}>{kicker}</p><h1><Names names={names} /></h1><p className={styles.dek}>{lang === 'id' ? 'Dua cerita. Satu irama.' : 'Two stories. One rhythm.'}</p>
     <div className={styles.albumStage}><Record /><figure className={styles.album}>
       {kind === 'ornamen' ? <div className={styles.albumType}><span>SIDE A</span><strong>{initials}</strong><i>our favourite<br />kind of love.</i></div> : <div className={styles.photoRow}>{kind === 'berdua' ? <><Photo src={groom ?? photo} label={parts[0] ?? names} /><Photo src={bride ?? photo} label={parts[1] ?? names} /></> : <Photo src={photo} label={names} />}</div>}

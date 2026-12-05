@@ -1,5 +1,7 @@
 'use client';
 
+import { useTemplateAssets } from './template-assets';
+
 /* eslint-disable @next/next/no-img-element */
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import type { CoverProps } from './raster-cover';
@@ -14,7 +16,9 @@ import styles from './satu-frekuensi.module.css';
 export const frekuensiRootClass = styles.root;
 export const frekuensiVars = { '--p': '#78152e', '--s': '#efbb61', '--bg': '#fff3df', '--tx': '#73172e', '--booth-paper': `url("${paper.src}")`, color: '#73172e', backgroundColor: '#fff3df', fontFamily: 'var(--font-jakarta), sans-serif' } as CSSProperties;
 const marks = { hearts, underline, star };
-export function FrekuensiMark({ kind, className = '' }: { kind: keyof typeof marks; className?: string }) { return <span aria-hidden="true" className={`${styles.mark} ${className}`} style={{ backgroundImage: `url("${marks[kind].src}")` }} />; }
+export function FrekuensiMark({ kind, className = '' }: { kind: keyof typeof marks; className?: string }) {
+  const { assetUrl } = useTemplateAssets();
+ return <span aria-hidden="true" className={`${styles.mark} ${className}`} style={{ backgroundImage: `url("${assetUrl(marks[kind].src)}")` }} />; }
 export function FrekuensiDivider() { return <div className={styles.divider} aria-hidden="true"><FrekuensiMark kind="underline" /></div>; }
 
 function Photo({ src, label, className = '', position }: { src?: string; label: string; className?: string; position?: string }) {
@@ -26,9 +30,11 @@ function displayDate(text: string) {
   return m && Number(m[2]) >= 1 && Number(m[2]) <= 12 ? `${m[1]} ${new Intl.DateTimeFormat('id-ID', { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(Number(m[3]), Number(m[2]) - 1, 1)))} ${m[3]}`.toUpperCase() : text;
 }
 export function FrekuensiCover({ names, kicker, dateText, guest, photo, photos = [], openLabel, onOpen, thumbnail, decorative }: Omit<CoverProps, 'kind' | 'artwork'> & { photos?: string[]; thumbnail?: boolean }) {
+  const { assetStyle } = useTemplateAssets();
+
   const images = Array.from(new Set([photo, ...photos].filter((s): s is string => !!s)));
   const parts = names.split(/\s*&\s*/u);
-  return <div className={styles.coverHost} style={frekuensiVars} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-thumbnail={thumbnail || undefined} data-long={names.length > 25 || undefined}>
+  return <div className={styles.coverHost} style={assetStyle(frekuensiVars)} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-thumbnail={thumbnail || undefined} data-long={names.length > 25 || undefined}>
     <p className={styles.kicker}>{kicker}</p><h1 className={styles.names} aria-label={names}>{parts.map((p, i) => <span key={i}>{p}{i === 0 && parts.length > 1 ? ' &' : ''}</span>)}</h1>
     {dateText && <p className={styles.date}>{displayDate(dateText)}</p>}
     <div className={styles.photobooth}>{[0, 1].map(col => <figure className={styles.strip} key={col}>{[0, 1, 2].map(row => <Photo key={row} src={images.length ? images[(row * 2 + col) % images.length] : undefined} label={row === 0 ? names : `Momen ${row * 2 + col + 1}`} />)}<figcaption>you + me <FrekuensiMark kind="hearts" /></figcaption></figure>)}</div>

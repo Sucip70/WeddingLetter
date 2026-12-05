@@ -1,5 +1,7 @@
 'use client';
 
+import { TemplateAssetsProvider, useTemplateAssets } from './template-assets';
+
 import { stationeryArtworkVars } from './cultural-artwork';
 import { SepucukCover, SepucukBlock, SepucukCouple, SepucukStory, SepucukEvents, SepucukGallery, SepucukClosing, LetterDivider, sepucukRootClass, sepucukVars } from './sepucuk-cerita';
 import { FrekuensiCover, FrekuensiBlock, FrekuensiCouple, FrekuensiStory, FrekuensiEvents, FrekuensiGallery, FrekuensiClosing, FrekuensiDivider, frekuensiRootClass, frekuensiVars } from './satu-frekuensi';
@@ -158,7 +160,12 @@ const PHOTO_HOLE: Record<string, { aspect: string; box: CSSProperties }> = {
 const DEFAULT_PHOTO_HOLE = { aspect: '0.72', box: { left: '8%', top: '5%', width: '80%', height: '85%' } as CSSProperties };
 const photoHole = (designId: string) => PHOTO_HOLE[designId] ?? DEFAULT_PHOTO_HOLE;
 
-export function InvitationView({ view, mode = 'live', embedded = false, placeholders = false, gate, personalGuestName, afterClosing }: InvitationViewProps) {
+export function InvitationView(props: InvitationViewProps) {
+  return <TemplateAssetsProvider manifest={props.view.layout.designAssets}><InvitationViewContent {...props} /></TemplateAssetsProvider>;
+}
+
+function InvitationViewContent({ view, mode = 'live', embedded = false, placeholders = false, gate, personalGuestName, afterClosing }: InvitationViewProps) {
+  const { assetStyle } = useTemplateAssets();
   const { theme } = view.layout;
   const { data } = view;
   // Snapshot lama (sebelum ada motif/fx) tetap dirender: motif mengikuti preset, tanpa animasi.
@@ -510,7 +517,7 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
     <ThemeContext.Provider value={themeCtx}>
       <div
         ref={rootRef}
-        style={gateActive && embedded ? { ...rootStyle, overflowY: 'hidden' } : rootStyle}
+        style={assetStyle(gateActive && embedded ? { ...rootStyle, overflowY: 'hidden' } : rootStyle)}
         data-reveal={motif.reveal}
         // Selama gerbang menutupi sampul, isi undangan di belakangnya tidak terlihat: CSS menjeda semua animasinya (globals.css).
         data-gate={coverKey === 'gate' ? 'closed' : undefined}

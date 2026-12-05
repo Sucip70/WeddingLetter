@@ -34,6 +34,7 @@ export function toListTemplate(t: Template, library: MusicPreset[]) {
       coverLayouts: layout.coverLayouts,
       coverDefault: layout.coverDefault,
       samplePhotos: layout.samplePhotos,
+      ...(layout.designAssets ? { designAssets: layout.designAssets } : {}),
       // All artwork-backed thumbnails need their published URLs, not only cultural designs.
       ...(layout.artwork ? { artwork: layout.artwork } : {}),
     },

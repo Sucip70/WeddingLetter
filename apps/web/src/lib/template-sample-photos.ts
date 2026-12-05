@@ -1,3 +1,5 @@
+import { createTemplateAssetResolver } from './design-assets';
+import type { DesignAssets } from './types';
 import marigoldSample from '../../public/samples/marigold/manifest.json';
 import wisteriaSample from '../../public/samples/wisteria/manifest.json';
 import gardenSample from '../../public/samples/garden/manifest.json';
@@ -115,6 +117,7 @@ const SAMPLE_PHOTOS: Record<string, Readonly<TemplateSamplePhotos>> = Object.fro
 );
 
 type SamplePhotoLayout = {
+  designAssets?: DesignAssets;
   artwork?: { designId: string };
   theme?: { motif?: string; preset: string };
   samplePhotos?: TemplateSamplePhotos;
@@ -142,5 +145,6 @@ export function resolveTemplateSamplePhotos(
   const renda: Record<string, string> = designId === 'renda-hening' ? { cover: rendaCover.src, groom: rendaGroom.src, bride: rendaBride.src, gallery1: rendaMemory.src, gallery2: rendaDetail.src, gallery3: rendaClosing.src, gallery4: '', gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
   const pita: Record<string, string> = designId === 'pita-merah' ? { cover: pitaCover.src, groom: pitaGroom.src, bride: pitaBride.src, gallery1: pitaMemory.src, gallery2: pitaDetail.src, gallery3: pitaClosing.src, gallery4: '', gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
   const satin: Record<string, string> = designId === 'satin-serenade' ? { cover: satinCover.src, groom: satinGroom.src, bride: satinBride.src, gallery1: satinMemory.src, gallery2: satinDetail.src, gallery3: satinClosing.src, gallery4: '', gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
-  return { ...globalPhotos, ...builtIn, ...booth, ...simpul, ...ruang, ...starry, ...coffee, ...fairy, ...senja, ...meja, ...berita, ...tujuan, ...sisi, ...sketsa, ...renda, ...pita, ...satin, ...layout.samplePhotos };
+  const { assetUrl } = createTemplateAssetResolver(layout.designAssets);
+  return Object.fromEntries(Object.entries({ ...globalPhotos, ...builtIn, ...booth, ...simpul, ...ruang, ...starry, ...coffee, ...fairy, ...senja, ...meja, ...berita, ...tujuan, ...sisi, ...sketsa, ...renda, ...pita, ...satin, ...layout.samplePhotos }).map(([slot, url]) => [slot, url ? assetUrl(url) : url]));
 }

@@ -1,5 +1,7 @@
 'use client';
 
+import { useTemplateAssets } from './template-assets';
+
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import type { CoverProps } from './raster-cover';
@@ -13,12 +15,16 @@ export const pitaRootClass = styles.root;
 export const pitaVars = { '--p': '#7e242c', '--s': '#243c50', '--bg': '#fff4e8', '--tx': '#7e242c', color: '#7e242c', backgroundColor: '#fff4e8', fontFamily: 'var(--font-source), Arial, sans-serif' } as CSSProperties;
 function Photo({ src, label, className = '' }: { src?: string; label: string; className?: string }) { const [failed, setFailed] = useState<string>(); return <div className={`${styles.photo} ${className}`}>{src && failed !== src ? <img src={src} alt={label} onError={() => setFailed(src)} /> : <div className={styles.initial} aria-label={label}>{label.split(/\s*&\s*/u).map(n => n.trim().charAt(0)).join(' & ')}</div>}</div>; }
 function Names({ names }: { names: string }) { return <span className={styles.names}>{names.split(/\s*&\s*/u).map((name, i) => <span key={i}>{i > 0 && <em>{' & '}</em>}{name}</span>)}</span>; }
-function Bow({ className = '' }: { className?: string }) { return <img className={className} src={bow.src} alt="" aria-hidden="true" />; }
+function Bow({ className = '' }: { className?: string }) {
+  const { assetUrl } = useTemplateAssets();
+ return <img className={className} src={assetUrl(bow.src)} alt="" aria-hidden="true" />; }
 export function PitaDivider() { return <div className={styles.divider} aria-hidden="true"><span>♡</span></div>; }
 type Cover = Omit<CoverProps, 'kind' | 'artwork'> & { kind?: string; thumbnail?: boolean; lang?: Lang };
 export function PitaCover({ names, kicker, dateText, guest, photo, groom, bride, openLabel, onOpen, decorative, thumbnail, kind = 'bingkai', lang = 'id' }: Cover) {
+  const { assetStyle } = useTemplateAssets();
+
  const parts = names.split(/\s*&\s*/u), initials = parts.map(n=>n.trim().charAt(0)).join(' & ');
- return <div className={styles.coverHost} style={pitaVars} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-kind={kind} data-thumbnail={thumbnail || undefined} data-long={names.length > 26 || undefined}>
+ return <div className={styles.coverHost} style={assetStyle(pitaVars)} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-kind={kind} data-thumbnail={thumbnail || undefined} data-long={names.length > 26 || undefined}>
  <Bow className={styles.coverBow} /><p className={styles.kicker}>{kicker}</p>
  {kind === 'ornamen' ? <div className={styles.monogram} aria-hidden="true"><span>{lang === 'id' ? 'DUA HATI, SATU CERITA' : 'TWO HEARTS, ONE STORY'}</span><strong>{initials}</strong><PitaDivider /><i>{lang === 'id' ? 'Terikat dalam cinta.' : 'Tied together with love.'}</i></div> : <figure className={styles.coverFigure}>{kind === 'berdua' ? <><Photo src={groom ?? photo} label={parts[0] ?? names} /><Photo src={bride ?? photo} label={parts[1] ?? names} /></> : <Photo src={photo} label={names} />}</figure>}
  <h1><Names names={names} /></h1>{dateText && <p className={styles.date}>{dateText.replace(/\s*[.·]\s*/gu,' · ')}</p>}<PitaDivider />

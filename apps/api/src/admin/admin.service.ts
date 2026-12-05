@@ -107,6 +107,7 @@ export class AdminService {
         theme: layout.theme,
         // Admin thumbnails also need published artwork for botanical and seasonal designs.
         ...(layout.artwork ? { artwork: layout.artwork } : {}),
+        ...(layout.designAssets ? { designAssets: layout.designAssets } : {}),
       };
     });
   }

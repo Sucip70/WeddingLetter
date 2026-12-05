@@ -45,7 +45,7 @@ const GALLERY_SLOTS = ['gallery1', 'gallery2', 'gallery3', 'gallery4', 'gallery5
 // `coverLayout`: tata letak sampul yang diperagakan (bawaan: layout.coverDefault pilihan admin, lalu yang khusus
 // tema / Foto berbingkai). Hanya untuk template yang punya pilihan tata letak (Standard & Premium); Basic tetap
 // berornamen walau slot foto sampul terisi.
-export function sampleView(layout: Pick<Layout, 'theme' | 'sections' | 'musik'> & { galeri?: Layout['galeri']; coverLayouts?: string[]; coverDefault?: string; artwork?: Layout['artwork']; samplePhotos?: Layout['samplePhotos'] }, extra: Partial<InvitationViewData> = {}, globalPhotos: DemoPhotos = {}, coverLayout?: string): InvitationViewData {
+export function sampleView(layout: Pick<Layout, 'theme' | 'sections' | 'musik'> & { galeri?: Layout['galeri']; coverLayouts?: string[]; coverDefault?: string; artwork?: Layout['artwork']; designAssets?: Layout['designAssets']; samplePhotos?: Layout['samplePhotos'] }, extra: Partial<InvitationViewData> = {}, globalPhotos: DemoPhotos = {}, coverLayout?: string): InvitationViewData {
   const catatan = (layout.theme.motif ?? layout.theme.preset) === 'catatan-kita';
   const sepucuk = (layout.theme.motif ?? layout.theme.preset) === 'sepucuk-cerita';
   const frekuensi = (layout.theme.motif ?? layout.theme.preset) === 'satu-frekuensi';
@@ -138,7 +138,7 @@ export function sampleView(layout: Pick<Layout, 'theme' | 'sections' | 'musik'> 
   return {
     slug: 'contoh',
     templateName: 'Contoh',
-    layout: { theme: layout.theme, sections: layout.sections, musik: { presets: layout.musik?.presets ?? [] }, coverLayouts, artwork: layout.artwork },
+    layout: { theme: layout.theme, sections: layout.sections, musik: { presets: layout.musik?.presets ?? [] }, coverLayouts, artwork: layout.artwork, designAssets: layout.designAssets },
     features: {},
     data,
     media,

@@ -149,7 +149,7 @@ export default async function HomePage() {
               return (
                 <Link key={e.key} href={`/templates/${first.id}`} className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-paper transition-shadow hover:shadow-xl hover:shadow-ink/5">
                   <HomeTemplatePreview>
-                    <TemplateThumb phone theme={first.layout.theme} imageUrl={first.thumbnailUrl} coverLayouts={first.layout.coverLayouts} coverDefault={first.layout.coverDefault} photos={photos} samplePhotos={first.layout.samplePhotos} artwork={first.layout.artwork} />
+                    <TemplateThumb phone theme={first.layout.theme} imageUrl={first.thumbnailUrl} coverLayouts={first.layout.coverLayouts} coverDefault={first.layout.coverDefault} photos={photos} samplePhotos={first.layout.samplePhotos} artwork={first.layout.artwork} designAssets={first.layout.designAssets} />
                   </HomeTemplatePreview>
                   <div data-home-template-label className="grid grid-rows-[3rem_2.5rem_auto] gap-2 border-t border-line p-4">
                     <p className="line-clamp-2 min-w-0 font-semibold leading-6 text-ink" title={e.name}>{e.name}</p>

@@ -1,5 +1,7 @@
 'use client';
 
+import { useTemplateAssets } from './template-assets';
+
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import type { CoverProps } from './raster-cover';
@@ -14,12 +16,16 @@ export const sketsaRootClass = styles.root;
 export const sketsaVars = { '--p': '#5a3b31', '--s': '#bb8b76', '--bg': '#fbf4e9', '--tx': '#5a3b31', color: '#5a3b31', backgroundColor: '#fbf4e9', fontFamily: 'var(--font-source), Arial, sans-serif' } as CSSProperties;
 function Photo({ src, label, className = '' }: { src?: string; label: string; className?: string }) { const [failed, setFailed] = useState<string>(); return <div className={`${styles.photo} ${className}`}>{src && failed !== src ? <img src={src} alt={label} onError={() => setFailed(src)} /> : <div className={styles.initial} aria-label={label}>{label.split(/\s*&\s*/u).map(n => n.trim().charAt(0)).join(' & ')}</div>}</div>; }
 function Names({ names }: { names: string }) { return <span className={styles.names}>{names.split(/\s*&\s*/u).map((name, i) => <span key={i}>{i > 0 && <em>{' & '}</em>}{name}</span>)}</span>; }
-function Art({ kind, className = '' }: { kind: 'hands' | 'sprig'; className?: string }) { return <img className={`${styles.art} ${className}`} src={(kind === 'hands' ? hands : sprig).src} alt="" aria-hidden="true" />; }
+function Art({ kind, className = '' }: { kind: 'hands' | 'sprig'; className?: string }) {
+  const { assetUrl } = useTemplateAssets();
+ return <img className={`${styles.art} ${className}`} src={assetUrl((kind === 'hands' ? hands : sprig).src)} alt="" aria-hidden="true" />; }
 export function SketsaDivider() { return <div className={styles.divider} aria-hidden="true"><span>✧</span></div>; }
 type Cover = Omit<CoverProps, 'kind' | 'artwork'> & { kind?: string; thumbnail?: boolean; lang?: Lang };
 export function SketsaCover({ names, kicker, dateText, guest, photo, groom, bride, openLabel, onOpen, decorative, thumbnail, kind = 'bingkai', lang = 'id' }: Cover) {
+  const { assetStyle } = useTemplateAssets();
+
   const parts = names.split(/\s*&\s*/u);
-  return <div className={styles.coverHost} style={sketsaVars} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-kind={kind} data-thumbnail={thumbnail || undefined} data-long={names.length > 26 || undefined}>
+  return <div className={styles.coverHost} style={assetStyle(sketsaVars)} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-kind={kind} data-thumbnail={thumbnail || undefined} data-long={names.length > 26 || undefined}>
     <p className={styles.kicker}>{kicker}</p><p className={styles.prelude}>{lang === 'id' ? 'Sebuah janji, untuk selamanya.' : 'A promise, for all our days.'}</p>
     <div className={styles.hero}>{kind === 'ornamen' ? <div className={styles.promiseArt}><Art kind="hands" /><span>TOGETHER, IN EVERY CHAPTER</span></div> : <><figure className={styles.coverFigure}>{kind === 'berdua' ? <><Photo src={groom ?? photo} label={parts[0] ?? names} /><Photo src={bride ?? photo} label={parts[1] ?? names} /></> : <Photo src={photo} label={names} />}</figure><Art kind="sprig" className={styles.coverSprig} /></>}</div>
     <h1><Names names={names} /></h1>{dateText && <p className={styles.date}>{dateText.replace(/\s*[.·]\s*/gu, ' · ')}</p>}<SketsaDivider />

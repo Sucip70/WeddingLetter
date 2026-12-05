@@ -1,5 +1,7 @@
 'use client';
 
+import { useTemplateAssets } from './template-assets';
+
 /* eslint-disable @next/next/no-img-element */
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import type { CoverProps } from './raster-cover';
@@ -23,7 +25,9 @@ export const catatanVars = { '--p': '#234e7b', '--s': '#d66850', '--tx': '#234e7
 
 const marks = { heart, rays, underline, camera, arrow, hearts };
 export function CatatanMark({ kind, className = '' }: { kind: keyof typeof marks; className?: string }) {
-  return <span className={`${styles.mark} ${className}`} style={{ backgroundImage: `url("${marks[kind].src}")` }} aria-hidden="true" />;
+  const { assetUrl } = useTemplateAssets();
+
+  return <span className={`${styles.mark} ${className}`} style={{ backgroundImage: `url("${assetUrl(marks[kind].src)}")` }} aria-hidden="true" />;
 }
 
 export function CatatanDivider({ className = '' }: { className?: string }) {
@@ -38,9 +42,11 @@ export function CatatanPortrait({ src, label, className = '' }: { src?: string; 
 }
 
 export function CatatanCover({ names, kicker, dateText, guest, photo, secondary, openLabel, onOpen, thumbnail, decorative }: Omit<CoverProps, 'kind' | 'artwork'> & { thumbnail?: boolean; secondary?: string }) {
+  const { assetStyle } = useTemplateAssets();
+
   const dateParts = dateText.match(/^(\d{1,2})\s*[.·]\s*(\d{1,2})\s*[.·]\s*(\d{4})$/u);
   const displayDate = dateParts && Number(dateParts[2]) >= 1 && Number(dateParts[2]) <= 12 ? `${dateParts[1]} ${new Intl.DateTimeFormat('id-ID', { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, Number(dateParts[2]) - 1, 1)))} ${dateParts[3]}`.toUpperCase() : dateText;
-  return <div className={styles.host} data-thumbnail={thumbnail || undefined} style={catatanVars}>
+  return <div className={styles.host} data-thumbnail={thumbnail || undefined} style={assetStyle(catatanVars)}>
     <div className={styles.cover} data-long={names.length > 25 || undefined}>
       <div className={styles.intro}><p className={styles.kicker}>{kicker}</p><CatatanMark kind="underline" /><CatatanMark kind="rays" /></div>
       <h1 className={styles.names}>{names}<CatatanMark kind="heart" /></h1>

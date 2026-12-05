@@ -1,5 +1,7 @@
 'use client';
 
+import { useTemplateAssets } from './template-assets';
+
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import type { CoverProps } from './raster-cover';
@@ -14,12 +16,18 @@ import styles from './meja-kita.module.css';
 type Lang = 'id' | 'en';
 export const mejaRootClass = styles.root;
 export const mejaVars = { '--p': '#171717', '--s': '#777777', '--bg': '#ffffff', '--tx': '#171717', '--meja-heart': `url("${heart.src}")`, color: '#171717', backgroundColor: '#ffffff', fontFamily: 'var(--font-source), Arial, sans-serif' } as CSSProperties;
-export function MejaDivider() { return <div className={styles.divider} aria-hidden="true"><img src={divider.src} alt="" /></div>; }
-function Art({ kind, className='' }: { kind:'table'|'lamp'; className?:string }) {return <img className={`${styles.art} ${className}`} src={(kind==='table'?table:lamp).src} alt="" aria-hidden="true" />;}
+export function MejaDivider() {
+  const { assetUrl } = useTemplateAssets();
+ return <div className={styles.divider} aria-hidden="true"><img src={assetUrl(divider.src)} alt="" /></div>; }
+function Art({ kind, className='' }: { kind:'table'|'lamp'; className?:string }) {
+  const { assetUrl } = useTemplateAssets();
+return <img className={`${styles.art} ${className}`} src={assetUrl((kind==='table'?table:lamp).src)} alt="" aria-hidden="true" />;}
 function Photo({ src,label,className='' }: {src?:string;label:string;className?:string}) {const[failed,setFailed]=useState<string>();return <div className={`${styles.photo} ${className}`}>{src && failed!==src?<img src={src} alt={label} onError={()=>setFailed(src)} />:<div className={styles.initial} aria-label={label}>{label.split(/\s*&\s*/u).map(n=>n.trim().charAt(0)).join(' & ')}</div>}</div>;}
 function Names({ names,className='' }: {names:string;className?:string}) {return <span className={className}>{names.split(/\s*&\s*/u).map((name,i)=><span key={i}>{i>0 && <em>{' & '}</em>}{name}</span>)}</span>;}
 type Cover=Omit<CoverProps,'kind'|'artwork'> & {kind?:string;thumbnail?:boolean;lang?:Lang};
-export function MejaCover({ names,kicker,dateText,guest,photo,groom,bride,openLabel,onOpen,decorative,thumbnail,kind='ornamen',lang='id' }:Cover) {const parts=names.split(/\s*&\s*/u);return <div className={styles.coverHost} style={mejaVars} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-kind={kind} data-thumbnail={thumbnail || undefined} data-long={names.length>26 || undefined}>
+export function MejaCover({ names,kicker,dateText,guest,photo,groom,bride,openLabel,onOpen,decorative,thumbnail,kind='ornamen',lang='id' }:Cover) {
+  const { assetStyle } = useTemplateAssets();
+const parts=names.split(/\s*&\s*/u);return <div className={styles.coverHost} style={assetStyle(mejaVars)} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-kind={kind} data-thumbnail={thumbnail || undefined} data-long={names.length>26 || undefined}>
   <p className={styles.kicker}>{kicker}</p>{guest && <div className={styles.recipient}><p>{guest.dear}</p><strong>{guest.name}</strong></div>}
   {kind==='ornamen'?<div className={styles.heartCard}><h1><Names names={names} className={styles.names} /></h1></div>:<><figure className={styles.coverFigure}>{kind==='berdua'?<><Photo src={groom??photo} label={parts[0]??names} /><Photo src={bride??photo} label={parts[1]??names} /></>:<Photo src={photo} label={names} />}</figure><h1 className={styles.photoNames}><Names names={names} className={styles.names} /></h1></>}
   {dateText && <p className={styles.date}>{dateText.replace(/\s*[.·]\s*/gu,' · ')}</p>}{decorative?<span className={styles.action}>{openLabel}</span>:<button type="button" className={styles.action} onClick={onOpen}>{openLabel}</button>}<p className={styles.caption}>{lang==='id'?'Satu meja, banyak cerita bahagia.':'One table, so many happy stories.'}</p><Art kind="table" className={styles.coverTable} />

@@ -1,5 +1,7 @@
 'use client';
 
+import { useTemplateAssets } from './template-assets';
+
 /* eslint-disable @next/next/no-img-element */
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import type { CoverProps } from './raster-cover';
@@ -18,7 +20,9 @@ export const sepucukRootClass = styles.root;
 export const sepucukVars = { '--p': '#586845', '--s': '#b46340', '--bg': '#fbf6e9', '--tx': '#23341f', '--letter-paper': `url("${paper.src}")`, '--letter-stamp': `url("${stamp.src}")`, color: '#23341f', backgroundColor: '#fbf6e9', fontFamily: 'var(--font-catatan-book), Georgia, serif' } as CSSProperties;
 const marks = { botanical, heart, wavesRust, wavesSage, flourish };
 export function LetterMark({ kind, className = '' }: { kind: keyof typeof marks; className?: string }) {
-  return <span className={`${styles.mark} ${className}`} aria-hidden="true" style={{ backgroundImage: `url("${marks[kind].src}")` }} />;
+  const { assetUrl } = useTemplateAssets();
+
+  return <span className={`${styles.mark} ${className}`} aria-hidden="true" style={{ backgroundImage: `url("${assetUrl(marks[kind].src)}")` }} />;
 }
 export function LetterDivider({ className = '' }: { className?: string }) { return <div className={`${styles.divider} ${className}`} aria-hidden="true" />; }
 
@@ -39,9 +43,11 @@ export function LetterPortrait({ src, label }: { src?: string; label: string }) 
 }
 
 export function SepucukCover({ names, kicker, dateText, guest, photo, openLabel, onOpen, thumbnail, decorative }: Omit<CoverProps, 'kind' | 'artwork'> & { thumbnail?: boolean }) {
+  const { assetStyle } = useTemplateAssets();
+
   const [failed, setFailed] = useState<string>();
   const parts = names.split(/\s*&\s*/u);
-  return <div className={styles.coverHost} style={{ ...sepucukVars, color: '#fff9e9', backgroundColor: '#708469' }} data-thumbnail={thumbnail || undefined} data-long={names.length > 26 || undefined} data-photo={!!photo && failed !== photo}>
+  return <div className={styles.coverHost} style={{ ...assetStyle(sepucukVars), color: '#fff9e9', backgroundColor: '#708469' }} data-thumbnail={thumbnail || undefined} data-long={names.length > 26 || undefined} data-photo={!!photo && failed !== photo}>
     {photo && failed !== photo && <img className={styles.coverPhoto} src={photo} alt={names} onError={() => setFailed(photo)} />}
     <div className={styles.shade} aria-hidden="true" />
     <p className={styles.kicker}>{kicker}</p>

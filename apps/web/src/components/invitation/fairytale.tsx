@@ -1,5 +1,7 @@
 'use client';
 
+import { useTemplateAssets } from './template-assets';
+
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import type { CoverProps } from './raster-cover';
@@ -14,15 +16,19 @@ import styles from './fairytale.module.css';
 type Lang = 'id' | 'en';
 export const fairyRootClass = styles.root;
 export const fairyVars = { '--p': '#51634f', '--s': '#b9a9c8', '--bg': '#fbf7f0', '--tx': '#49354f', '--fairy-page': `url("${page.src}")`, '--fairy-path': `url("${path.src}")`, '--fairy-bridge': `url("${bridge.src}")`, color: '#49354f', backgroundColor: '#fbf7f0', fontFamily: 'var(--font-source), Arial, sans-serif' } as CSSProperties;
-export function FairyDivider({ className = '' }: { className?: string }) { return <div className={`${styles.divider} ${className}`} aria-hidden="true"><img src={divider.src} alt="" /></div>; }
+export function FairyDivider({ className = '' }: { className?: string }) {
+  const { assetUrl } = useTemplateAssets();
+ return <div className={`${styles.divider} ${className}`} aria-hidden="true"><img src={assetUrl(divider.src)} alt="" /></div>; }
 function Photo({ src, label, className = '' }: { src?: string; label: string; className?: string }) {
   const [failed, setFailed] = useState<string>();
   return <div className={`${styles.photo} ${className}`}>{src && failed !== src ? <img src={src} alt={label} onError={() => setFailed(src)} /> : <div className={styles.initial} aria-label={label}>{label.split(/\s*&\s*/u).map(n => n.trim().charAt(0)).join(' & ')}</div>}</div>;
 }
 type Cover = Omit<CoverProps, 'kind' | 'artwork'> & { kind?: string; thumbnail?: boolean; lang?: Lang };
 export function FairyCover({ names, kicker, dateText, guest, photo, groom, bride, openLabel, onOpen, decorative, thumbnail, kind = 'bingkai', lang = 'id' }: Cover) {
+  const { assetStyle } = useTemplateAssets();
+
   const parts = names.split(/\s*&\s*/u);
-  return <div className={styles.coverHost} style={fairyVars} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-kind={kind} data-thumbnail={thumbnail || undefined} data-long={names.length > 26 || undefined}>
+  return <div className={styles.coverHost} style={assetStyle(fairyVars)} data-thumbnail={thumbnail || undefined}><div className={styles.cover} data-kind={kind} data-thumbnail={thumbnail || undefined} data-long={names.length > 26 || undefined}>
     <p className={styles.kicker}>{kicker}</p>
     {kind !== 'ornamen' && <figure className={styles.coverFigure}>{kind === 'berdua' ? <><Photo src={groom ?? photo} label={parts[0] ?? names} /><Photo src={bride ?? photo} label={parts[1] ?? names} /></> : <Photo src={photo} label={names} />}</figure>}
     <div className={styles.coverCopy}><h1 className={styles.names}>{names}</h1><FairyDivider /><p className={styles.caption}>{lang === 'id' ? 'Di sinilah kisah kita dimulai.' : 'Here is where our story begins.'}</p>{dateText && <p className={styles.date}>{dateText.replace(/\s*[.·]\s*/gu, ' · ')}</p>}{guest && <div className={styles.recipient}><p>{guest.dear}</p><strong>{guest.name}</strong></div>}{decorative ? <span className={styles.action}>{openLabel}</span> : <button type="button" className={styles.action} onClick={onOpen}>{openLabel}</button>}</div>
