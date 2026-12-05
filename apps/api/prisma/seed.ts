@@ -21,6 +21,7 @@ import { TAMAN_SENJA_TEMPLATE } from "../src/templates/taman-senja.js";
 import { MEJA_KITA_TEMPLATE } from "../src/templates/meja-kita.js";
 import { BERITA_BAHAGIA_TEMPLATE } from "../src/templates/berita-bahagia.js";
 import { SATU_TUJUAN_TEMPLATE } from "../src/templates/satu-tujuan.js";
+import { SISI_A_SISI_B_TEMPLATE } from "../src/templates/sisi-a-sisi-b.js";
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
@@ -82,6 +83,7 @@ function buildTemplates() {
     if (design.id === 'meja-kita') { rows.push(MEJA_KITA_TEMPLATE); continue; }
     if (design.id === 'berita-bahagia') { rows.push(BERITA_BAHAGIA_TEMPLATE); continue; }
     if (design.id === 'satu-tujuan') { rows.push(SATU_TUJUAN_TEMPLATE); continue; }
+    if (design.id === 'sisi-a-sisi-b') { rows.push(SISI_A_SISI_B_TEMPLATE); continue; }
     const palettes = design.id === "rustic" ? BASIC_PALETTES : autoPalettes(design);
     for (const tier of ["BASIC", "STANDARD", "PREMIUM"] as const) {
       if (tier === "BASIC" && !BASIC_DESIGN_IDS.includes(design.id)) continue;

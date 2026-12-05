@@ -8,7 +8,7 @@ New Standard template, Rp75.000 / 4 weeks, 10 gallery photos, music, RSVP, count
 
 Local database ID: `cmxad1wc20000wsv37nqrt95t`. Preview: http://localhost:3000/templates/cmxad1wc20000wsv37nqrt95t
 
-Local-only idempotent installer: `npx tsx scripts/install-satu-tujuan.ts --apply` from apps/api. Without --apply it checks existence. Rejects remote database hosts; publish remotely only through the normal catalog process. This implementation is not yet committed or pushed.
+Local-only idempotent installer: `npx tsx scripts/install-satu-tujuan.ts --apply` from apps/api. Without --apply it checks existence. Rejects remote database hosts; publish remotely only through the normal catalog process. Code was pushed to development as `bd5fc3a`; remote database publishing remains separate.
 
 ## Visual system
 

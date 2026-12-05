@@ -38,6 +38,7 @@ import senjaCover from '../components/invitation/assets/senja-demo-cover.webp';
 import mejaCover from '../components/invitation/assets/meja-demo-cover.webp';
 import beritaCover from '../components/invitation/assets/berita-demo-cover.webp';
 import tujuanCover from '../components/invitation/assets/tujuan-demo-cover.webp';
+import sisiCover from '../components/invitation/assets/sisi-demo-cover.webp';
 import ruangGroom from '../components/invitation/assets/ruang-demo-groom.webp';
 import starryGroom from '../components/invitation/assets/starry-demo-groom.webp';
 import coffeeGroom from '../components/invitation/assets/coffee-demo-groom.webp';
@@ -46,6 +47,7 @@ import senjaGroom from '../components/invitation/assets/senja-demo-groom.webp';
 import mejaGroom from '../components/invitation/assets/meja-demo-groom.webp';
 import beritaGroom from '../components/invitation/assets/berita-demo-groom.webp';
 import tujuanGroom from '../components/invitation/assets/tujuan-demo-groom.webp';
+import sisiGroom from '../components/invitation/assets/sisi-demo-groom.webp';
 import ruangBride from '../components/invitation/assets/ruang-demo-bride.webp';
 import starryBride from '../components/invitation/assets/starry-demo-bride.webp';
 import coffeeBride from '../components/invitation/assets/coffee-demo-bride.webp';
@@ -54,6 +56,7 @@ import senjaBride from '../components/invitation/assets/senja-demo-bride.webp';
 import mejaBride from '../components/invitation/assets/meja-demo-bride.webp';
 import beritaBride from '../components/invitation/assets/berita-demo-bride.webp';
 import tujuanBride from '../components/invitation/assets/tujuan-demo-bride.webp';
+import sisiBride from '../components/invitation/assets/sisi-demo-bride.webp';
 import ruangMemory from '../components/invitation/assets/ruang-demo-memory.webp';
 import starryMemory from '../components/invitation/assets/starry-demo-memory.webp';
 import coffeeMemory from '../components/invitation/assets/coffee-demo-memory.webp';
@@ -62,6 +65,7 @@ import senjaMemory from '../components/invitation/assets/senja-demo-memory.webp'
 import mejaMemory from '../components/invitation/assets/meja-demo-memory.webp';
 import beritaMemory from '../components/invitation/assets/berita-demo-memory.webp';
 import tujuanMemory from '../components/invitation/assets/tujuan-demo-memory.webp';
+import sisiMemory from '../components/invitation/assets/sisi-demo-memory.webp';
 import coffeeClosing from '../components/invitation/assets/coffee-demo-closing.webp';
 import fairyClosing from '../components/invitation/assets/fairy-demo-closing.webp';
 import coffeeConversation from '../components/invitation/assets/coffee-demo-conversation.webp';
@@ -70,8 +74,10 @@ import senjaConversation from '../components/invitation/assets/senja-demo-conver
 import mejaClosing from '../components/invitation/assets/meja-demo-closing.webp';
 import beritaClosing from '../components/invitation/assets/berita-demo-closing.webp';
 import tujuanClosing from '../components/invitation/assets/tujuan-demo-closing.webp';
+import sisiClosing from '../components/invitation/assets/sisi-demo-closing.webp';
 import beritaDetail from '../components/invitation/assets/berita-demo-detail.webp';
 import tujuanDetail from '../components/invitation/assets/tujuan-demo-detail.webp';
+import sisiDetail from '../components/invitation/assets/sisi-demo-detail.webp';
 
 export type TemplateSamplePhotoSlot = 'cover' | 'groom' | 'bride' | 'gallery1' | 'gallery2' | 'gallery3' | 'gallery4';
 export type TemplateSamplePhotos = Partial<Record<TemplateSamplePhotoSlot, string>>;
@@ -107,5 +113,6 @@ export function resolveTemplateSamplePhotos(
   const meja: Record<string, string> = designId === 'meja-kita' ? { cover: mejaCover.src, groom: mejaGroom.src, bride: mejaBride.src, gallery1: mejaMemory.src, gallery2: mejaGroom.src, gallery3: mejaBride.src, gallery4: mejaClosing.src, gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
   const berita: Record<string, string> = designId === 'berita-bahagia' ? { cover: beritaCover.src, groom: beritaGroom.src, bride: beritaBride.src, gallery1: beritaMemory.src, gallery2: beritaDetail.src, gallery3: beritaClosing.src, gallery4: '', gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
   const tujuan: Record<string, string> = designId === 'satu-tujuan' ? { cover: tujuanCover.src, groom: tujuanGroom.src, bride: tujuanBride.src, gallery1: tujuanMemory.src, gallery2: tujuanDetail.src, gallery3: tujuanClosing.src, gallery4: '', gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
-  return { ...globalPhotos, ...builtIn, ...booth, ...simpul, ...ruang, ...starry, ...coffee, ...fairy, ...senja, ...meja, ...berita, ...tujuan, ...layout.samplePhotos };
+  const sisi: Record<string, string> = designId === 'sisi-a-sisi-b' ? { cover: sisiCover.src, groom: sisiGroom.src, bride: sisiBride.src, gallery1: sisiMemory.src, gallery2: sisiDetail.src, gallery3: sisiClosing.src, gallery4: '', gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
+  return { ...globalPhotos, ...builtIn, ...booth, ...simpul, ...ruang, ...starry, ...coffee, ...fairy, ...senja, ...meja, ...berita, ...tujuan, ...sisi, ...layout.samplePhotos };
 }

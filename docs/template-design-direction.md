@@ -112,3 +112,9 @@ Pembaruan: Berita Bahagia sudah di-push ke development sebagai `6566d8e` atas pe
 ## Satu Tujuan — perjalanan pernikahan
 
 Pengguna meminta push Berita Bahagia dan melanjutkan Satu Tujuan pada 5 Desember 2026. Template baru Standard Rp75.000, lima cover dengan default Foto Berbingkai: bookcloth hijau paspor, ivory dan kuningan, kartu foto persegi panjang, monogram live untuk Ornamen, Cormorant yang hangat, timeline catatan perjalanan, tiket acara dan postcard gallery. Tidak menggunakan nomor penerbangan/gerbang, QR palsu, lambang negara atau destinasi yang dikarang. Nama, penerima, tanggal, foto, cerita dan RSVP tetap dinamis. Dua sumber raster orisinal (tekstur dan foto contoh fiktif) dibuat dengan imagegen; seluruh tipografi dan tiket dirender di kode. Handoff dan prompt: `artwork-handoff/standard/satu-tujuan/ENGINEER-HANDOFF.md`. Dipasang lokal untuk review; belum di-push atau dipublikasikan ke database remote.
+
+Pembaruan: Satu Tujuan sudah di-push ke development sebagai `bd5fc3a` atas permintaan pengguna; publikasi database remote tetap terpisah.
+
+## Sisi A, Sisi B — album pernikahan
+
+Pada 5 Desember 2026 pengguna meminta push Satu Tujuan dan melanjutkan Sisi A, Sisi B. Template Standard Rp75.000: krem, merah bata dan hitam vinyl, headline sans condensed dengan aksen italic; foto pada sleeve album dengan vinyl transparan terpisah, kisah sebagai tracklist, acara sebagai tiket perayaan, galeri seperti booklet dan RSVP guest list. Lima cover, default Foto Berbingkai. Semua data personal tetap dinamis; tidak ada lirik, artis, durasi lagu atau kontrol pemutar palsu. Imagegen membuat vinyl text-free dan foto contoh fiktif yang baru; seluruh typography dan layout dirender HTML/CSS. Handoff/prompt: `artwork-handoff/standard/sisi-a-sisi-b/ENGINEER-HANDOFF.md`. Dipasang lokal untuk review; belum di-push atau dipublikasikan ke database remote.
