@@ -18,6 +18,7 @@ import { STARRY_NIGHT_TEMPLATE } from "../src/templates/starry-night.js";
 import { COFFEE_BOOKS_TEMPLATE } from "../src/templates/coffee-books.js";
 import { FAIRYTALE_TEMPLATE } from "../src/templates/fairytale.js";
 import { TAMAN_SENJA_TEMPLATE } from "../src/templates/taman-senja.js";
+import { MEJA_KITA_TEMPLATE } from "../src/templates/meja-kita.js";
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
@@ -76,6 +77,7 @@ function buildTemplates() {
     if (design.id === 'coffee-books') { rows.push(COFFEE_BOOKS_TEMPLATE); continue; }
     if (design.id === 'fairytale') { rows.push(FAIRYTALE_TEMPLATE); continue; }
     if (design.id === 'taman-senja') { rows.push(TAMAN_SENJA_TEMPLATE); continue; }
+    if (design.id === 'meja-kita') { rows.push(MEJA_KITA_TEMPLATE); continue; }
     const palettes = design.id === "rustic" ? BASIC_PALETTES : autoPalettes(design);
     for (const tier of ["BASIC", "STANDARD", "PREMIUM"] as const) {
       if (tier === "BASIC" && !BASIC_DESIGN_IDS.includes(design.id)) continue;

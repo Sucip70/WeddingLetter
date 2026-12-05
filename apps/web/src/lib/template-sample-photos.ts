@@ -35,26 +35,31 @@ import starryCover from '../components/invitation/assets/starry-demo-cover.webp'
 import coffeeCover from '../components/invitation/assets/coffee-demo-cover.webp';
 import fairyCover from '../components/invitation/assets/fairy-demo-cover.webp';
 import senjaCover from '../components/invitation/assets/senja-demo-cover.webp';
+import mejaCover from '../components/invitation/assets/meja-demo-cover.webp';
 import ruangGroom from '../components/invitation/assets/ruang-demo-groom.webp';
 import starryGroom from '../components/invitation/assets/starry-demo-groom.webp';
 import coffeeGroom from '../components/invitation/assets/coffee-demo-groom.webp';
 import fairyGroom from '../components/invitation/assets/fairy-demo-groom.webp';
 import senjaGroom from '../components/invitation/assets/senja-demo-groom.webp';
+import mejaGroom from '../components/invitation/assets/meja-demo-groom.webp';
 import ruangBride from '../components/invitation/assets/ruang-demo-bride.webp';
 import starryBride from '../components/invitation/assets/starry-demo-bride.webp';
 import coffeeBride from '../components/invitation/assets/coffee-demo-bride.webp';
 import fairyBride from '../components/invitation/assets/fairy-demo-bride.webp';
 import senjaBride from '../components/invitation/assets/senja-demo-bride.webp';
+import mejaBride from '../components/invitation/assets/meja-demo-bride.webp';
 import ruangMemory from '../components/invitation/assets/ruang-demo-memory.webp';
 import starryMemory from '../components/invitation/assets/starry-demo-memory.webp';
 import coffeeMemory from '../components/invitation/assets/coffee-demo-memory.webp';
 import fairyMemory from '../components/invitation/assets/fairy-demo-memory.webp';
 import senjaMemory from '../components/invitation/assets/senja-demo-memory.webp';
+import mejaMemory from '../components/invitation/assets/meja-demo-memory.webp';
 import coffeeClosing from '../components/invitation/assets/coffee-demo-closing.webp';
 import fairyClosing from '../components/invitation/assets/fairy-demo-closing.webp';
 import coffeeConversation from '../components/invitation/assets/coffee-demo-conversation.webp';
 import fairyConversation from '../components/invitation/assets/fairy-demo-conversation.webp';
 import senjaConversation from '../components/invitation/assets/senja-demo-conversation.webp';
+import mejaClosing from '../components/invitation/assets/meja-demo-closing.webp';
 
 export type TemplateSamplePhotoSlot = 'cover' | 'groom' | 'bride' | 'gallery1' | 'gallery2' | 'gallery3' | 'gallery4';
 export type TemplateSamplePhotos = Partial<Record<TemplateSamplePhotoSlot, string>>;
@@ -87,5 +92,6 @@ export function resolveTemplateSamplePhotos(
   const coffee: Record<string, string> = designId === 'coffee-books' ? { cover: coffeeCover.src, groom: coffeeGroom.src, bride: coffeeBride.src, gallery1: coffeeMemory.src, gallery2: coffeeConversation.src, gallery3: coffeeClosing.src, gallery4: '', gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
   const fairy: Record<string, string> = designId === 'fairytale' ? { cover: fairyCover.src, groom: fairyGroom.src, bride: fairyBride.src, gallery1: fairyMemory.src, gallery2: fairyConversation.src, gallery3: fairyClosing.src, gallery4: '', gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
   const senja: Record<string, string> = designId === 'taman-senja' ? { cover: senjaCover.src, groom: senjaGroom.src, bride: senjaBride.src, gallery1: senjaMemory.src, gallery2: senjaGroom.src, gallery3: senjaBride.src, gallery4: senjaConversation.src, gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
-  return { ...globalPhotos, ...builtIn, ...booth, ...simpul, ...ruang, ...starry, ...coffee, ...fairy, ...senja, ...layout.samplePhotos };
+  const meja: Record<string, string> = designId === 'meja-kita' ? { cover: mejaCover.src, groom: mejaGroom.src, bride: mejaBride.src, gallery1: mejaMemory.src, gallery2: mejaGroom.src, gallery3: mejaBride.src, gallery4: mejaClosing.src, gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
+  return { ...globalPhotos, ...builtIn, ...booth, ...simpul, ...ruang, ...starry, ...coffee, ...fairy, ...senja, ...meja, ...layout.samplePhotos };
 }

@@ -2,7 +2,7 @@
 
 ## Preferensi yang disetujui pengguna
 
-Diperbarui 3 Desember 2026. Panduan proyek untuk riset dan desain template berikutnya.
+Diperbarui 5 Desember 2026. Panduan proyek untuk riset dan desain template berikutnya. Pengguna meminta fresh reset referensi setelah enam rancangan Standard selesai; gunakan hasil riset baru di bagian akhir sebagai titik awal eksplorasi, bukan formula layout enam tema sebelumnya. Aturan data dinamis dan batas implementasi tetap berlaku.
 
 - Acuan utama koleksi baru: undangan pernikahan digital Indonesia dengan demo website nyata, bukan undangan cetak luar negeri atau poster editorial semata.
 - Pengguna menyukai referensi Sketsa Asmara (Kala Bertemu), Floral 01 dan Minimalis 02 (INVIT), serta menyetujui kumpulan referensi lokal yang ditampilkan pada 3 Desember 2026.
@@ -80,4 +80,25 @@ Pada 4 Desember 2026 pengguna meminta push Coffee & Books dan melanjutkan rancan
 
 ## Taman Senja — rancangan Standard keenam
 
-Pada 4 Desember 2026 pengguna meminta push Fairytale dan melanjutkan rancangan berikutnya. Taman Senja memakai cover ilustratif tanpa foto, gouache citrus/cosmos, plum–aprikot–ivory, Fraunces ekspresif dengan aksen Caveat, foto pembuka dominan, nama/ortu horizontal, cerita aprikot, acara terbuka dan RSVP pada kertas deckle ivory. Foto dan seluruh data tetap dinamis. Standard Rp75.000, lima cover, reveal ringan tanpa gerbang Premium. Sumber/prompt/layering/QA: `artwork-handoff/standard/taman-senja/ENGINEER-HANDOFF.md`. Keenam rancangan Standard kini memiliki implementasi; Taman Senja belum di-push.
+Pada 4 Desember 2026 pengguna meminta push Fairytale dan melanjutkan rancangan berikutnya. Taman Senja memakai cover ilustratif tanpa foto, gouache citrus/cosmos, plum–aprikot–ivory, Fraunces ekspresif dengan aksen Caveat, foto pembuka dominan, nama/ortu horizontal, cerita aprikot, acara terbuka dan RSVP pada kertas deckle ivory. Foto dan seluruh data tetap dinamis. Standard Rp75.000, lima cover, reveal ringan tanpa gerbang Premium. Sumber/prompt/layering/QA: `artwork-handoff/standard/taman-senja/ENGINEER-HANDOFF.md`. Keenam rancangan Standard kini memiliki implementasi; Taman Senja sudah di-push ke development sebagai `9b5adf4`.
+
+## Fresh reset referensi — 4–5 Desember 2026
+
+Riset baru memakai katalog primer dan demo publik undangan digital Indonesia. Computer use dipakai untuk menilai cover dan bagian isi yang relevan pada viewport mobile 440 × 956; bukan audit fungsi penuh. Catatan terstruktur, status verifikasi, URL dan tangkapan layar ada di `.tmp/research-invitations-reset-2026-12-04/references.json` dan folder yang sama (diabaikan Git). Jangan menganggap banyaknya tema atau klaim vendor sebagai bukti penjualan/popularitas.
+
+Referensi visual yang ditinjau:
+
+- Janji Sejati: [Black & White Doodle](https://tema.janjisejati.id/b-w-doodle/), [Red & Blue](https://tema.janjisejati.id/red%26blue/) dan [Vintage Voyage](https://tema.janjisejati.id/vintage-voyage). Pembelajaran: dunia doodle jamuan makan; kontras kartu bergaris dengan pembuka foto street-style; border presisi yang terkontrol. Jangan mengikuti bentuk foto oval atau teks yang menyatu ke gambar.
+- Janiva: [Kabar Gembira](https://janiva.id/undangan/kabar-gembira/demo) dan [Groovy Vinyl](https://janiva.id/undangan/groovy-vinyl/demo). Pembelajaran: identitas koran atau album harus terbawa ke cerita, acara dan RSVP, bukan hanya cover.
+- D-INVITO / Webinvit: [Line Art Brown](https://dinvito.webinvit.id/preview/line-art-brown) dan [Brown Passport](https://dinvito.webinvit.id/preview/brown-passport). Pembelajaran: linework terbatas warna; identitas perjalanan tanpa panorama wisata. Bangunan dekoratif tidak boleh menyiratkan venue pengguna yang belum dikonfirmasi.
+- Kala Bertemu: [Renda Zaitun](https://kalabertemu.id/preview/renda-zaitun), [The Art of Us](https://kalabertemu.id/preview/the-art-of-us) dan [TemuChat](https://kalabertemu.id/preview/temu-chat). Pembelajaran: tekstur renda/emboss, satin, dan metafor percakapan. Pada saat ditinjau, The Art of Us menampilkan pembuka 'Our Story, Wrapped' bergaya pemutar musik, bukan galeri seni. Jangan menyimpulkan rupa dari nama tema. Hindari alur wajib bertimer dan notifikasi sistem palsu yang membingungkan tamu.
+
+Katalog WithYou, Wedew dan Sashoki memberi petunjuk tambahan, tetapi demo individualnya belum ditinjau secara visual. Preview boarding WithYou mengarah ke login. Retro Pink dari Webinvit ternyata ulang tahun ke-17, sehingga dikeluarkan dari referensi utama pernikahan.
+
+Kandidat awal (usulan, belum disetujui): **Meja Kita** (doodle jamuan makan), **Berita Bahagia** (koran), **Satu Tujuan** (paspor/tiket), **Sisi A, Sisi B** (album musik), **Sketsa Janji** (linework), **Renda Hening** (emboss monokrom), **Pita Merah** (kartu romantis bergaris), **Satin Serenade** (material satin). Prioritas eksplorasi: Meja Kita, Berita Bahagia, Satu Tujuan—karena paling menambah variasi struktur, bukan klaim potensi penjualan. Belum ada aset produksi atau template baru dari riset ini.
+
+Ambil prinsip komposisi, bukan menyalin artwork, watermark, karakter, logo aplikasi atau teks vendor. Pertahankan nama/penerima/tanggal/foto/kisah/acara/RSVP dinamis, ornamen PNG/WebP terpisah, foto persegi panjang, gulir vertikal dan area baca yang tenang.
+
+## Meja Kita — implementasi pilihan doodle jamuan makan
+
+Pada 5 Desember 2026 pengguna memilih arah doodle jamuan makan untuk diimplementasikan. Meja Kita menjadi template baru Standard Rp75.000: tinta hitam di atas putih, kartu hati dengan nama live, lampu gantung, undangan bergaris tangan, acara seperti menu jamuan dan penutup meja untuk dua. Seluruh ilustrasi raster dibuat orisinal; referensi tidak disalin asetnya. Lima cover, foto persegi panjang dan konten dinamis. Bukan gate Premium. Rincian sumber, prompt, layering dan QA: `artwork-handoff/standard/meja-kita/ENGINEER-HANDOFF.md`. Implementasi dipasang lokal; belum di-push atau diterbitkan ke database remote. Pernyataan belum ada produksi pada bagian riset di atas merujuk status sebelum pilihan ini.

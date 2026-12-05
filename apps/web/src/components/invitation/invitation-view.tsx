@@ -9,6 +9,7 @@ import { StarryCover, StarryBlock, StarryCouple, StarryStory, StarryEvents, Star
 import { CoffeeCover, CoffeeBlock, CoffeeCouple, CoffeeStory, CoffeeEvents, CoffeeGallery, CoffeeClosing, CoffeeDivider, CoffeeCountdown, coffeeRootClass, coffeeVars } from './coffee-books';
 import { FairyCover, FairyBlock, FairyCouple, FairyStory, FairyEvents, FairyGallery, FairyClosing, FairyDivider, FairyCountdown, fairyRootClass, fairyVars } from './fairytale';
 import { SenjaCover, SenjaBlock, SenjaCouple, SenjaStory, SenjaEvents, SenjaGallery, SenjaClosing, SenjaDivider, SenjaCountdown, senjaRootClass, senjaVars } from './taman-senja';
+import { MejaCover, MejaBlock, MejaCouple, MejaStory, MejaEvents, MejaGallery, MejaClosing, MejaDivider, MejaCountdown, mejaRootClass, mejaVars } from './meja-kita';
 import { CatatanCover, CatatanBlock, CatatanCouple, CatatanClosing, CatatanDivider, CatatanEvents, CatatanStory, catatanRootClass, catatanVars } from './catatan-kita';
 import { parseYearlyStory } from '@/lib/invitation-content';
 
@@ -75,6 +76,7 @@ interface ThemeCtx {
   coffee: boolean;
   fairy: boolean;
   senja: boolean;
+  meja: boolean;
   catatan: boolean;
   hortensia: boolean;
   lavender: boolean;
@@ -161,7 +163,8 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
   const coffee = (theme.motif ?? theme.preset) === 'coffee-books';
   const fairy = (theme.motif ?? theme.preset) === 'fairytale';
   const senja = (theme.motif ?? theme.preset) === 'taman-senja';
-  const lavender = (theme.motif ?? theme.preset) === 'lavender' || wisteria || marigold || hortensia || serambi || staticStationery || simpul || ruang || starry || coffee || fairy || senja;
+  const meja = (theme.motif ?? theme.preset) === 'meja-kita';
+  const lavender = (theme.motif ?? theme.preset) === 'lavender' || wisteria || marigold || hortensia || serambi || staticStationery || simpul || ruang || starry || coffee || fairy || senja || meja;
   const motif = motifFor(theme.motif ?? theme.preset);
   const artwork = view.layout.artwork;
   const [artworkFailed, setArtworkFailed] = useState(false);
@@ -169,8 +172,8 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
   const coverArtworkKey = artwork?.assets.coverBackground?.default?.storageKey ?? artwork?.assets.coverBackground?.mobile?.storageKey ?? '';
   const finalSeasonalCover = hasCoverArtwork && ['semi', 'panas', 'gugur', 'salju'].includes(artwork?.designId ?? '')
     && /\/cover-(standard|premium)\.webp$/.test(coverArtworkKey);
-  const fx = staticStationery ? 'none' : simpul || ruang || starry || coffee || fairy || senja ? theme.fx === 'none' ? 'none' : 'standard' : theme.fx ?? 'none';
-  const orn = senja ? { ...LAVENDER_ORNAMENTS, Divider: SenjaDivider } : fairy ? { ...LAVENDER_ORNAMENTS, Divider: FairyDivider } : coffee ? { ...LAVENDER_ORNAMENTS, Divider: CoffeeDivider } : starry ? { ...LAVENDER_ORNAMENTS, Divider: StarryDivider } : ruang ? { ...LAVENDER_ORNAMENTS, Divider: RuangDivider } : simpul ? { ...LAVENDER_ORNAMENTS, Divider: SimpulDivider } : frekuensi ? { ...LAVENDER_ORNAMENTS, Divider: FrekuensiDivider } : sepucuk ? { ...LAVENDER_ORNAMENTS, Divider: LetterDivider } : catatan ? { ...LAVENDER_ORNAMENTS, Divider: CatatanDivider } : lavender ? LAVENDER_ORNAMENTS : ORNAMENTS[artwork?.fallback.ornament ?? motif.ornament];
+  const fx = staticStationery ? 'none' : simpul || ruang || starry || coffee || fairy || senja || meja ? theme.fx === 'none' ? 'none' : 'standard' : theme.fx ?? 'none';
+  const orn = meja ? { ...LAVENDER_ORNAMENTS, Divider: MejaDivider } : senja ? { ...LAVENDER_ORNAMENTS, Divider: SenjaDivider } : fairy ? { ...LAVENDER_ORNAMENTS, Divider: FairyDivider } : coffee ? { ...LAVENDER_ORNAMENTS, Divider: CoffeeDivider } : starry ? { ...LAVENDER_ORNAMENTS, Divider: StarryDivider } : ruang ? { ...LAVENDER_ORNAMENTS, Divider: RuangDivider } : simpul ? { ...LAVENDER_ORNAMENTS, Divider: SimpulDivider } : frekuensi ? { ...LAVENDER_ORNAMENTS, Divider: FrekuensiDivider } : sepucuk ? { ...LAVENDER_ORNAMENTS, Divider: LetterDivider } : catatan ? { ...LAVENDER_ORNAMENTS, Divider: CatatanDivider } : lavender ? LAVENDER_ORNAMENTS : ORNAMENTS[artwork?.fallback.ornament ?? motif.ornament];
   const coverEffect = artwork?.fallback.coverEffect ?? motif.cover;
   const particleKind = artwork?.fallback.particle ?? motif.particles.kind;
   const radius = RADIUS[lavender ? 'sharp' : motif.radius];
@@ -223,7 +226,7 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
   }, []);
 
   // ----- Gerbang pembuka -----
-  const gateKind = !staticStationery && !simpul && !ruang && !starry && !coffee && !fairy && !senja && theme.gate && theme.gate !== 'none' ? theme.gate : null;
+  const gateKind = !staticStationery && !simpul && !ruang && !starry && !coffee && !fairy && !senja && !meja && theme.gate && theme.gate !== 'none' ? theme.gate : null;
   const gateMode = gate ?? (mode === 'live' ? 'show' : 'skip');
   const seasonalGate = hasSeasonalGate(artwork, theme.motif ?? theme.preset);
   const [gatePhase, setGatePhase] = useState<GatePhase | 'open'>(gateKind && gateMode === 'show' ? 'closed' : 'open');
@@ -352,7 +355,7 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
     ...(marigold ? { ...marigoldArtworkVars, ...marigoldPalette(theme.primary, theme.text) } : null),
     ...(serambi ? { ...gardenArtworkVars, ...gardenPalette(theme.primary, theme.text) } : null),
     ...(hortensia ? { ...hortensiaRootVars, ...hortensiaPalette(theme.primary, theme.text) } : null),
-    ...(lavender && !staticStationery && !simpul && !ruang && !starry && !coffee && !fairy && !senja ? stationeryArtworkVars(hortensia ? 'hortensia' : serambi ? 'garden' : marigold ? 'marigold' : wisteria ? 'wisteria' : 'lavender', hortensia ? 'hortensia' : 'lavender', artwork) : null),
+    ...(lavender && !staticStationery && !simpul && !ruang && !starry && !coffee && !fairy && !senja && !meja ? stationeryArtworkVars(hortensia ? 'hortensia' : serambi ? 'garden' : marigold ? 'marigold' : wisteria ? 'wisteria' : 'lavender', hortensia ? 'hortensia' : 'lavender', artwork) : null),
     ...(catatan ? catatanVars : null),
     ...(sepucuk ? sepucukVars : null),
     ...(frekuensi ? frekuensiVars : null),
@@ -362,6 +365,7 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
     ...(coffee ? coffeeVars : null),
     ...(fairy ? fairyVars : null),
     ...(senja ? senjaVars : null),
+    ...(meja ? mejaVars : null),
   } as CSSProperties;
   const headingStyle: CSSProperties = {
     fontFamily: hf.family,
@@ -436,10 +440,10 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
 
   useReveal(rootRef, fx !== 'none', embedded, visible.map((s) => s.id).join(',') + galleryPhotos.length);
 
-  const themeCtx: ThemeCtx = { orn, motif, fx, radius, sectionFont, artwork, lavender, hortensia, catatan, sepucuk, frekuensi, simpul, ruang, starry, coffee, fairy, senja };
+  const themeCtx: ThemeCtx = { orn, motif, fx, radius, sectionFont, artwork, lavender, hortensia, catatan, sepucuk, frekuensi, simpul, ruang, starry, coffee, fairy, senja, meja };
   const BotanicalCover = hortensia ? HortensiaCover : LavenderCover;
   const BotanicalPortrait = hortensia ? HortensiaPortrait : LavenderPortrait;
-  const BotanicalClosing = senja ? SenjaClosing : fairy ? FairyClosing : coffee ? CoffeeClosing : starry ? StarryClosing : ruang ? RuangClosing : simpul ? SimpulClosing : frekuensi ? FrekuensiClosing : sepucuk ? SepucukClosing : catatan ? CatatanClosing : hortensia ? HortensiaClosing : LavenderClosing;
+  const BotanicalClosing = meja ? MejaClosing : senja ? SenjaClosing : fairy ? FairyClosing : coffee ? CoffeeClosing : starry ? StarryClosing : ruang ? RuangClosing : simpul ? SimpulClosing : frekuensi ? FrekuensiClosing : sepucuk ? SepucukClosing : catatan ? CatatanClosing : hortensia ? HortensiaClosing : LavenderClosing;
   const animated = fx !== 'none';
   // Animasi masuk sampul bertahap (var(--d)); tanpa efek: langsung tampil.
   const enter = (ms: number) => (animated ? { className: 'wl-enter', style: { '--d': `${ms}ms` } as CSSProperties } : { className: '', style: undefined });
@@ -484,8 +488,8 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
         data-gate={coverKey === 'gate' ? 'closed' : undefined}
         // Terpasang sejak render server: keadaan awal "tersembunyi" sudah aktif sebelum hidrasi, jadi tidak ada kedipan.
         data-armed={animated ? '' : undefined}
-        data-stationery={senja ? 'taman-senja' : fairy ? 'fairytale' : coffee ? 'coffee-books' : starry ? 'starry-night' : ruang ? 'ruang-temu' : simpul ? 'simpul-bahagia' : frekuensi ? 'satu-frekuensi' : sepucuk ? 'sepucuk-cerita' : catatan ? 'catatan-kita' : hortensia ? 'hortensia' : lavender ? serambi ? 'garden' : marigold ? 'marigold' : wisteria ? 'wisteria' : 'lavender' : undefined}
-        className={`wl-root relative ${senja ? senjaRootClass : fairy ? fairyRootClass : coffee ? coffeeRootClass : starry ? starryRootClass : ruang ? ruangRootClass : simpul ? simpulRootClass : frekuensi ? frekuensiRootClass : sepucuk ? sepucukRootClass : catatan ? catatanRootClass : lavender ? lavenderRootClass : ''} ${hortensia ? hortensiaRootClass : ''} ${skin && !serambi ? `wl-${skin}` : ''} ${embedded ? 'phone-scroll h-full overflow-y-auto overflow-x-hidden' : 'mx-auto w-full max-w-[480px] overflow-x-clip shadow-[0_0_60px_rgba(0,0,0,0.08)]'}`}
+        data-stationery={meja ? 'meja-kita' : senja ? 'taman-senja' : fairy ? 'fairytale' : coffee ? 'coffee-books' : starry ? 'starry-night' : ruang ? 'ruang-temu' : simpul ? 'simpul-bahagia' : frekuensi ? 'satu-frekuensi' : sepucuk ? 'sepucuk-cerita' : catatan ? 'catatan-kita' : hortensia ? 'hortensia' : lavender ? serambi ? 'garden' : marigold ? 'marigold' : wisteria ? 'wisteria' : 'lavender' : undefined}
+        className={`wl-root relative ${meja ? mejaRootClass : senja ? senjaRootClass : fairy ? fairyRootClass : coffee ? coffeeRootClass : starry ? starryRootClass : ruang ? ruangRootClass : simpul ? simpulRootClass : frekuensi ? frekuensiRootClass : sepucuk ? sepucukRootClass : catatan ? catatanRootClass : lavender ? lavenderRootClass : ''} ${hortensia ? hortensiaRootClass : ''} ${skin && !serambi ? `wl-${skin}` : ''} ${embedded ? 'phone-scroll h-full overflow-y-auto overflow-x-hidden' : 'mx-auto w-full max-w-[480px] overflow-x-clip shadow-[0_0_60px_rgba(0,0,0,0.08)]'}`}
       >
         {animated && (
           <noscript>
@@ -534,14 +538,15 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
           className={`relative flex flex-col items-center justify-center overflow-hidden px-8 text-center ${finalSeasonalCover ? 'wl-final-seasonal-cover' : ''}`}
           style={{ ...(lavender ? { height: embedded ? '100%' : '100svh', minHeight: 0, flexShrink: 0 } : pusakoStationery ? { height: 'auto', minHeight: 0, aspectRatio: '440 / 956', flexShrink: 0 } : embedded ? { height: '100%' } : { minHeight: '100svh' }), ...(revealDelay ? { '--gd': `${revealDelay}ms` } : null) } as CSSProperties}
         >
-          {rasterCover || coverPhoto || photoCover ? null : (
+          {meja || rasterCover || coverPhoto || photoCover ? null : (
             <div
               className="absolute inset-0"
               style={{ background: coverBackground }}
             />
           )}
           {!lavender && !seasonalPhotoCover && !rasterCover && <TemplateArtwork artwork={artwork} context="cover" hasUserPhoto={!!(coverPhoto || photoCover)} onAssetError={() => setArtworkFailed(true)} />}
-          {senja ? <SenjaCover kind={coverKind ?? 'ornamen'} photo={uploadedCover} groom={url(str(data, 'mempelai', 'pria_foto'))} bride={url(str(data, 'mempelai', 'wanita_foto'))} kicker={kicker} names={names} dateText={shortDate} lang={lang} animated={animated} onOpen={open} openLabel={openLabel}
+          {meja ? <MejaCover kind={coverKind ?? 'ornamen'} photo={uploadedCover} groom={url(str(data, 'mempelai', 'pria_foto'))} bride={url(str(data, 'mempelai', 'wanita_foto'))} kicker={kicker} names={names} dateText={shortDate} lang={lang} animated={animated} onOpen={open} openLabel={openLabel}
+            guest={mode === 'live' || placeholders ? { dear: t.dear, name: guest ?? (mode === 'preview' && placeholders ? 'Bapak/Ibu Rahmat & Keluarga' : t.guestFallback) } : null} /> : senja ? <SenjaCover kind={coverKind ?? 'ornamen'} photo={uploadedCover} groom={url(str(data, 'mempelai', 'pria_foto'))} bride={url(str(data, 'mempelai', 'wanita_foto'))} kicker={kicker} names={names} dateText={shortDate} lang={lang} animated={animated} onOpen={open} openLabel={openLabel}
             guest={mode === 'live' || placeholders ? { dear: t.dear, name: guest ?? (mode === 'preview' && placeholders ? 'Bapak/Ibu Rahmat & Keluarga' : t.guestFallback) } : null} /> : fairy ? <FairyCover kind={coverKind ?? 'bingkai'} photo={uploadedCover} groom={url(str(data, 'mempelai', 'pria_foto'))} bride={url(str(data, 'mempelai', 'wanita_foto'))} kicker={kicker} names={names} dateText={shortDate} lang={lang} animated={animated} onOpen={open} openLabel={openLabel}
             guest={mode === 'live' || placeholders ? { dear: t.dear, name: guest ?? (mode === 'preview' && placeholders ? 'Bapak/Ibu Rahmat & Keluarga' : t.guestFallback) } : null} /> : coffee ? <CoffeeCover kind={coverKind ?? 'bingkai'} photo={uploadedCover} groom={url(str(data, 'mempelai', 'pria_foto'))} bride={url(str(data, 'mempelai', 'wanita_foto'))} kicker={kicker} names={names} dateText={shortDate} lang={lang} animated={animated} onOpen={open} openLabel={openLabel}
             guest={mode === 'live' || placeholders ? { dear: t.dear, name: guest ?? (mode === 'preview' && placeholders ? 'Bapak/Ibu Rahmat & Keluarga' : t.guestFallback) } : null} /> : ruang ? <RuangCover kind={coverKind ?? 'bingkai'} photo={uploadedCover} groom={url(str(data, 'mempelai', 'pria_foto'))} bride={url(str(data, 'mempelai', 'wanita_foto'))} kicker={kicker} names={names} dateText={shortDate} lang={lang} animated={animated} onOpen={open} openLabel={openLabel}
@@ -734,6 +739,9 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
         {visible.map((section) => {
           switch (section.id) {
             case 'mempelai':
+              if (meja) return <MejaCouple lang={lang} key="mempelai" title={t.couple} people={(['pria', 'wanita'] as const).map((who, i) => ({
+                nick: str(data, 'mempelai', `${who}_nama`) || (placeholders ? (i ? 'Sinta' : 'Andi') : ''), full: str(data, 'mempelai', `${who}_lengkap`), parents: str(data, 'mempelai', `${who}_ortu`), photo: url(str(data, 'mempelai', `${who}_foto`)), role: i ? t.bride : t.groom,
+              }))} />;
               if (senja) return <SenjaCouple photo={uploadedCover} lang={lang} key="mempelai" title={t.couple} people={(['pria', 'wanita'] as const).map((who, i) => ({
                 nick: str(data, 'mempelai', `${who}_nama`) || (placeholders ? (i ? 'Sinta' : 'Andi') : ''), full: str(data, 'mempelai', `${who}_lengkap`), parents: str(data, 'mempelai', `${who}_ortu`), photo: url(str(data, 'mempelai', `${who}_foto`)), role: i ? t.bride : t.groom,
               }))} />;
@@ -859,9 +867,10 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
               );
 
             case 'cerita': {
-              const quote = str(data, 'cerita', 'kutipan') || (placeholders && !staticStationery && !simpul && !ruang && !starry && !coffee && !fairy && !senja ? 'Di antara sekian banyak pilihan, hatiku memilihmu.' : '');
+              const quote = str(data, 'cerita', 'kutipan') || (placeholders && !staticStationery && !simpul && !ruang && !starry && !coffee && !fairy && !senja && !meja ? 'Di antara sekian banyak pilihan, hatiku memilihmu.' : '');
               const story = str(data, 'cerita', 'cerita');
               const yearlyStory = parseYearlyStory(story);
+              if (meja) return <MejaStory key="cerita" title={t.story} quote={quote} story={story} />;
               if (senja) return <SenjaStory photo={galleryPhotos[0] ?? uploadedCover} lang={lang} key="cerita" title={t.story} quote={quote} story={story} />;
               if (fairy) return <FairyStory key="cerita" title={t.story} quote={quote} story={story} />;
               if (coffee) return <CoffeeStory key="cerita" title={t.story} quote={quote} story={story} />;
@@ -884,7 +893,7 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
             }
 
             case 'tanggal_lokasi':
-              if (staticStationery || simpul || ruang || starry || coffee || fairy || senja) return createElement(senja ? SenjaEvents : fairy ? FairyEvents : coffee ? CoffeeEvents : starry ? StarryEvents : ruang ? RuangEvents : simpul ? SimpulEvents : frekuensi ? FrekuensiEvents : sepucuk ? SepucukEvents : CatatanEvents, { key: 'tanggal_lokasi', title: t.event, lang, ...(simpul || ruang || starry || coffee || fairy || senja ? { countdownTarget: visible.some(s => s.id === 'countdown') ? mainDate : undefined } : {}), mapLabel: lang === 'id' ? 'Lihat Lokasi' : t.openMaps, calendarLabel: t.saveDate, events: (['akad', 'resepsi'] as const).flatMap(ev => {
+              if (staticStationery || simpul || ruang || starry || coffee || fairy || senja || meja) return createElement(meja ? MejaEvents : senja ? SenjaEvents : fairy ? FairyEvents : coffee ? CoffeeEvents : starry ? StarryEvents : ruang ? RuangEvents : simpul ? SimpulEvents : frekuensi ? FrekuensiEvents : sepucuk ? SepucukEvents : CatatanEvents, { key: 'tanggal_lokasi', title: t.event, lang, ...(simpul || ruang || starry || coffee || fairy || senja || meja ? { countdownTarget: visible.some(s => s.id === 'countdown') ? mainDate : undefined } : {}), mapLabel: lang === 'id' ? 'Lihat Lokasi' : t.openMaps, calendarLabel: t.saveDate, events: (['akad', 'resepsi'] as const).flatMap(ev => {
                 const when = str(data, 'tanggal_lokasi', `${ev}_tanggal`);
                 if (!when) return [];
                 const place = str(data, 'tanggal_lokasi', `${ev}_lokasi`), address = str(data, 'tanggal_lokasi', `${ev}_alamat`);
@@ -944,6 +953,7 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
               );
 
             case 'countdown':
+              if (meja) return visible.some(s => s.id === 'tanggal_lokasi') ? null : <MejaBlock key="countdown" title={t.countdown}><MejaCountdown target={mainDate} lang={lang} /></MejaBlock>;
               if (senja) return visible.some(s => s.id === 'tanggal_lokasi') ? null : <SenjaBlock key="countdown" title={t.countdown}><SenjaCountdown target={mainDate} lang={lang} /></SenjaBlock>;
               if (fairy) return visible.some(s => s.id === 'tanggal_lokasi') ? null : <FairyBlock key="countdown" title={t.countdown}><FairyCountdown target={mainDate} lang={lang} /></FairyBlock>;
               if (coffee) return visible.some(s => s.id === 'tanggal_lokasi') ? null : <CoffeeBlock key="countdown" title={t.countdown}><CoffeeCountdown target={mainDate} lang={lang} /></CoffeeBlock>;
@@ -953,6 +963,7 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
               return <Countdown key="countdown" target={mainDate} t={t} />;
 
             case 'galeri':
+              if (meja) return galleryPhotos.length ? <MejaGallery key="galeri" title={t.gallery} photos={galleryPhotos} onPhoto={setLightbox} lang={lang} /> : null;
               if (senja) return galleryPhotos.length ? <SenjaGallery key="galeri" title={t.gallery} photos={galleryPhotos} onPhoto={setLightbox} lang={lang} /> : null;
               if (fairy) return galleryPhotos.length ? <FairyGallery key="galeri" title={t.gallery} photos={galleryPhotos} onPhoto={setLightbox} lang={lang} /> : null;
               if (coffee) return galleryPhotos.length ? <CoffeeGallery key="galeri" title={t.gallery} photos={galleryPhotos} onPhoto={setLightbox} lang={lang} /> : null;
@@ -1036,8 +1047,8 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
 
         <footer className={`wl-art-footer relative overflow-hidden px-6 pb-24 pt-12 text-center text-xs ${gilded || airy || bloom || keraton ? '' : 'opacity-60'}`}>
           {!lavender && !raster && <TemplateArtwork artwork={artwork} context="closing" />}
-          {lavender ? <BotanicalClosing {...(simpul || ruang || starry || coffee || fairy || senja ? { photo: galleryPhotos.at(-1) ?? uploadedCover } : frekuensi ? { photo: uploadedCover ?? galleryPhotos.at(-1) } : catatan ? { photo: galleryPhotos.at(-1) ?? uploadedCover } : {})} names={names} dateText={shortDate} thanks={lang === 'id' ? 'Terima kasih' : 'Thank you'}>
-            <p className="text-xs opacity-60">{simpul || ruang || starry || coffee || fairy || senja || sepucuk || frekuensi ? 'WeddingLetter' : t.madeWith}</p>{preset?.credit && <p className="text-xs opacity-50">{preset.credit}</p>}
+          {lavender ? <BotanicalClosing {...(simpul || ruang || starry || coffee || fairy || senja || meja ? { photo: galleryPhotos.at(-1) ?? uploadedCover } : frekuensi ? { photo: uploadedCover ?? galleryPhotos.at(-1) } : catatan ? { photo: galleryPhotos.at(-1) ?? uploadedCover } : {})} names={names} dateText={shortDate} thanks={lang === 'id' ? 'Terima kasih' : 'Thank you'}>
+            <p className="text-xs opacity-60">{simpul || ruang || starry || coffee || fairy || senja || meja || sepucuk || frekuensi ? 'WeddingLetter' : t.madeWith}</p>{preset?.credit && <p className="text-xs opacity-50">{preset.credit}</p>}
           </BotanicalClosing> : raster ? (
             <RasterFooter artwork={artwork} names={names}>
               <p className="mt-3 opacity-60">{t.madeWith}</p>
@@ -1127,7 +1138,8 @@ export function InvitationView({ view, mode = 'live', embedded = false, placehol
 }
 
 function Block({ title, children, headingStyle, tint, wide }: { title: string; children: ReactNode; headingStyle: CSSProperties; tint?: string; wide?: boolean }) {
-  const { orn, motif, fx, sectionFont, artwork, lavender, hortensia, catatan, sepucuk, frekuensi, simpul, ruang, starry, coffee, fairy, senja } = useTheme();
+  const { orn, motif, fx, sectionFont, artwork, lavender, hortensia, catatan, sepucuk, frekuensi, simpul, ruang, starry, coffee, fairy, senja, meja } = useTheme();
+  if (meja) return <MejaBlock title={title}>{children}</MejaBlock>;
   if (senja) return <SenjaBlock title={title}>{children}</SenjaBlock>;
   if (fairy) return <FairyBlock title={title}>{children}</FairyBlock>;
   if (coffee) return <CoffeeBlock title={title}>{children}</CoffeeBlock>;
@@ -1313,8 +1325,8 @@ function CopyCard({ bank, number, holder, t }: { bank: string; number: string; h
 }
 
 function RsvpForm({ slug, preview, t, accent }: { slug: string; preview: boolean; t: Strings; accent: string }) {
-  const { catatan, sepucuk, frekuensi, simpul, ruang, starry, coffee, fairy, senja } = useTheme();
-  const letterForm = catatan || sepucuk || frekuensi || simpul || ruang || starry || coffee || fairy || senja;
+  const { catatan, sepucuk, frekuensi, simpul, ruang, starry, coffee, fairy, senja, meja } = useTheme();
+  const letterForm = catatan || sepucuk || frekuensi || simpul || ruang || starry || coffee || fairy || senja || meja;
   const [name, setName] = useState('');
   const [attending, setAttending] = useState<boolean | null>(null);
   const [count, setCount] = useState(1);
@@ -1347,10 +1359,10 @@ function RsvpForm({ slug, preview, t, accent }: { slug: string; preview: boolean
   const field = 'w-full border bg-white/80 px-4 py-3 text-sm outline-none focus:ring-2';
   const fieldStyle = { borderColor: 'color-mix(in srgb, var(--p) 30%, transparent)', color: '#2b2420', borderRadius: 'var(--rf)' } as CSSProperties;
   return (
-    <form onSubmit={submit} className={`space-y-3 ${senja ? 'senja-rsvp' : fairy ? 'fairy-rsvp' : coffee ? 'coffee-rsvp' : starry ? 'starry-rsvp' : ruang ? 'ruang-rsvp' : simpul ? 'simpul-rsvp' : frekuensi ? 'frekuensi-rsvp' : catatan ? 'catatan-rsvp' : sepucuk ? 'sepucuk-rsvp' : ''}`}>
+    <form onSubmit={submit} className={`space-y-3 ${meja ? 'meja-rsvp' : senja ? 'senja-rsvp' : fairy ? 'fairy-rsvp' : coffee ? 'coffee-rsvp' : starry ? 'starry-rsvp' : ruang ? 'ruang-rsvp' : simpul ? 'simpul-rsvp' : frekuensi ? 'frekuensi-rsvp' : catatan ? 'catatan-rsvp' : sepucuk ? 'sepucuk-rsvp' : ''}`}>
       {letterForm && <p aria-hidden="true">{t.name}</p>}
       <input required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} placeholder={letterForm ? '' : t.name} className={field} style={fieldStyle} aria-label={t.name} />
-      {letterForm && <p aria-hidden="true">{(sepucuk || frekuensi || simpul || ruang || starry || coffee || fairy || senja) && t.rsvp === 'Konfirmasi Kehadiran' ? 'Kehadiran' : t.rsvp}</p>}
+      {letterForm && <p aria-hidden="true">{(sepucuk || frekuensi || simpul || ruang || starry || coffee || fairy || senja || meja) && t.rsvp === 'Konfirmasi Kehadiran' ? 'Kehadiran' : t.rsvp}</p>}
       <div className="grid grid-cols-2 gap-2" role="group" aria-label="Kehadiran">
         {[true, false].map((v) => (
           <button
@@ -1379,7 +1391,7 @@ function RsvpForm({ slug, preview, t, accent }: { slug: string; preview: boolean
       <textarea value={message} onChange={(e) => setMessage(e.target.value)} maxLength={500} rows={3} placeholder={letterForm ? '' : t.message} className={field} style={fieldStyle} aria-label={t.message} />
       {error && <p className="text-center text-sm" style={{ color: '#b42318' }} role="alert">{error}</p>}
       <button type="submit" disabled={state === 'sending'} className="w-full py-3 text-sm font-semibold text-white disabled:opacity-60" style={{ background: accent, borderRadius: 'var(--rf)' }}>
-        {state === 'sending' ? t.sending : simpul || ruang || starry || coffee || fairy || senja ? t.send === 'Kirim' ? 'Kirim Konfirmasi' : 'Send confirmation' : letterForm && t.send === 'Kirim' ? 'Kirim Ucapan' : t.send}
+        {state === 'sending' ? t.sending : simpul || ruang || starry || coffee || fairy || senja || meja ? t.send === 'Kirim' ? 'Kirim Konfirmasi' : 'Send confirmation' : letterForm && t.send === 'Kirim' ? 'Kirim Ucapan' : t.send}
       </button>
     </form>
   );
