@@ -41,6 +41,7 @@ import tujuanCover from '../components/invitation/assets/tujuan-demo-cover.webp'
 import sisiCover from '../components/invitation/assets/sisi-demo-cover.webp';
 import sketsaCover from '../components/invitation/assets/sketsa-demo-cover.webp';
 import rendaCover from '../components/invitation/assets/renda-demo-cover.webp';
+import pitaCover from '../components/invitation/assets/pita-demo-cover.webp';
 import ruangGroom from '../components/invitation/assets/ruang-demo-groom.webp';
 import starryGroom from '../components/invitation/assets/starry-demo-groom.webp';
 import coffeeGroom from '../components/invitation/assets/coffee-demo-groom.webp';
@@ -52,6 +53,7 @@ import tujuanGroom from '../components/invitation/assets/tujuan-demo-groom.webp'
 import sisiGroom from '../components/invitation/assets/sisi-demo-groom.webp';
 import sketsaGroom from '../components/invitation/assets/sketsa-demo-groom.webp';
 import rendaGroom from '../components/invitation/assets/renda-demo-groom.webp';
+import pitaGroom from '../components/invitation/assets/pita-demo-groom.webp';
 import ruangBride from '../components/invitation/assets/ruang-demo-bride.webp';
 import starryBride from '../components/invitation/assets/starry-demo-bride.webp';
 import coffeeBride from '../components/invitation/assets/coffee-demo-bride.webp';
@@ -63,6 +65,7 @@ import tujuanBride from '../components/invitation/assets/tujuan-demo-bride.webp'
 import sisiBride from '../components/invitation/assets/sisi-demo-bride.webp';
 import sketsaBride from '../components/invitation/assets/sketsa-demo-bride.webp';
 import rendaBride from '../components/invitation/assets/renda-demo-bride.webp';
+import pitaBride from '../components/invitation/assets/pita-demo-bride.webp';
 import ruangMemory from '../components/invitation/assets/ruang-demo-memory.webp';
 import starryMemory from '../components/invitation/assets/starry-demo-memory.webp';
 import coffeeMemory from '../components/invitation/assets/coffee-demo-memory.webp';
@@ -74,6 +77,7 @@ import tujuanMemory from '../components/invitation/assets/tujuan-demo-memory.web
 import sisiMemory from '../components/invitation/assets/sisi-demo-memory.webp';
 import sketsaMemory from '../components/invitation/assets/sketsa-demo-memory.webp';
 import rendaMemory from '../components/invitation/assets/renda-demo-memory.webp';
+import pitaMemory from '../components/invitation/assets/pita-demo-memory.webp';
 import coffeeClosing from '../components/invitation/assets/coffee-demo-closing.webp';
 import fairyClosing from '../components/invitation/assets/fairy-demo-closing.webp';
 import coffeeConversation from '../components/invitation/assets/coffee-demo-conversation.webp';
@@ -85,11 +89,13 @@ import tujuanClosing from '../components/invitation/assets/tujuan-demo-closing.w
 import sisiClosing from '../components/invitation/assets/sisi-demo-closing.webp';
 import sketsaClosing from '../components/invitation/assets/sketsa-demo-closing.webp';
 import rendaClosing from '../components/invitation/assets/renda-demo-closing.webp';
+import pitaClosing from '../components/invitation/assets/pita-demo-closing.webp';
 import beritaDetail from '../components/invitation/assets/berita-demo-detail.webp';
 import tujuanDetail from '../components/invitation/assets/tujuan-demo-detail.webp';
 import sisiDetail from '../components/invitation/assets/sisi-demo-detail.webp';
 import sketsaDetail from '../components/invitation/assets/sketsa-demo-detail.webp';
 import rendaDetail from '../components/invitation/assets/renda-demo-detail.webp';
+import pitaDetail from '../components/invitation/assets/pita-demo-detail.webp';
 
 export type TemplateSamplePhotoSlot = 'cover' | 'groom' | 'bride' | 'gallery1' | 'gallery2' | 'gallery3' | 'gallery4';
 export type TemplateSamplePhotos = Partial<Record<TemplateSamplePhotoSlot, string>>;
@@ -128,5 +134,6 @@ export function resolveTemplateSamplePhotos(
   const sisi: Record<string, string> = designId === 'sisi-a-sisi-b' ? { cover: sisiCover.src, groom: sisiGroom.src, bride: sisiBride.src, gallery1: sisiMemory.src, gallery2: sisiDetail.src, gallery3: sisiClosing.src, gallery4: '', gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
   const sketsa: Record<string, string> = designId === 'sketsa-janji' ? { cover: sketsaCover.src, groom: sketsaGroom.src, bride: sketsaBride.src, gallery1: sketsaMemory.src, gallery2: sketsaDetail.src, gallery3: sketsaClosing.src, gallery4: '', gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
   const renda: Record<string, string> = designId === 'renda-hening' ? { cover: rendaCover.src, groom: rendaGroom.src, bride: rendaBride.src, gallery1: rendaMemory.src, gallery2: rendaDetail.src, gallery3: rendaClosing.src, gallery4: '', gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
-  return { ...globalPhotos, ...builtIn, ...booth, ...simpul, ...ruang, ...starry, ...coffee, ...fairy, ...senja, ...meja, ...berita, ...tujuan, ...sisi, ...sketsa, ...renda, ...layout.samplePhotos };
+  const pita: Record<string, string> = designId === 'pita-merah' ? { cover: pitaCover.src, groom: pitaGroom.src, bride: pitaBride.src, gallery1: pitaMemory.src, gallery2: pitaDetail.src, gallery3: pitaClosing.src, gallery4: '', gallery5: '', gallery6: '', gallery7: '', gallery8: '' } : {};
+  return { ...globalPhotos, ...builtIn, ...booth, ...simpul, ...ruang, ...starry, ...coffee, ...fairy, ...senja, ...meja, ...berita, ...tujuan, ...sisi, ...sketsa, ...renda, ...pita, ...layout.samplePhotos };
 }

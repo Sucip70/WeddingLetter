@@ -61,12 +61,13 @@ export function sampleView(layout: Pick<Layout, 'theme' | 'sections' | 'musik'> 
   const sisi = (layout.theme.motif ?? layout.theme.preset) === 'sisi-a-sisi-b';
   const sketsa = (layout.theme.motif ?? layout.theme.preset) === 'sketsa-janji';
   const renda = (layout.theme.motif ?? layout.theme.preset) === 'renda-hening';
-  const dates = catatan || sepucuk || frekuensi || simpul || ruang || starry || coffee || fairy || senja || meja || berita || tujuan || sisi || sketsa || renda ? { akad_tanggal: '2026-11-28T10:00', resepsi_tanggal: '2026-11-28T12:00' } : sampleDates();
-  const texts: Record<string, string> = catatan || sepucuk || frekuensi || simpul || ruang || starry || coffee || fairy || senja || meja || berita || tujuan || sisi || sketsa || renda ? {
+  const pita = (layout.theme.motif ?? layout.theme.preset) === 'pita-merah';
+  const dates = catatan || sepucuk || frekuensi || simpul || ruang || starry || coffee || fairy || senja || meja || berita || tujuan || sisi || sketsa || renda || pita ? { akad_tanggal: '2026-11-28T10:00', resepsi_tanggal: '2026-11-28T12:00' } : sampleDates();
+  const texts: Record<string, string> = catatan || sepucuk || frekuensi || simpul || ruang || starry || coffee || fairy || senja || meja || berita || tujuan || sisi || sketsa || renda || pita ? {
     ...SAMPLE_TEXT,
     pria_lengkap: 'Andi Pratama', wanita_lengkap: 'Sinta Maharani',
     pria_ortu: 'Putra Bapak Hendra & Ibu Ratna', wanita_ortu: 'Putri Bapak Agus & Ibu Dewi',
-    cerita: sepucuk ? 'Dari pertemuan sederhana, tumbuh sebuah rasa. Kini kami memilih melanjutkan perjalanan bersama.' : JSON.stringify({ type: 'yearly-story', entries: [{ year: '2022', title: frekuensi || ruang || starry || coffee || fairy || senja || meja || berita || tujuan || sisi || sketsa || renda ? 'Bertemu' : 'Pertama bertemu', text: '' }, { year: '2026', title: frekuensi || ruang || starry || coffee || fairy || senja || meja || berita || tujuan || sisi || sketsa || renda ? 'Menikah' : 'Memilih selamanya', text: '' }] }),
+    cerita: sepucuk ? 'Dari pertemuan sederhana, tumbuh sebuah rasa. Kini kami memilih melanjutkan perjalanan bersama.' : JSON.stringify({ type: 'yearly-story', entries: [{ year: '2022', title: frekuensi || ruang || starry || coffee || fairy || senja || meja || berita || tujuan || sisi || sketsa || renda || pita ? 'Bertemu' : 'Pertama bertemu', text: '' }, { year: '2026', title: frekuensi || ruang || starry || coffee || fairy || senja || meja || berita || tujuan || sisi || sketsa || renda || pita ? 'Menikah' : 'Memilih selamanya', text: '' }] }),
     kutipan: '', pengantar: sepucuk ? '' : frekuensi ? 'Kehadiran serta doa Anda berarti bagi kami.' : 'Kehadiran dan doa Anda berarti bagi kami.',
   } : SAMPLE_TEXT;
   if (starry) Object.assign(texts, { kutipan: 'Dari sebuah sapa, tumbuh cerita yang ingin kami jaga selamanya.' });
@@ -79,6 +80,7 @@ export function sampleView(layout: Pick<Layout, 'theme' | 'sections' | 'musik'> 
   if (sisi) Object.assign(texts, { kutipan: '' });
   if (sketsa) Object.assign(texts, { kutipan: '' });
   if (renda) Object.assign(texts, { kutipan: '' });
+  if (pita) Object.assign(texts, { kutipan: '' });
   if (simpul) Object.assign(texts, {
     cerita: JSON.stringify({ type: 'yearly-story', entries: [
       { year: '2022', title: 'Pertama bertemu', text: 'Sebuah pertemuan sederhana, yang menjadi awal dari banyak cerita baik.' },
@@ -94,6 +96,7 @@ export function sampleView(layout: Pick<Layout, 'theme' | 'sections' | 'musik'> 
   if (sisi) texts.cerita = JSON.stringify({ type: 'yearly-story', entries: [{ year: '2022', title: 'Sebuah sapa', text: 'Kami mulai berkenalan, dari obrolan sederhana yang ternyata terus berlanjut.' }, { year: '2024', title: 'Bertumbuh bersama', text: 'Saling mendukung, belajar, dan melewati banyak cerita baik, hingga semakin yakin.' }, { year: '2026', title: 'Memilih selamanya', text: 'Dengan keyakinan dan doa, kami memutuskan untuk melangkah bersama dalam ikatan pernikahan.' }] });
   if (sketsa) texts.cerita = JSON.stringify({ type: 'yearly-story', entries: [{ year: '2022', title: 'Sebuah sapa', text: 'Kami mulai berkenalan, dari obrolan sederhana yang ternyata terus berlanjut.' }, { year: '2024', title: 'Bertumbuh bersama', text: 'Saling mendukung, belajar, dan melewati banyak cerita baik, hingga semakin yakin.' }, { year: '2026', title: 'Memilih selamanya', text: 'Dengan keyakinan dan doa, kami memutuskan untuk melangkah bersama dalam ikatan pernikahan.' }] });
   if (renda) texts.cerita = JSON.stringify({ type: 'yearly-story', entries: [{ year: '2022', title: 'Sebuah sapa', text: 'Kami mulai berkenalan, dari obrolan sederhana yang ternyata terus berlanjut.' }, { year: '2024', title: 'Bertumbuh bersama', text: 'Saling mendukung, belajar, dan melewati banyak cerita baik, hingga semakin yakin.' }, { year: '2026', title: 'Memilih selamanya', text: 'Dengan keyakinan dan doa, kami memutuskan untuk melangkah bersama dalam ikatan pernikahan.' }] });
+  if (pita) texts.cerita = JSON.stringify({ type: 'yearly-story', entries: [{ year: '2022', title: 'Sebuah sapa', text: 'Kami mulai berkenalan, dari obrolan sederhana yang ternyata terus berlanjut.' }, { year: '2024', title: 'Bertumbuh bersama', text: 'Saling mendukung, belajar, dan melewati banyak cerita baik, hingga semakin yakin.' }, { year: '2026', title: 'Memilih selamanya', text: 'Dengan keyakinan dan doa, kami memutuskan untuk melangkah bersama dalam ikatan pernikahan.' }] });
   const photos = resolveTemplateSamplePhotos(layout, globalPhotos);
   const data: InvitationViewData['data'] = {};
   for (const section of layout.sections) {
@@ -120,7 +123,7 @@ export function sampleView(layout: Pick<Layout, 'theme' | 'sections' | 'musik'> 
     data[section] = { ...(data[section] ?? {}), [key]: list ? ids : ids[0]! };
   };
   const coverLayouts = layout.coverLayouts ?? [];
-  if (catatan || sepucuk || frekuensi || simpul || ruang || starry || coffee || fairy || senja || meja || berita || tujuan || sisi || sketsa || renda) put('cover', 'foto', ['cover']);
+  if (catatan || sepucuk || frekuensi || simpul || ruang || starry || coffee || fairy || senja || meja || berita || tujuan || sisi || sketsa || renda || pita) put('cover', 'foto', ['cover']);
   if (coverLayouts.length > 0 && has('cover', 'tata_letak')) {
     put('cover', 'foto', ['cover']);
     data.cover = { ...(data.cover ?? {}), tata_letak: coverLayout && coverLayouts.includes(coverLayout) ? coverLayout : defaultCoverLayout(coverLayouts, layout.coverDefault) };
