@@ -106,3 +106,9 @@ Pada 5 Desember 2026 pengguna memilih arah doodle jamuan makan untuk diimplement
 ## Berita Bahagia — koran pernikahan
 
 Permintaan berikutnya pada 5 Desember 2026: push Meja Kita, kemudian Berita Bahagia. Template baru Standard Rp75.000 dengan krem–hitam dan merah editorial: masthead, nama pengantin sebagai headline, foto utama persegi panjang, penerima sebagai dispatch, cerita artikel dengan drop cap, rubrik acara, galeri photo essay dan RSVP kolom balasan. Lima cover, default Foto Berbingkai; foto kosong dapat memakai poster tipografi. Identitas koran diterapkan ke seluruh bagian, bukan hanya cover. Seluruh konten personal tetap dinamis. Foto contoh pasangan fiktif baru dibuat dengan imagegen; tipografi, garis dan kolom dibuat langsung di HTML/CSS agar tidak terkunci di gambar. Sumber, prompt dan QA: `artwork-handoff/standard/berita-bahagia/ENGINEER-HANDOFF.md`. Dipasang lokal untuk ditinjau; belum di-push dan belum dipublikasikan ke database remote.
+
+Pembaruan: Berita Bahagia sudah di-push ke development sebagai `6566d8e` atas permintaan pengguna; publikasi database remote tetap terpisah.
+
+## Satu Tujuan — perjalanan pernikahan
+
+Pengguna meminta push Berita Bahagia dan melanjutkan Satu Tujuan pada 5 Desember 2026. Template baru Standard Rp75.000, lima cover dengan default Foto Berbingkai: bookcloth hijau paspor, ivory dan kuningan, kartu foto persegi panjang, monogram live untuk Ornamen, Cormorant yang hangat, timeline catatan perjalanan, tiket acara dan postcard gallery. Tidak menggunakan nomor penerbangan/gerbang, QR palsu, lambang negara atau destinasi yang dikarang. Nama, penerima, tanggal, foto, cerita dan RSVP tetap dinamis. Dua sumber raster orisinal (tekstur dan foto contoh fiktif) dibuat dengan imagegen; seluruh tipografi dan tiket dirender di kode. Handoff dan prompt: `artwork-handoff/standard/satu-tujuan/ENGINEER-HANDOFF.md`. Dipasang lokal untuk review; belum di-push atau dipublikasikan ke database remote.
