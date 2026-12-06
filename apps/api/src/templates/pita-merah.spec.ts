@@ -4,7 +4,7 @@ import { availableCoverLayouts } from './cover-layouts.js';
 
 describe('Pita Merah', () => {
   it('matches the Rp75k Standard package without Premium extras', () => {
-    expect(template).toMatchObject({ tier: 'STANDARD', price: 75_000, includedWeeks: 4 });
+    expect(template).toMatchObject({ tier: 'STANDARD', price: 100_000, includedWeeks: 4 });
     const layout = withCoverLayouts(normalizeLayout(template.layoutSchema), 'STANDARD');
     expect(layout.theme).toMatchObject({ motif: 'pita-merah', gate: 'none', fx: 'standard', primary: '#7e242c', background: '#fff4e8', headingFont: 'script', bodyFont: 'source' });
     expect(layout.sections.map(s => s.id)).toEqual(['cover', 'mempelai', 'cerita', 'tanggal_lokasi', 'countdown', 'galeri', 'rsvp']);

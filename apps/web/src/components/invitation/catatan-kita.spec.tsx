@@ -59,6 +59,14 @@ describe('Catatan Kita', () => {
     for (const text of ['Andi &amp; Sinta', 'Ibu Ratna &amp; Keluarga', '/uploaded.webp', '/memory.webp', '<button']) expect(html).toContain(text);
     expect(html).not.toContain('<svg'); expect(html).not.toContain('demo-');
   });
+  it.each(['catatan-kita', 'sepucuk-cerita', 'satu-frekuensi'])('allows Standard section animation for %s while retaining the signature cover', (design) => {
+    const standard = { ...layout, theme: { ...layout.theme, preset: design, motif: design, fx: 'standard' as const } };
+    const html = renderToStaticMarkup(createElement(InvitationView, { view: sampleView(standard) }));
+    expect(html).toContain('data-armed');
+    expect(html).toContain(`data-stationery="${design}"`);
+    const basic = renderToStaticMarkup(createElement(InvitationView, { view: sampleView({ ...standard, theme: { ...standard.theme, fx: 'none' } }) }));
+    expect(basic).not.toContain('data-armed');
+  });
   it('handles long names, absent photos and catalog rendering', () => {
     expect(render({ names: 'Alexandra Putri & Muhammad Rasyid' })).toContain('data-long="true"');
     expect(render()).not.toContain('<img');

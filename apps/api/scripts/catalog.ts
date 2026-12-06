@@ -18,6 +18,8 @@ import { ARTWORK_SLOTS, artworkSourceSchema } from '../src/templates/artwork.js'
 import { designAssetsSchema } from '../src/templates/design-assets.js';
 import { applyPublisherEnv, assertPublisherApi, assertPublisherBucket, assertPublisherSourceSeparation, publisherEnvPath, publisherTarget, PUBLISHER_TARGETS } from '../src/admin/publisher-target.js';
 import { createDesignAssetPacket } from '../src/admin/design-asset-packet.js';
+import { catalogDependencyPacket, staticDesignRelease } from '../src/admin/static-design-release.js';
+import { PACKAGE_PRICES } from '../src/templates/package-policy.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const publicDir = path.join(root, 'apps/web/public');
@@ -25,7 +27,7 @@ const sourceAssetsDir = path.join(root, 'apps/web/src/components/invitation/asse
 const args = process.argv.slice(2);
 const command = args[0];
 const option = (name: string, fallback = '') => args[args.indexOf(name) + 1] && args.includes(name) ? args[args.indexOf(name) + 1]! : fallback;
-const output = path.resolve(option('--file', path.join(root, command === 'assets' ? 'output/template-asset-migration/assets-only.json' : 'output/catalog.json')));
+const output = path.resolve(option('--file', path.join(root, command === 'assets' ? 'output/template-asset-migration/assets-only.json' : command === 'release' ? 'output/template-asset-migration/static-design-release.json' : command === 'commercial-release' ? 'output/template-asset-migration/package-release.json' : 'output/catalog.json')));
 const apply = args.includes('--apply');
 const publisherEnvFile = publisherEnvPath(args, root);
 const loadedPublisherEnv = config({ path: publisherEnvFile, quiet: true, processEnv: {} });
@@ -260,6 +262,33 @@ async function publish(packet: z.infer<typeof packageSchema>, verifyOnly = false
 }
 
 async function main() {
+  if (command === 'commercial-release') {
+    const input = path.resolve(option('--from', path.join(root, 'output/catalog.json')));
+    if (input === output) throw new Error('Release output must not overwrite its source packet');
+    const packet = packageSchema.parse(JSON.parse(await readFile(input, 'utf8')));
+    const templates = packet.entries.filter(entry => entry.kind === 'template' && entry.data.status === 'PUBLISHED' && (entry.data.tier === 'STANDARD' || entry.data.tier === 'PREMIUM'));
+    if (!templates.length) throw new Error('No published Standard/Premium offerings in source packet');
+    for (const entry of templates) {
+      const tier = entry.data.tier as 'STANDARD' | 'PREMIUM';
+      if (entry.data.price !== PACKAGE_PRICES[tier]) throw new Error(`Update local package prices before export: ${entry.id}`);
+    }
+    const release = packageSchema.parse(catalogDependencyPacket(packet, templates));
+    await mkdir(path.dirname(output), { recursive: true });
+    await writeFile(output, JSON.stringify(release, null, 2));
+    console.log(`Prepared ${templates.length} Standard/Premium templates, ${release.assets.length} objects: ${output}`);
+    return;
+  }
+  if (command === 'release') {
+    const input = path.resolve(option('--from', path.join(root, 'output/catalog.json')));
+    if (input === output) throw new Error('Release output must not overwrite its source packet');
+    const packet = packageSchema.parse(JSON.parse(await readFile(input, 'utf8')));
+    const registry = z.object({ designs: z.record(z.string(), designAssetsSchema) }).parse(JSON.parse(await readFile(path.join(publicDir, 'themes/static-design-assets.json'), 'utf8')));
+    const release = packageSchema.parse(staticDesignRelease(packet, Object.keys(registry.designs)));
+    await mkdir(path.dirname(output), { recursive: true });
+    await writeFile(output, JSON.stringify(release, null, 2));
+    console.log(`Prepared ${release.entries.filter(entry => entry.kind === 'template').length} templates, ${release.entries.length} entries, ${release.assets.length} objects: ${output}`);
+    return;
+  }
   if (command === 'assets') {
     const packet = packageSchema.parse(await createDesignAssetPacket(root));
     await mkdir(path.dirname(output), { recursive: true });
@@ -306,6 +335,6 @@ async function main() {
     console.log('Media files untracked. Local copies retained. Review and commit the staged removals.');
     return;
   }
-  throw new Error('Usage: catalog.ts assets|export|check|sync|publish|verify [--file path] [--publisher-env path] [--target development|staging|production] [--apply] [--confirm-production weddingletter.id] [--api URL]');
+  throw new Error('Usage: catalog.ts assets|export|release|commercial-release|check|sync|publish|verify [--from source-packet] [--file path] [--publisher-env path] [--target development|staging|production] [--apply] [--confirm-production weddingletter.id] [--api URL]');
 }
 main().catch((error: unknown) => { console.error(error instanceof Error ? error.message : error); process.exitCode = 1; });

@@ -1,0 +1,77 @@
+# Pembaruan paket undangan
+
+Harga katalog baru: Basic Rp20.000 (tetap), Standard Rp100.000, Premium Rp200.000.
+Catatan Kita, Sepucuk Cerita, dan Satu Frekuensi mendapat pilihan Standard terpisah;
+Basic tidak diubah menjadi Standard dan tidak dihapus.
+
+Standard memakai desain/aset/palet/foto contoh yang sama, tanpa gerbang Premium.
+Fitur: Cerita Kami, countdown, RSVP, galeri 10 foto tanpa video, serta animasi
+section Standard. Komposisi sampul khas tetap dipertahankan, tanpa pilihan layout
+alternatif yang belum didukung renderer. Masa aktif mengikuti template Basic sumber.
+
+## Sumber lokal
+
+Dari root repository, jalankan satu per satu dan berhenti jika ada error:
+
+```powershell
+npm.cmd run catalog:packages --workspace apps/api
+npm.cmd run catalog:packages --workspace apps/api -- --apply
+```
+
+Script hanya menerima database localhost. Default dry-run; apply berjalan dalam
+transaksi serializable dan mencadangkan harga sebelumnya serta IDs Standard baru
+ke `output/template-package-migration/before-<timestamp>.json` sebelum menulis.
+Semua harga Standard/Premium lokal, termasuk harga custom admin, disamakan ke
+harga baru. ID template lama, layout lama, transaksi, order total, masa aktif
+undangan dan snapshot pembeli tidak diubah. Standard baru tidak otomatis dipilih
+untuk Home. Menjalankan ulang tidak membuat duplikat.
+
+Seed menggunakan harga baru untuk template baru; seed biasa sengaja tidak menimpa
+harga admin yang sudah tersimpan. Gunakan migrasi di atas, bukan seed overwrite.
+
+## Paket rilis metadata
+
+```powershell
+npm.cmd run catalog:export --workspace apps/api
+npm.cmd run catalog:commercial-release --workspace apps/api
+$release = Join-Path (Get-Location) 'output/template-asset-migration/package-release.json'
+npm.cmd run catalog:check --workspace apps/api -- --file $release
+```
+
+Paket ini memilih seluruh template Standard/Premium yang published beserta aset
+dan dependensi musik yang direferensikan. Tidak membawa Basic, add-on atau foto
+demo global. Export harus dilakukan setelah migrasi harga lokal; harga lama
+membuat pembuatan rilis ditolak. Packet berisi metadata/layout dari sumber lokal,
+bukan patch harga saja: pastikan perubahan admin remote yang ingin dipertahankan
+telah diselaraskan ke sumber lokal terlebih dahulu.
+
+## Staging
+
+Backup database staging terlebih dahulu. Pastikan API/web kompatibel dengan semua
+desain dan manifest sudah terdeploy, serta `.env.publisher.staging` berisi
+`TARGET_R2_*` yang benar dan `PUBLISHER_TOKEN` admin staging.
+
+```powershell
+npm.cmd run catalog:sync --workspace apps/api -- --file $release --publisher-env .env.publisher.staging --target staging
+npm.cmd run catalog:sync --workspace apps/api -- --file $release --publisher-env .env.publisher.staging --target staging --apply
+npm.cmd run catalog:publish --workspace apps/api -- --file $release --publisher-env .env.publisher.staging --target staging --apply
+npm.cmd run catalog:verify --workspace apps/api -- --file $release --publisher-env .env.publisher.staging --target staging --apply
+```
+
+## Production
+
+Setelah staging disetujui, backup database production dan gunakan packet yang
+sama (jangan export ulang tanpa meninjau perubahannya). Ganti env serta target:
+
+```powershell
+npm.cmd run catalog:sync --workspace apps/api -- --file $release --publisher-env .env.publisher.production --target production
+npm.cmd run catalog:sync --workspace apps/api -- --file $release --publisher-env .env.publisher.production --target production --apply --confirm-production weddingletter.id
+npm.cmd run catalog:publish --workspace apps/api -- --file $release --publisher-env .env.publisher.production --target production --apply --confirm-production weddingletter.id
+npm.cmd run catalog:verify --workspace apps/api -- --file $release --publisher-env .env.publisher.production --target production --apply --confirm-production weddingletter.id
+```
+
+`verify --apply` hanya membaca remote. Sync memverifikasi dan melewati objek yang
+sudah sesuai. Tidak perlu reset database atau menghapus aset lama. Setelah publish,
+periksa harga kartu/detail/checkout baru, tiga pilihan Standard, serta undangan
+pembeli dan order lama sebagai kontrol. Jika rollback diperlukan, pulihkan hanya
+metadata template terkait dari backup, bukan seluruh database pelanggan.

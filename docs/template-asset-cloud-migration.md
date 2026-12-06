@@ -226,8 +226,8 @@ development: guard bucket staging tetap menunjuk bucket staging.
 1. Backup database staging. Catat release aplikasi, template IDs, serta manifest lama.
 2. Deploy renderer/resolver yang kompatibel ke staging terlebih dahulu, dengan
    fallback lama tetap tersedia. Tidak perlu reset database atau seed ulang semua data.
-3. Export packet final dari sumber lokal yang benar dan batasi ke 17 desain setelah
-   fitur scope tersedia. Bekukan packet; catat hash sebelum langkah selanjutnya.
+3. Export packet final dari sumber lokal yang benar, lalu gunakan `catalog:release`
+   untuk membatasi packet ke 17 desain dalam registry. Bekukan packet dan catat hash.
 4. Jalankan check dan dry-run; periksa jumlah desain, object keys, ukuran, dan tujuan.
 5. Sync file dahulu. Jika key sudah ada, hash harus identik. Konflik immutable harus
    menghentikan proses; jangan overwrite paksa.
@@ -235,21 +235,32 @@ development: guard bucket staging tetap menunjuk bucket staging.
    yang menunjuk objek belum terunggah.
 7. Jalankan remote verify, QA semua 17 desain, dan cek template lama sebagai kontrol.
 
-Perintah publisher yang **sudah tersedia**, untuk dipakai hanya setelah prasyarat
-integrasi manifest dan packet scope selesai. Pada implementasi scope, dokumentasikan
-flag barunya; contoh ini mengasumsikan `output/catalog.json` sudah hanya berisi rilis
-yang disetujui. Jangan menggunakan packet hasil audit sebagai penggantinya.
+Upload aset saja tidak menambahkan template ke katalog. Metadata template harus
+dipublikasikan melalui API staging menggunakan `PUBLISHER_TOKEN` akun admin staging
+di `.env.publisher.staging`. Deploy API dan web yang mendukung manifest terlebih
+dahulu. Jalankan perintah berikut dari root repository, satu per satu; hentikan
+jika ada kegagalan. `catalog:export` membaca database lokal, bukan database staging.
+`catalog:release` tidak memerlukan koneksi database dan menolak desain yang hilang,
+duplikat, belum published lokal, atau belum memiliki manifest terintegrasi.
 
 ```powershell
-npm.cmd run catalog:check --workspace apps/api
-npm.cmd run catalog:sync --workspace apps/api -- --publisher-env .env.publisher.staging --target staging
-npm.cmd run catalog:sync --workspace apps/api -- --publisher-env .env.publisher.staging --target staging --apply
-npm.cmd run catalog:publish --workspace apps/api -- --publisher-env .env.publisher.staging --target staging --apply
-npm.cmd run catalog:verify --workspace apps/api -- --publisher-env .env.publisher.staging --target staging --apply
+npm.cmd run catalog:export --workspace apps/api
+npm.cmd run catalog:release --workspace apps/api
+$release = Join-Path (Get-Location) 'output/template-asset-migration/static-design-release.json'
+npm.cmd run catalog:check --workspace apps/api -- --file $release
+npm.cmd run catalog:sync --workspace apps/api -- --file $release --publisher-env .env.publisher.staging --target staging
+npm.cmd run catalog:sync --workspace apps/api -- --file $release --publisher-env .env.publisher.staging --target staging --apply
+npm.cmd run catalog:publish --workspace apps/api -- --file $release --publisher-env .env.publisher.staging --target staging --apply
+npm.cmd run catalog:verify --workspace apps/api -- --file $release --publisher-env .env.publisher.staging --target staging --apply
 ```
 
 `verify --apply` adalah verifikasi remote read-only pada script saat ini. Hentikan
 urutan jika satu langkah gagal; jangan menyalin seluruh blok sebagai satu rangkaian.
+Packet rilis hanya membawa 17 template dan asetnya, serta music track yang secara
+eksplisit direferensikan jika ada. Tidak membawa template lama, add-on, atau
+pengaturan foto demo global. Jangan menggantinya dengan packet katalog penuh
+atau `assets-only.json` yang berisi nol metadata template. Objek yang telah diunggah
+akan diverifikasi dan dilewati jika hash sesuai. Gunakan target lowercase `staging`.
 
 ## 5. Production — hanya setelah staging disetujui
 
@@ -263,10 +274,11 @@ urutan jika satu langkah gagal; jangan menyalin seluruh blok sebagai satu rangka
 6. Pantau 404/403 media, error aplikasi, dan loading gambar sebelum cleanup apa pun.
 
 ```powershell
-npm.cmd run catalog:sync --workspace apps/api -- --publisher-env .env.publisher.production --target production
-npm.cmd run catalog:sync --workspace apps/api -- --publisher-env .env.publisher.production --target production --apply --confirm-production weddingletter.id
-npm.cmd run catalog:publish --workspace apps/api -- --publisher-env .env.publisher.production --target production --apply --confirm-production weddingletter.id
-npm.cmd run catalog:verify --workspace apps/api -- --publisher-env .env.publisher.production --target production --apply --confirm-production weddingletter.id
+$release = Join-Path (Get-Location) 'output/template-asset-migration/static-design-release.json'
+npm.cmd run catalog:sync --workspace apps/api -- --file $release --publisher-env .env.publisher.production --target production
+npm.cmd run catalog:sync --workspace apps/api -- --file $release --publisher-env .env.publisher.production --target production --apply --confirm-production weddingletter.id
+npm.cmd run catalog:publish --workspace apps/api -- --file $release --publisher-env .env.publisher.production --target production --apply --confirm-production weddingletter.id
+npm.cmd run catalog:verify --workspace apps/api -- --file $release --publisher-env .env.publisher.production --target production --apply --confirm-production weddingletter.id
 ```
 
 Jangan jalankan `catalog:retire-local`, script reset database, seeder penuh, atau
