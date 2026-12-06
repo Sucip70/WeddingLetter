@@ -13,8 +13,10 @@ transaksi asli. Nama pasangan Andi & Sinta dan seluruh data acara adalah fiktif.
   untuk slot yang belum memiliki sample khusus. Tidak mengambil foto pelanggan.
 - Foto disalin ke prefix media milik undangan promo, bukan direferensikan sebagai
   MediaFile bersama. Cleanup demo tidak menghapus aset template atau sample asli.
-- Tidak memilih lagu otomatis. Pilih musik dengan hak penggunaan sosial media yang
-  sesuai ketika menyunting video promosi.
+- Daftar lagu aktif sesuai paket dimasukkan ke snapshot dan section Musik tersedia
+  di **Isi undangan**. Tidak memilih lagu otomatis: pengguna bisa memilih lagu,
+  menyimpannya, mengganti pilihan, atau kembali ke tanpa musik. Pilih musik dengan
+  hak penggunaan sosial media yang sesuai ketika menyunting video promosi.
 - Rekening hanya bertuliskan `DEMO — JANGAN TRANSFER`, bukan rekening aktif.
 - Buku Tamu yang termasuk dalam template diisi dua ucapan contoh. Daftar tamu
   mendapat satu keluarga fiktif untuk mencoba QR; tidak mengirim WhatsApp/email.
@@ -79,3 +81,35 @@ Saat meninjau ulang, bandingkan jumlah template published dengan jumlah laporan
 yang berhasil, pastikan foto dimuat dari domain media staging dan masa aktif
 28 hari. Tidak perlu reset database, seeder penuh atau menandai order pelanggan
 sebagai lunas.
+
+## Memperbaiki musik pada sample yang sudah dibuat
+
+Deploy versi script yang mendukung `--repair-music`, lalu jalankan dry-run:
+
+```bash
+docker compose exec -T api npm run promo:samples -- --repair-music
+```
+
+Jika laporan benar dan `failures=0`, terapkan:
+
+```bash
+docker compose exec -T api npm run promo:samples -- --repair-music --apply --confirm-staging staging.weddingletter.id
+```
+
+Mode ini hanya memperbaiki demo promo yang sudah ada dengan status DRAFT, ACTIVE
+atau PAUSED, milik admin terpilih, dan provider order `PROMO_SAMPLE`. Tidak membuat
+demo yang belum ada, tidak menyalin ulang foto, tidak mengubah template atau
+undangan pelanggan, tidak mengubah `data`, media, status, slug, maupun expiry.
+Konfigurasi musik snapshot diperbaiki tanpa mengambil ulang layout template.
+Daftar lagu lama dan urutannya tetap, termasuk referensi numerik `preset:0`;
+lagu baru yang sesuai paket ditambahkan tanpa menduplikasi ID.
+
+Tidak memilih lagu secara otomatis dan tidak mengganti pilihan lagu yang sudah
+tersimpan, termasuk lagu custom. Penggantian file custom yang sudah dibayar tetap
+melalui tombol **Ganti** di Musik latar, mengikuti aturan ukuran dan akses yang
+sudah ada. Mode ini tidak memberikan add-on lagu custom gratis pada demo.
+
+Jika sample berubah bersamaan saat proses repair, penulisan ditolak agar tidak
+menimpa edit terbaru. Jalankan ulang setelah edit selesai. Rerun repair tidak
+menggandakan section atau daftar lagu. `presets: 0` berarti pustaka aktif untuk
+paket tersebut memang kosong; periksa master Musik staging sebelum merekam.
