@@ -92,6 +92,35 @@ npm.cmd run catalog:verify --workspace apps/api -- --file $release --publisher-e
 
 ## Production
 
+### Urutan katalog `/templates`
+
+Urutan katalog lengkap sekarang diatur melalui **Admin → Template → Atur urutan katalog**
+(`/admin/templates/order`). Geser tema dengan tombol Naik/Turun, lalu **Simpan urutan katalog**.
+Satu baris mencakup seluruh paket published dari tema itu. Urutan berlaku lintas kategori;
+filter kategori mempertahankan posisi relatif. Pengaturan Home (`homeOrder`) tetap terpisah.
+Simpan tanpa memindahkan baris untuk mengunci susunan development yang sedang terlihat.
+
+Deploy API dan web baru, termasuk migrasi `20261206010000_catalog_order`, sebelum memakai
+fitur ini atau memublikasikan packet baru. Migrasi hanya menambah kolom nullable `catalogOrder`;
+tidak mengubah tanggal pembuatan, harga, layout, order, maupun undangan pelanggan.
+Untuk development, pastikan `DATABASE_URL` menunjuk database lokal lalu jalankan dari `apps/api`:
+`npx prisma migrate deploy --config prisma7.config.ts` dan `npx prisma generate --config prisma7.config.ts`.
+
+Exporter katalog menyertakan `catalogOrder`; release packet mempertahankannya. Untuk menyamakan
+production dengan development, simpan urutan di development **sebelum export**, buat ulang release
+dari export baru, tinjau scope-nya, kemudian jalankan check/publish/verify sesuai prosedur di bawah.
+Packet lama tidak otomatis diperbarui ketika urutan development berubah. Packet yang tidak memiliki
+field ini tidak menimpa posisi production. Packet baru dengan nilai `null` secara eksplisit melepas
+posisi template terkait; tinjau packet sebelum publish agar urutan production tidak ter-reset.
+Hanya tema yang masuk release yang ikut diperbarui; gunakan scope seluruh katalog yang diinginkan
+jika production juga memiliki paket Basic atau tema lain di luar commercial release.
+
+Tema baru yang belum diurutkan tampil setelah tema dengan posisi eksplisit. Simpan ulang daftar
+untuk memasukkannya ke susunan. Jika daftar published berubah saat halaman admin terbuka,
+penyimpanan ditolak tanpa perubahan parsial; muat ulang lalu atur kembali.
+
+### Publish paket
+
 Setelah staging disetujui, backup database production dan gunakan packet yang
 sama (jangan export ulang tanpa meninjau perubahannya). Ganti env serta target:
 

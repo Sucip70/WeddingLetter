@@ -9,6 +9,15 @@ const row = (design: string, options: Partial<Template> = {}, group: ThemeGroup 
 });
 
 describe('catalog display positions', () => {
+  it('honors explicit positions across categories and swaps, independent of input timestamps/order', () => {
+    const input = [row('marigold', { catalogOrder: 2 }), row('satin-serenade', { catalogOrder: 1 }), row('jawa', { catalogOrder: 0 }, 'suku')];
+    for (const rows of [input, [...input].reverse()]) expect(groupByDesign(rows).map(e => e.key)).toEqual(['jawa', 'satin-serenade', 'marigold']);
+  });
+  it('uses the lowest published package position, stable tie keys, and leaves unranked themes last', () => {
+    const input = [row('unranked'), row('b', { catalogOrder: 3 }), row('a', { catalogOrder: 3 }), row('b', { id: 'b-premium', tier: 'PREMIUM', price: 150000, catalogOrder: 0 })];
+    expect(groupByDesign(input).map(e => e.key)).toEqual(['b', 'a', 'unranked']);
+    expect(groupByDesign([row('b', { catalogOrder: 3 }), row('a', { catalogOrder: 3 })]).map(e => e.key)).toEqual(['a', 'b']);
+  });
   it('swaps only Satin/Marigold and Pita/Hortensia, keeping design data and other slots intact', () => {
     const input = ['rustic', 'hortensia', 'marigold', 'wisteria', 'pita-merah', 'satin-serenade'].map(id => row(id));
     const result = groupByDesign(input);

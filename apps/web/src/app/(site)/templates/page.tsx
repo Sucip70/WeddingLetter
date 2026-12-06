@@ -75,11 +75,13 @@ export default async function TemplatesPage({ searchParams }: PageProps<'/templa
   const pageItems = items.slice(first, first + PAGE_SIZE);
   const groupOf = (c: Card) => (GROUP_ORDER.includes(c.entry.group as ThemeGroup) ? c.entry.group : 'lainnya');
   const groupTotal = (g: string) => items.filter((c) => groupOf(c) === g).length;
-  const sections = [...GROUP_ORDER, 'lainnya']
-    .map((g) => ({ group: g as string, rows: pageItems.filter((c) => groupOf(c) === g) }))
-    .filter((x) => x.rows.length > 0)
-    // Kelompok yang terbelah di batas halaman ditandai "lanjutan" di halaman berikutnya.
-    .map((x) => ({ ...x, continued: items.findIndex((c) => groupOf(c) === x.group) < first }));
+  // Preserve manual positions across categories instead of regrouping the page.
+  const sections: { group: string; rows: Card[]; continued: boolean }[] = [];
+  for (const card of pageItems) {
+    const g = groupOf(card), last = sections[sections.length - 1];
+    if (last?.group === g) last.rows.push(card);
+    else sections.push({ group: g, rows: [card], continued: items.slice(0, first).some(c => groupOf(c) === g) || sections.some(s => s.group === g) });
+  }
   // Kartu desain bunga memuat ±400 KB SVG yang sama persis per kartu; bila ada di halaman ini, gambarnya didefinisikan sekali
   // (sprite) dan kartu hanya merujuknya. Halaman tanpa kartu bunga tidak membawa sprite sama sekali.
   const hasBloom = pageItems.some(({ t }) => {
@@ -137,9 +139,9 @@ export default async function TemplatesPage({ searchParams }: PageProps<'/templa
           </p>
           <SpriteScope>
           <div className="space-y-14">
-            {sections.map(({ group: g, rows, continued }) => (
-              <section key={g} aria-labelledby={`grup-${g}`}>
-                <h2 id={`grup-${g}`} className="mb-5 font-display text-2xl text-ink">
+            {sections.map(({ group: g, rows, continued }, index) => (
+              <section key={`${g}-${index}`} aria-labelledby={`grup-${g}-${index}`}>
+                <h2 id={`grup-${g}-${index}`} className="mb-5 font-display text-2xl text-ink">
                   {GROUP_LABEL[g as ThemeGroup] ?? g} <span className="text-base font-normal text-ink-soft">· {groupTotal(g)} desain{continued && ' (lanjutan)'}</span>
                 </h2>
                 <div className={view === 'daftar' ? 'space-y-3' : view === 'kecil' ? 'grid grid-cols-2 gap-3 sm:gap-7 lg:grid-cols-4' : 'grid gap-7 sm:grid-cols-2 lg:grid-cols-4'}>

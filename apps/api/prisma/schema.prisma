@@ -138,6 +138,7 @@ model Template {
   status        TemplateStatus @default(DRAFT)
   showOnHome    Boolean        @default(false)
   homeOrder     Int            @default(0)
+  catalogOrder  Int?
   layoutSchema  Json
   thumbnailUrl  String?
   createdById   String?

@@ -12,6 +12,7 @@ import {
   assetPresignSchema,
   couponCreateSchema,
   couponUpdateSchema,
+  catalogOrderSchema,
   extendSchema,
   listQuerySchema,
   markPaidSchema,
@@ -40,6 +41,12 @@ export class AdminController {
   }
 
   // ----- Template builder -----
+
+  @Post('catalog/order')
+  @HttpCode(200)
+  saveCatalogOrder(@Body() body: unknown) {
+    return this.admin.saveCatalogOrder(parseBody(catalogOrderSchema, body).templateIds);
+  }
 
   @Post('catalog/entries')
   @HttpCode(200)
