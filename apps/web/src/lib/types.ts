@@ -133,6 +133,7 @@ export interface Layout {
 export type Tier = 'BASIC' | 'STANDARD' | 'PREMIUM';
 
 export interface Template {
+  catalogOrder?: number | null;
   showOnHome?: boolean;
   homeOrder?: number;
   id: string;

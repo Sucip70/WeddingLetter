@@ -13,11 +13,16 @@ export const templateBaseSchema = z.object({
   status: z.enum(['DRAFT', 'PUBLISHED', 'ARCHIVED']),
   showOnHome: z.boolean().optional(),
   homeOrder: z.number().int().min(0).max(9999).optional(),
+  catalogOrder: z.number().int().min(0).max(9999).nullable().optional(),
   thumbnailUrl: z.string().url().max(500).nullable().optional(),
   layoutSchema: layoutInputSchema,
 });
 export const templateCreateSchema = templateBaseSchema;
 export const templateUpdateSchema = templateBaseSchema.partial();
+
+export const catalogOrderSchema = z.object({
+  templateIds: z.array(z.string().regex(/^[A-Za-z0-9_-]{1,120}$/)).min(1).max(10000),
+}).refine(({ templateIds }) => new Set(templateIds).size === templateIds.length, 'Template tidak boleh berulang');
 
 export function assertPublishableLayout(layoutSchema: unknown, category: string) {
   const layout = normalizeLayout(layoutSchema, category);

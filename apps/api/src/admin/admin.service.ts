@@ -16,6 +16,7 @@ import { BASIC_PALETTES, DESIGNS, GATE_LABEL, GROUP_LABEL, GROUP_ORDER, autoPale
 import type { z } from 'zod';
 import { installCatalogEntry, verifyCatalogEntry, catalogEntrySchema } from './catalog.js';
 import { assertPublishableLayout } from './admin.dto.js';
+import { saveCatalogOrder } from './catalog-order.js';
 import type { artworkConfirmSchema, artworkDraftSchema, artworkPublishSchema, artworkUploadSchema, assetPresignSchema, couponCreateSchema, couponUpdateSchema, listQuerySchema, templateCreateSchema, templateUpdateSchema } from './admin.dto.js';
 
 type ListQuery = z.infer<typeof listQuerySchema>;
@@ -51,6 +52,10 @@ export class AdminService {
   ) {}
 
   // ----- Ringkasan -----
+
+  saveCatalogOrder(templateIds: string[]) {
+    return saveCatalogOrder(this.prisma, templateIds);
+  }
 
   installCatalog(entry: z.infer<typeof catalogEntrySchema>) {
     return installCatalogEntry(this.prisma, this.storage, entry);

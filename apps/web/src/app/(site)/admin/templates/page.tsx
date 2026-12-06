@@ -83,7 +83,7 @@ export default async function AdminTemplates({ searchParams }: PageProps<'/admin
       <PageHeader
         title="Template"
         subtitle="Satu kartu per tema. Buka kartu untuk mengatur harga & ketersediaan Basic, Standard, dan Premium, serta menyusun section, tema, kuota media, dan lagu bawaan."
-        actions={<LinkButton href="/admin/templates/new">+ Template baru</LinkButton>}
+        actions={<div className="flex flex-wrap gap-2"><LinkButton href="/admin/templates/order" variant="secondary">Atur urutan katalog</LinkButton><LinkButton href="/admin/templates/new">+ Template baru</LinkButton></div>}
       />
       <Filters
         q={pickString(sp.q)}

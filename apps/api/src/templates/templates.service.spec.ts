@@ -8,7 +8,7 @@ function fixture(designId: string): Template {
   const storageKey = `templates/${designId}/v1/paper.webp`;
   return {
     id: designId, name: designId, category: 'klasik', tier: 'PREMIUM', price: 100000,
-    includedWeeks: 4, status: 'PUBLISHED', showOnHome: false, homeOrder: 0,
+    includedWeeks: 4, status: 'PUBLISHED', showOnHome: false, homeOrder: 0, catalogOrder: null,
     thumbnailUrl: null, createdById: null, artworkVersionId: null, createdAt: new Date(), updatedAt: new Date(),
     layoutSchema: {
       theme: { preset: designId, motif: designId }, sections: ['cover', 'mempelai', 'tanggal_lokasi'],
@@ -27,8 +27,10 @@ describe('thumbnail artwork in catalog responses', () => {
   it.each(['garden', 'lavender', 'wisteria', 'marigold', 'hortensia', 'semi', 'jawa-sekar-keraton'])(
     'preserves published artwork for %s in public and admin lists', async (designId) => {
       const template = fixture(designId);
+      template.catalogOrder = 7;
       const detail = toPublicTemplate(template, []);
       const catalog = toListTemplate(template, []);
+      expect(catalog.catalogOrder).toBe(7);
       expect(catalog.layout.artwork).toEqual(detail.layout.artwork);
       expect(catalog.layout.artwork?.assets.stationeryBackground?.default?.url).toBe(
         `https://cdn.example.com/templates/${designId}/v1/paper.webp`,
