@@ -16,7 +16,7 @@ describe('pricing package summaries', () => {
   it('describes benefits without leaking a particular gate, palette count or music count', () => {
     const row = offering();
     const features = packageFeatures([row]);
-    expect(features).toEqual(['Galeri hingga 20 foto + 1 video', 'Musik latar', 'Animasi penuh', 'Gerbang animasi sesuai desain', 'Cerita kami', 'Hitung mundur', 'RSVP online', 'Amplop digital', 'Buku tamu', 'Masa aktif 4 minggu']);
+    expect(features).toEqual(['Galeri hingga 20 foto + 1 video', 'Musik latar', 'Animasi penuh', 'Gerbang animasi sesuai desain', 'Cerita kami', 'Hitung mundur', 'RSVP online', 'Amplop digital', 'Buku Tamu + QR Scan', 'Masa aktif 4 minggu']);
     expect(features.join(' ')).not.toMatch(/Kotak cincin|pilihan warna|pilihan lagu/);
     expect(templateFeatures(row).join(' ')).toContain('4 pilihan warna');
     expect(templateFeatures(row)).toContain('Gerbang pembuka: Kotak cincin');
@@ -30,7 +30,7 @@ describe('pricing package summaries', () => {
     expect(features).toEqual(packageFeatures([b, a]));
     expect(features).toContain('Galeri hingga 10–20 foto + 0–1 video');
     expect(features).toContain('Gerbang animasi pada desain tertentu');
-    expect(features).not.toContain('Buku tamu');
+    expect(features).not.toContain('Buku Tamu + QR Scan');
     expect(features).toContain('Masa aktif 4–6 minggu, sesuai desain');
   });
   it('handles empty packages and keeps Basic honest about animation', () => {

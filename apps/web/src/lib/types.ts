@@ -163,6 +163,7 @@ export interface AddOn {
 export type InvitationData = Record<string, Record<string, string | string[]>>;
 
 export interface InvitationFeatures {
+  guestbook?: boolean;
   rsvp?: boolean;
   envelope?: boolean;
   english?: boolean;

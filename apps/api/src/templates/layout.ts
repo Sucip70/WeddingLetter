@@ -149,6 +149,7 @@ const CANONICAL_ORDER: SectionId[] = [...SECTION_IDS];
 export const ADDON_SECTIONS: Partial<Record<string, SectionId>> = {
   [ADDON.RSVP_ONLINE]: 'rsvp',
   [ADDON.DIGITAL_ENVELOPE]: 'amplop_digital',
+  [ADDON.GUEST_BOOK]: 'buku_tamu',
 };
 
 // Nilai bawaan tema diturunkan dari registry desain.
@@ -340,7 +341,7 @@ function buildSection(id: SectionId, title?: string, overrides?: z.infer<typeof 
 }
 
 // Section yang benar-benar dipakai sebuah undangan = section template + section hasil add-on (+ musik bila diizinkan).
-export function effectiveSections(layout: TemplateLayout, features: { rsvp?: boolean; envelope?: boolean }): SectionDef[] {
+export function effectiveSections(layout: TemplateLayout, features: { rsvp?: boolean; envelope?: boolean; guestbook?: boolean }): SectionDef[] {
   const result = [...layout.sections];
   const ensure = (id: SectionId) => {
     if (result.some((s) => s.id === id)) return;
@@ -352,6 +353,7 @@ export function effectiveSections(layout: TemplateLayout, features: { rsvp?: boo
   };
   if (features.rsvp) ensure('rsvp');
   if (features.envelope) ensure('amplop_digital');
+  if (features.guestbook) ensure('buku_tamu');
   if (layout.musik.allowed) ensure('musik');
   return result;
 }
@@ -387,6 +389,7 @@ export function layoutIncludes(layout: TemplateLayout, id: SectionId) {
 }
 
 export interface InvitationFeatures {
+  guestbook?: boolean;
   rsvp?: boolean;
   envelope?: boolean;
   english?: boolean;

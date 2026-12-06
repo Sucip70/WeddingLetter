@@ -84,7 +84,7 @@ const SECTION_LABEL: Record<string, string> = {
   countdown: 'Hitung mundur',
   rsvp: 'RSVP online',
   amplop_digital: 'Amplop digital',
-  buku_tamu: 'Buku tamu',
+  buku_tamu: 'Buku Tamu + QR Scan',
 };
 
 // Ringkasan fitur template untuk kartu & halaman detail.
@@ -133,6 +133,7 @@ export const ADDON_DESC: Record<string, string> = {
   CUSTOM_SONG: 'Unggah lagu pilihan Anda sendiri (maks. 8 MB, 1 lagu).',
   RSVP_ONLINE: 'Tamu bisa konfirmasi hadir langsung dari undangan. Gratis di template yang sudah menyertakannya.',
   DIGITAL_ENVELOPE: 'Rekening / e-wallet untuk tanda kasih digital. Gratis di template Premium.',
+  GUEST_BOOK: 'Ucapan dan doa dari tamu, QR personal tamu, serta scan kehadiran di hari acara. Sudah termasuk jika template menyediakan Buku Tamu.',
   CUSTOM_DOMAIN: 'Link undangan pendek pilihan Anda, mis. weddingletter.id/u/andi-sinta.',
   TRANSLATION_EN: 'Tombol ganti bahasa Indonesia ↔ Inggris di halaman undangan.',
   MEDIA_RENTAL_WEEK: 'Video & foto besar dihitung seperti sewa penyimpanan: ukuran (MB) × lama tayang (minggu) × tarif.',

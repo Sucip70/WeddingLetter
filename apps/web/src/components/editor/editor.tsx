@@ -38,6 +38,7 @@ const SLUG_RE = /^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/;
 const ADDON_HELP: Record<Selectable, string> = {
   RSVP_ONLINE: 'Tamu bisa konfirmasi hadir langsung dari undangan.',
   DIGITAL_ENVELOPE: 'Rekening / e-wallet untuk tanda kasih, dengan tombol salin.',
+  GUEST_BOOK: 'Ucapan dan doa dari tamu, dilengkapi QR tamu serta scan kehadiran di hari acara.',
   TRANSLATION_EN: 'Tombol ganti bahasa Indonesia ↔ Inggris.',
   CUSTOM_DOMAIN: 'Link undangan pendek pilihan Anda.',
 };
@@ -325,7 +326,7 @@ export function Editor({ template, addOns, initialUser, initialPalette, demoPhot
   function includedOnTemplate(code: Selectable) {
     return alreadyIncluded(template, code);
   }
-  const selectable = (['RSVP_ONLINE', 'DIGITAL_ENVELOPE', 'TRANSLATION_EN', 'CUSTOM_DOMAIN'] as Selectable[]).filter((c) => !includedOnTemplate(c) && price[c] !== undefined);
+  const selectable = (['RSVP_ONLINE', 'DIGITAL_ENVELOPE', 'GUEST_BOOK', 'TRANSLATION_EN', 'CUSTOM_DOMAIN'] as Selectable[]).filter((c) => !includedOnTemplate(c) && price[c] !== undefined);
   const extendPrice = price.EXTEND_ACTIVE_WEEK ?? 0;
 
   const summary = (
@@ -516,7 +517,7 @@ export function Editor({ template, addOns, initialUser, initialPalette, demoPhot
 
 function alreadyIncluded(template: TemplateDetail, code: string) {
   const ids = template.layout.sections.map((s) => s.id);
-  return (code === 'RSVP_ONLINE' && ids.includes('rsvp')) || (code === 'DIGITAL_ENVELOPE' && ids.includes('amplop_digital'));
+  return (code === 'RSVP_ONLINE' && ids.includes('rsvp')) || (code === 'DIGITAL_ENVELOPE' && ids.includes('amplop_digital')) || (code === 'GUEST_BOOK' && ids.includes('buku_tamu'));
 }
 
 function hasValue(data: InvitationData, section: string, key: string) {
