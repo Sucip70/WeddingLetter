@@ -28,6 +28,8 @@ export const RASTER_DESIGN_IDS: readonly string[] = ['jawa-sekar-keraton', 'pusa
 // Daftar layout yang boleh dipilih untuk paket dan tema ini (kosong = tanpa pilihan, khusus Basic).
 export function availableCoverLayouts(tier: TemplateTier, motif: string): string[] {
   if (tier === 'BASIC') return [];
+  // Signature compositions do not implement alternate photo arrangements.
+  if (['catatan-kita', 'sepucuk-cerita', 'satu-frekuensi'].includes(motif)) return [];
   if (motif === 'simpul-bahagia' || motif === 'ruang-temu' || motif === 'starry-night' || motif === 'coffee-books' || motif === 'fairytale' || motif === 'taman-senja' || motif === 'meja-kita' || motif === 'berita-bahagia' || motif === 'satu-tujuan' || motif === 'sisi-a-sisi-b' || motif === 'sketsa-janji' || motif === 'renda-hening' || motif === 'pita-merah' || motif === 'satin-serenade') return [...RASTER_DESIGN_COVERS];
   if (RASTER_DESIGN_IDS.includes(motif)) return [...RASTER_DESIGN_COVERS];
   const themed = THEME_COVER_BY_DESIGN[motif];

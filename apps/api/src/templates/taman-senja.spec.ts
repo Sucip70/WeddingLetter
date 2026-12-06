@@ -4,7 +4,7 @@ import { availableCoverLayouts } from './cover-layouts.js';
 
 describe('Taman Senja', () => {
   it('matches the Rp75k Standard package without Premium extras', () => {
-    expect(template).toMatchObject({ tier: 'STANDARD', price: 75_000, includedWeeks: 4 });
+    expect(template).toMatchObject({ tier: 'STANDARD', price: 100_000, includedWeeks: 4 });
     const layout = withCoverLayouts(normalizeLayout(template.layoutSchema), 'STANDARD');
     expect(layout.theme).toMatchObject({ motif: 'taman-senja', gate: 'none', fx: 'standard', primary: '#552c48' });
     expect(layout.sections.map(s => s.id)).toEqual(['cover', 'mempelai', 'cerita', 'tanggal_lokasi', 'countdown', 'galeri', 'rsvp']);

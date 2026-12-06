@@ -74,9 +74,9 @@ const d = (
 ): Omit<Design, 'gate'> => ({ id, name, group, blurb, primary: colors[0], secondary: colors[1], background: colors[2], text: colors[3], headingFont: fonts[0], bodyFont: fonts[1], ...(fixedColors ? { fixedColors } : {}) });
 
 const BASE_DESIGNS: Omit<Design, 'gate'>[] = [
-  d('catatan-kita', 'Catatan Kita', 'klasik', 'Buku catatan krem, tinta biru, dan kolase foto personal. Statis tanpa animasi.', ['#234e7b', '#d66850', '#fbf4e6', '#234e7b'], ['libre', 'source'], true),
-  d('sepucuk-cerita', 'Sepucuk Cerita', 'klasik', 'Sepucuk surat ivory di dalam amplop sage, foto hangat dan cap pos terracotta. Statis tanpa animasi.', ['#586845', '#b46340', '#fbf6e9', '#23341f'], ['serif', 'source'], true),
-  d('satu-frekuensi', 'Satu Frekuensi', 'klasik', 'Photobooth personal, kertas peach dan judul maroon yang ceria. Statis tanpa animasi.', ['#78152e', '#efbb61', '#fff3df', '#73172e'], ['serif', 'sans'], true),
+  d('catatan-kita', 'Catatan Kita', 'klasik', 'Buku catatan krem, tinta biru, dan kolase foto personal.', ['#234e7b', '#d66850', '#fbf4e6', '#234e7b'], ['libre', 'source'], true),
+  d('sepucuk-cerita', 'Sepucuk Cerita', 'klasik', 'Sepucuk surat ivory di dalam amplop sage, foto hangat dan cap pos terracotta.', ['#586845', '#b46340', '#fbf6e9', '#23341f'], ['serif', 'source'], true),
+  d('satu-frekuensi', 'Satu Frekuensi', 'klasik', 'Photobooth personal, kertas peach dan judul maroon yang ceria.', ['#78152e', '#efbb61', '#fff3df', '#73172e'], ['serif', 'sans'], true),
   d('simpul-bahagia', 'Simpul Bahagia', 'klasik', 'Pita biru cornflower, kertas butter-ivory, dan foto romantis dalam stationery gingham.', ['#264d7d', '#668ec4', '#fff8eb', '#203f65'], ['serif', 'source'], true),
   d('ruang-temu', 'Ruang Temu', 'klasik', 'Editorial burgundy dan blush, tipografi condensed besar dan fotografi monokrom.', ['#641c2c', '#b66b76', '#faf7f1', '#242323'], ['sans', 'source'], true),
   d('starry-night', 'Starry Night', 'klasik', 'Stationery midnight dan ivory, orbit champagne tipis dan fotografi blue hour.', ['#111e39', '#c7b28c', '#f7f3e9', '#111e39'], ['serif', 'source'], true),
@@ -161,7 +161,8 @@ export const BASIC_PALETTES: Palette[] = [
 
 // Desain klasik yang punya paket Basic (Rp20.000, 8 warna siap pakai). Sisanya hanya Standard & Premium.
 export const BASIC_DESIGN_IDS: readonly string[] = ['rustic', 'floral', 'elegant', 'buket', 'garden', 'catatan-kita', 'sepucuk-cerita', 'satu-frekuensi'];
-export const BASIC_ONLY_DESIGN_IDS: readonly string[] = ['catatan-kita', 'sepucuk-cerita', 'satu-frekuensi'];
+// These designs offer Basic and Standard, but no Premium gate.
+export const BASIC_STANDARD_DESIGN_IDS: readonly string[] = ['catatan-kita', 'sepucuk-cerita', 'satu-frekuensi'];
 
 function hexToHsl(hex: string): [number, number, number] {
   const n = parseInt(hex.slice(1), 16);
