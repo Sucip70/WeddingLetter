@@ -45,7 +45,20 @@
 .byline {display:block;font:600 2.8cqw/1.5 var(--font-source),sans-serif;letter-spacing:.05em;color:#7c4c3c;margin-top:3cqw;}
 .divider {height:6cqw;display:flex;align-items:center;justify-content:center;gap:4cqw;margin:6cqw auto 0;font-size:3cqw;color:#a33528;}.divider::before,.divider::after {content:'';height:1px;background:#93897a;flex:1;}
 .story blockquote {font:500 italic 7cqw/1.25 var(--font-playfair),Georgia,serif;margin:0 0 7cqw;border-left:3px solid #a33528;padding-left:4cqw;overflow-wrap:anywhere;}
-.articles {list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6cqw 5cqw;}.articles li {min-width:0;border-top:1px solid #93897a;}.articles li:first-child {grid-column:1/-1;border-top:0;}.articles h3 {font-size:7.2cqw;line-height:1.1;margin:2cqw 0 3cqw;overflow-wrap:anywhere;}.articles p {font:400 4.1cqw/1.65 var(--font-source),sans-serif;margin:0;white-space:pre-line;overflow-wrap:anywhere;}.articles li:first-child h3 {font-size:10cqw;}.articles li:first-child p::first-letter,.prose::first-letter {float:left;font:800 17cqw/.85 var(--font-fraunces),Georgia,serif;margin:1cqw 2cqw 0 0;color:#a33528;}
+.articles {list-style:none;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7cqw 5cqw;align-items:start;}
+.articles li {min-width:0;border-top:1px solid #93897a;}
+.articles li[data-story-layout=feature],.articles li[data-story-layout=wide] {grid-column:1/-1;}
+.articles li[data-story-layout=feature] {border-top:0;}
+.articles h3 {font-size:7.2cqw;line-height:1.15;margin:2cqw 0 3cqw;overflow-wrap:anywhere;text-wrap:pretty;}
+.articles p {font:400 4.3cqw/1.7 var(--font-source),sans-serif;margin:0;white-space:pre-line;overflow-wrap:anywhere;}
+.articles li[data-story-layout=feature] h3 {font-size:10cqw;}
+.articles li[data-story-layout=wide] h3 {font-size:8.8cqw;}
+.articles li[data-title-length=long] h3 {font-size:7.4cqw;line-height:1.2;letter-spacing:-.035em;}
+.articles li[data-title-length=extended] h3 {font-size:6.8cqw;line-height:1.25;letter-spacing:-.025em;}
+.articles li[data-story-layout=wide] p {font-size:4.5cqw;}
+.articles li[data-dropcap=true] p::first-letter,.prose[data-dropcap=true]::first-letter {float:left;font:800 17cqw/.85 var(--font-fraunces),Georgia,serif;margin:1cqw 2cqw 0 0;color:#a33528;}
+.articles li[data-dropcap=true] p,.prose[data-dropcap=true] {display:flow-root;}
+@container(max-width:359px) {.articles {grid-template-columns:minmax(0,1fr);}.articles li[data-story-layout=column] h3 {font-size:9cqw;}.articles li[data-story-layout=column] p {font-size:4.5cqw;}}
 .dateRibbon {display:flex;align-items:center;gap:5cqw;margin:6cqw 0;}.dateRibbon strong {font:800 26cqw/.9 var(--font-fraunces),Georgia,serif;letter-spacing:-.06em;}.dateRibbon > span {font:600 4cqw/1.6 var(--font-source),sans-serif;text-transform:uppercase;border-left:1px solid #27241f;padding-left:5cqw;max-width:48cqw;}
 .timer {display:flex;justify-content:space-between;border-top:1px solid #93897a;border-bottom:1px solid #93897a;padding:4cqw 0;margin:6cqw 0;gap:2cqw;}.timer > span {display:flex;flex-direction:column;align-items:center;font:400 3.2cqw/1.4 var(--font-source),sans-serif;min-width:12cqw;}.timer strong {font:700 7.8cqw/1.2 var(--font-fraunces),Georgia,serif;font-variant-numeric:tabular-nums;}
 .eventList article {display:grid;grid-template-columns:10cqw 1fr;gap:4cqw;padding:6cqw 0;border-bottom:1px solid #93897a;}.eventNumber {font:500 italic 7cqw/1 var(--font-playfair),Georgia,serif;color:#a33528;padding-top:1cqw;}.eventList h3 {font-size:9cqw;line-height:1.05;margin:0 0 3cqw;}.eventList h4 {font-size:5.5cqw;line-height:1.2;margin:4cqw 0 2cqw;overflow-wrap:anywhere;}.eventList p {font:400 4.2cqw/1.6 var(--font-source),sans-serif;margin:2cqw 0;overflow-wrap:anywhere;}.eventList .eventDate {font-weight:600;font-size:3.6cqw;}.eventActions {margin:5cqw 0 1cqw;}.eventActions .action {font-size:3.8cqw;padding:3cqw;}.calendar {display:block;font:400 3.5cqw/1.4 var(--font-source),sans-serif;margin-top:4cqw;color:#27241f;text-decoration:underline;text-underline-offset:3px;}
