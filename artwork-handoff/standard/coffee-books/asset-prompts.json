@@ -1,0 +1,87 @@
+{
+  "prompts": {
+    "photo": {
+      "mode": "built-in",
+      "prompt": "Use case: photorealistic-natural. ONE precisely aligned wedding photography contact sheet: 2 equal columns, 3 equal rows, SIX equal square cells, no gaps or borders, portrait canvas 2:3. Reference image is the approved Coffee & Books wedding invitation design board, reference only for identities, outfits and photographic mood. Reconstruct a coherent fictional adult Indonesian couple in a cozy independent bookstore cafe, natural warm daylight, tactile wooden bookshelves, cinematic but honest candid editorial photography. Groom early thirties wavy black hair, brown overshirt over ivory T-shirt. Bride late twenties ivory-beige hijab and modest loose taupe long sleeve blouse. Same two identities and outfits throughout. Cell top-left: couple seated at wooden cafe table, groom left smiling toward bride right, she laughs with hand near chin, two ceramic cappuccinos in foreground, waist-up composition with 10% safe headroom. Cell top-right: groom solo waist-up at bookshelves, smiling looking right, 10% headroom. Cell middle-left: bride solo waist-up near bookshelves, looking left smiling, 10% headroom. Cell middle-right: couple standing together between bookshelves, groom left looking toward bride right who holds a closed book, both heads fully within frame, waist-up with 15% headroom. Cell bottom-left: couple leaning their heads together, groom left and bride right both laughing gently, waist-up in bookstore, 15% headroom, usable wide crop. Cell bottom-right: couple sitting across a cafe table sharing a quiet conversation with two small cups, waist-up, safe headroom. Photograph content only: no text anywhere, no labels, no UI, no stationery, no doodles, no watermarks, no arches, no added floral arrangements. No readable lettering on books or signage. Faces and hands anatomically believable, no illustration."
+    },
+    "cloth": {
+      "mode": "built-in",
+      "prompt": "Use case: stylized-concept. Asset type: one seamless square material tile, text-free production background for Coffee & Books wedding stationery. Straight-on flat scan of fine-woven chocolate espresso brown bookbinding linen cloth #3B2923 with subtle warm reddish-brown undertones, tiny realistic crosshatched cotton fibers, matte tactile old hardback book cloth. Even gentle diffuse lighting, uniform tonal density over entire square, natural fine weave only, no visible large seam. Seamlessly repeatable on all four sides. No lettering, typography, photo, objects, book shape, cover illustration, embossing, ornaments, vignette, gradients, shadows, frame or perspective. Elegant material, not weathered leather, not wood grain. High-resolution texture useful at digital invitation scale."
+    },
+    "books": {
+      "mode": "built-in",
+      "prompt": "Use case: stylized-concept. Asset type: one small isolated transparent raster wedding stationery ornament. Draw a refined stack of three small closed well-loved hardback books in three-quarter view, slightly offset, long horizontal silhouette. Hand-drawn fine espresso-brown ink #5B3B2A with light sepia watercolor shading and visible page-edge lines, warm literary cafe sketch, subtle craftsmanship, airy not cartoon. It will occupy only a tiny lower-right corner of a cream Coffee & Books wedding invitation. Transparent background around entire object, centered with modest clear padding, actual alpha. No readable words, letters, logos, spine titles, ribbon, text, flowers, plant, coffee cup, scenery, frame, paper sheet or heavy cast shadow. Wide object silhouette within square canvas, high-resolution delicate line work."
+    },
+    "cup": {
+      "mode": "built-in",
+      "prompt": "Use case: stylized-concept. Asset type: one isolated transparent raster ornament for Coffee & Books wedding invitation stationery. A tiny elegant ceramic cappuccino cup with handle on right, resting on one simple saucer, three very fine curling steam lines above it. Three-quarter angle. Fine espresso-brown pen-and-ink line drawing #604331 with very light warm sepia wash only; airy understated hand sketch from a literary notebook, no heavy photoreal shading or cartoon. Full silhouette contained with modest clear padding, centered on a square transparent canvas, actual alpha background. It will be used as a very small secondary section-corner accent. No text, logos, coffee beans, leaves, hearts, books, extra cups, scenery, table, paper background, border or cast shadow. The silhouette should be wider than the steam is tall, not an oversized tall steaming mug."
+    },
+    "wide-photo": {
+      "mode": "built-in",
+      "prompt": "Use case: photorealistic-natural. ONE production photo contact sheet with EXACTLY TWO landscape 4:3 photographs stacked vertically, equal cells, no border/gutter/text. Portrait overall canvas 2:3. Input 1 is reference for the same fictional adult Indonesian couple identities and brown overshirt/ivory hijab taupe blouse outfits; input 2 is the Coffee & Books approved design reference. Reconstruct photographs only, not invitation or graphics. Top landscape photograph: candid seated bookstore cafe couple, groom left smiling at bride right with hand near chin, wooden table and TWO ceramic cappuccino cups FULLY visible below them, heads and complete cups comfortably inside the same landscape frame, cozy bookshelves/daylight, waist-up, natural perspective, do not crop the tabletop drinks. Bottom landscape photograph: same couple laughing softly with heads leaning together, groom left and bride right, both heads at similar height, 50mm lifestyle portrait, slightly wider framing with bookshelves. IMPORTANT bottom photo composition: both ENTIRE heads including hair/hijab and chins contained in the central horizontal band y25%-68%, each head small enough to remain intact when cropped into a 2.7:1 horizontal banner. Their hands/bodies may sit below that band. Natural cinematic warm cafe prewedding photography, realistic skin, no cartoon. Same identities as reference. No words, readable book lettering, brands, stationery, ornament, typography, UI or watermark."
+    }
+  },
+  "sources": {
+    "photos": "exec-8ce75adf-e177-4fc6-a575-11ed6834e5e7.png",
+    "cloth": "exec-8912a15d-d329-4402-8e6a-7be6077c0ea6.png",
+    "books": "exec-c5a8e53c-43fb-4d41-89aa-dcd7144107fa.png",
+    "cup": "exec-663616df-73c7-40f3-8d3e-05413b01a3ac.png",
+    "wide": "exec-5b450e9b-3d98-434f-844e-80dfa14237b4.png"
+  },
+  "assets": [
+    {
+      "name": "cloth",
+      "format": "webp",
+      "mediaType": "image/webp",
+      "width": 1000,
+      "height": 1000,
+      "space": "srgb",
+      "channels": 3,
+      "depth": "uchar",
+      "isProgressive": false,
+      "isPalette": false,
+      "hasProfile": false,
+      "hasAlpha": false,
+      "autoOrient": {
+        "width": 1000,
+        "height": 1000
+      }
+    },
+    {
+      "name": "books",
+      "format": "webp",
+      "mediaType": "image/webp",
+      "width": 900,
+      "height": 450,
+      "space": "srgb",
+      "channels": 4,
+      "depth": "uchar",
+      "isProgressive": false,
+      "isPalette": false,
+      "hasProfile": false,
+      "hasAlpha": true,
+      "autoOrient": {
+        "width": 900,
+        "height": 450
+      }
+    },
+    {
+      "name": "cup",
+      "format": "webp",
+      "mediaType": "image/webp",
+      "width": 900,
+      "height": 600,
+      "space": "srgb",
+      "channels": 4,
+      "depth": "uchar",
+      "isProgressive": false,
+      "isPalette": false,
+      "hasProfile": false,
+      "hasAlpha": true,
+      "autoOrient": {
+        "width": 900,
+        "height": 600
+      }
+    }
+  ]
+}

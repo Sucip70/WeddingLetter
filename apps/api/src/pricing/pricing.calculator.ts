@@ -29,7 +29,7 @@ export interface Rates {
   extendPerWeek: number;
   photoPack: number;
   customSong: number;
-  flat: Record<SelectableAddOn, number>;
+  flat: Partial<Record<SelectableAddOn, number>>;
 }
 
 export interface QuoteLine {
@@ -86,6 +86,7 @@ const line = (code: string, label: string, quantity: number, unitPrice: number, 
 const FLAT_LABELS: Record<SelectableAddOn, string> = {
   RSVP_ONLINE: 'RSVP online',
   DIGITAL_ENVELOPE: 'Amplop digital',
+  GUEST_BOOK: 'Buku Tamu + QR Scan',
   CUSTOM_DOMAIN: 'Link/slug custom',
   TRANSLATION_EN: 'Terjemahan Indonesia/Inggris',
 };
@@ -164,7 +165,11 @@ export function quoteNewOrder(input: NewOrderInput): Quote {
   if (packs > 0) lines.push(line(ADDON.PHOTO_PACK_5, `Paket ${PHOTO_PACK_SIZE} foto tambahan`, packs, rates.photoPack));
   if (rentalMbWeeks > 0) lines.push(line(ADDON.MEDIA_RENTAL_WEEK, 'Sewa media besar (MB x minggu)', rentalMbWeeks, rates.rentalPerMbWeek, rentalAmount));
   if (customSongs > 0) lines.push(line(ADDON.CUSTOM_SONG, 'Lagu custom', 1, rates.customSong));
-  for (const code of new Set(input.addOns)) lines.push(line(code, FLAT_LABELS[code], 1, rates.flat[code]));
+  for (const code of new Set(input.addOns)) {
+    const price = rates.flat[code];
+    if (price === undefined) throw new PricingError(`Harga add-on ${code} belum diatur`);
+    lines.push(line(code, FLAT_LABELS[code], 1, price));
+  }
 
   const templatePrice = input.templatePrice;
   const total = lines.reduce((sum, l) => sum + l.amount, 0);

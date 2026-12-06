@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useLayoutEffect } from 'react';
+import { observeRevealElements } from './reveal-observer';
 import type { CSSProperties, ReactNode, RefObject } from 'react';
 import { FloralArch } from './bloom-parts';
 import { GardenFrame } from './garden-parts';
@@ -480,28 +481,11 @@ export function Reveal({ children, delay = 0, className = '', style }: { childre
 }
 
 // Root sudah membawa data-armed dari server (keadaan awal tersembunyi); hook ini menandai elemen .wl-reveal
-// yang masuk layar. Dengan "kurangi gerakan" / tanpa efek semuanya tetap terlihat. `scope` berubah => elemen baru ikut diamati.
+// yang masuk layar, termasuk elemen baru dari editor. Tanpa efek / "kurangi gerakan" semuanya tetap terlihat.
 export function useReveal(rootRef: RefObject<HTMLElement | null>, enabled: boolean, embedded: boolean, scope: string) {
   useLayoutEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    // Tanpa efek atau "kurangi gerakan": tidak ada yang disembunyikan (CSS juga menjaga ini).
-    if (!enabled || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-      root.querySelectorAll('.wl-reveal').forEach((el) => el.classList.add('is-in'));
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-in');
-            io.unobserve(e.target);
-          }
-        }
-      },
-      { root: embedded ? root : null, threshold: 0.1, rootMargin: '0px 0px -5% 0px' },
-    );
-    root.querySelectorAll('.wl-reveal:not(.is-in)').forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    return observeRevealElements(root, { enabled, embedded });
   }, [rootRef, enabled, embedded, scope]);
 }

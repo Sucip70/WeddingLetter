@@ -16,5 +16,22 @@ describe('story editor', () => {
     const html = renderToStaticMarkup(createElement(StoryField, { value, label: 'Cerita kami', onChange: () => undefined }));
     for (const text of ['2022', '2026', 'Pertemuan', 'Menikah', 'Tambah tahun', 'Jadikan satu cerita', 'Naik', 'Turun']) expect(html).toContain(text);
     expect(html).not.toContain('yearly-story');
+    expect(html).toContain('Gunakan teks default');
+  });
+  it('shows newspaper-specific guidance and the same adaptive layout plan as the invitation', () => {
+    const value = serializeYearlyStory([{ year: '2022', title: 'Bertemu', text: 'Sebuah sapa.' }, { year: '2024', title: 'Bersama', text: 'Cerita panjang. '.repeat(20) }, { year: '2026', title: 'Menikah', text: 'Restu keluarga.' }]);
+    const html = renderToStaticMarkup(createElement(StoryField, { value, label: 'Cerita kami', designId: 'berita-bahagia', onChange: () => undefined }));
+    expect(html).toContain('data-story-guide="editorial"');
+    expect(html).toContain('Artikel utama'); expect(html).toContain('Artikel lebar');
+    expect(html).toContain('Gunakan contoh 3 momen');
+    expect(html).toContain('Tulisan panjang tetap utuh');
+    expect(html).toContain('Cerita panjang. '.repeat(20));
+    expect(html).toContain('role="group"');
+  });
+  it('provides journal guidance without promising newspaper columns on other templates', () => {
+    const html = renderToStaticMarkup(createElement(StoryField, { value: 'Cerita kami.', label: 'Cerita kami', designId: 'satin-serenade', onChange: () => undefined }));
+    expect(html).toContain('data-story-guide="journal"');
+    expect(html).not.toContain('Gunakan contoh 3 momen');
+    expect(html).not.toContain('artikel kolom');
   });
 });

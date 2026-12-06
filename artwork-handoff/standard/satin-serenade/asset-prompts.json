@@ -1,0 +1,11 @@
+{
+  "mode": "built-in image_gen",
+  "prompts": {
+    "texture": "Use case: product-mockup. Reusable text-free photographic background texture for a modern intimate wedding photo journal named Satin Serenade. Portrait 2:3 canvas. Pale champagne ivory and muted dusty rose real silk satin, delicate fluid folds concentrated near left and right edges and bottom corners; calm softly luminous light ivory center. Top-down macro fabric detail, refined natural lustre, soft diffuse studio light, subtle woven grain, not plastic or liquid metal. Restrained highlights, no harsh dark creases, no gold foil, no bow, flowers, pearls, people, typography, symbols, logos or watermark. Entire image opaque, no transparency needed. Elegant tactile material, suitable behind a white feed card; never a busy illustration.",
+    "photos": "Use case: photorealistic-natural. Original six-photo contact sheet in TWO columns and THREE rows, equal square photographs with no gutters or graphics. SAME fictional adult Indonesian couple in all six: man neatly styled dark hair wearing cream open-collar shirt and taupe tailored trousers; woman muted dusty-rose satin long-sleeved modest dress and matching dusty-rose hijab. Warm candid contemporary prewedding in a quiet minimalist cream studio with soft linen curtains and pale blush wall, natural window light, authentic intimate youthful expressions, neutral realistic skin texture, no flowers or fantasy. Top-left couple standing close leaning shoulders together smiling, waist-up, faces centrally composed with modest headroom. Top-right man solo waist-up smiling gently. Middle-left woman solo waist-up smiling warmly. Middle-right couple seated close sharing a spontaneous laugh, waist-up. Bottom-left close-up of naturally joined hands and satin sleeves, anatomically natural fingers, no clutter. Bottom-right couple cuddling shoulders, softly smiling toward camera, waist-up, centered faces with enough headroom for wide crops. Photographic diary warmth, subtle analog grain, no watermark, words, handles, logos, jewelry ads or frames. Whole atlas portrait 2:3."
+  },
+  "sources": {
+    "texture": "exec-45523c02-bed8-44ec-8c1a-4c4bab3798a5.png",
+    "photos": "exec-0fbd878d-5385-4308-9ab2-d1d479ed985c.png"
+  }
+}

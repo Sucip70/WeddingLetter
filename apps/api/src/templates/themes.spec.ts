@@ -7,6 +7,23 @@ const HEX = /^#[0-9a-f]{6}$/i;
 describe('registry desain', () => {
   it('hanya memuat desain yang masih memiliki template published', () => {
     expect(DESIGNS.map((x) => x.id)).toEqual([
+      'catatan-kita',
+      'sepucuk-cerita',
+      'satu-frekuensi',
+      'simpul-bahagia',
+      'ruang-temu',
+      'starry-night',
+      'coffee-books',
+      'fairytale',
+      'taman-senja',
+      'meja-kita',
+      'berita-bahagia',
+      'satu-tujuan',
+      'sisi-a-sisi-b',
+      'sketsa-janji',
+      'renda-hening',
+      'pita-merah',
+      'satin-serenade',
       'rustic', 'floral', 'buket', 'garden', 'lavender', 'hortensia', 'marigold', 'elegant', 'wisteria', 'jawa-sekar-keraton', 'pusako-minang', 'horas-nauli', 'pawiwahan-agung', 'hong-xi', 'noor-e-nikah', 'vivaha-rani',
       'galaksi', 'sihir', 'semi', 'panas', 'gugur', 'salju',
     ]);
@@ -31,7 +48,7 @@ describe('registry desain', () => {
 
 describe('paket Basic', () => {
   it('desain Basic ada di registry: rustic, floral, elegant, buket, garden', () => {
-    expect([...BASIC_DESIGN_IDS]).toEqual(['rustic', 'floral', 'elegant', 'buket', 'garden']);
+    expect([...BASIC_DESIGN_IDS]).toEqual(['rustic', 'floral', 'elegant', 'buket', 'garden', 'catatan-kita', 'sepucuk-cerita', 'satu-frekuensi']);
     for (const id of BASIC_DESIGN_IDS) expect(designById(id)).toBeDefined();
   });
 });
@@ -147,8 +164,8 @@ describe('Buket Pengantin', () => {
 
 describe('gerbang pembuka', () => {
   it('setiap desain punya gerbang bawaan yang valid; semua jenis gerbang dipakai minimal satu desain', () => {
-    for (const design of DESIGNS) expect(GATE_KINDS).toContain(design.gate);
-    const used = new Set(DESIGNS.map((x) => x.gate));
+    for (const design of DESIGNS) expect([...GATE_KINDS, 'none']).toContain(design.gate);
+    const used = new Set(DESIGNS.map((x) => x.gate).filter(x => x !== 'none'));
     expect([...used].sort()).toEqual([...GATE_KINDS].sort());
   });
 

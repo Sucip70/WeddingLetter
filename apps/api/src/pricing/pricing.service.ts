@@ -76,6 +76,8 @@ export class PricingService {
       flat: {
         RSVP_ONLINE: price(ADDON.RSVP_ONLINE),
         DIGITAL_ENVELOPE: price(ADDON.DIGITAL_ENVELOPE),
+        // Missing new master data must not break unrelated checkouts during rollout.
+        GUEST_BOOK: rows.get(ADDON.GUEST_BOOK)?.price,
         CUSTOM_DOMAIN: price(ADDON.CUSTOM_DOMAIN),
         TRANSLATION_EN: price(ADDON.TRANSLATION_EN),
       },
@@ -113,6 +115,9 @@ export class PricingService {
     const layout = applyPalette(withCoverLayouts(withLibrary(normalizeLayout(template.layoutSchema, template.category), await this.music.libraryFor(template.tier)), template.tier), input.palette);
 
     const addOns = [...new Set(input.addOns)] as SelectableAddOn[];
+    if (addOns.includes(ADDON.GUEST_BOOK) && layoutIncludes(layout, 'buku_tamu')) {
+      throw new BadRequestException('Buku Tamu + QR Scan sudah termasuk di template ini');
+    }
     if (addOns.includes('RSVP_ONLINE') && layoutIncludes(layout, 'rsvp')) throw new BadRequestException('RSVP sudah termasuk di template ini');
     if (addOns.includes('DIGITAL_ENVELOPE') && layoutIncludes(layout, 'amplop_digital')) {
       throw new BadRequestException('Amplop digital sudah termasuk di template ini');
@@ -127,6 +132,7 @@ export class PricingService {
     const features: InvitationFeatures = {
       rsvp: addOns.includes('RSVP_ONLINE'),
       envelope: addOns.includes('DIGITAL_ENVELOPE'),
+      guestbook: addOns.includes(ADDON.GUEST_BOOK),
       english: addOns.includes('TRANSLATION_EN'),
       ...(input.palette ? { palette: input.palette } : {}),
     };
