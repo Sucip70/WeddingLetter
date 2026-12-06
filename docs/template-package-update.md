@@ -1,5 +1,37 @@
 # Pembaruan paket undangan
 
+## Add-on Buku Tamu + QR Scan — Rp30.000
+
+Kode master data: `GUEST_BOOK`, tipe FLAT (sekali bayar). Tersedia dalam form
+kustomisasi jika template belum menyertakan Buku Tamu. Premium yang sudah
+menyertakannya tidak dikenakan biaya tambahan; API menolak pembelian ganda.
+Pilihan add-on masuk ke perhitungan checkout dan snapshot section `buku_tamu`.
+QR personal serta check-in memakai fitur yang sudah ada; hak akses undangan lama
+tidak dicabut. Add-on ini bukan pembatasan baru untuk akses QR yang sudah tersedia.
+
+Pasang kode API/web lebih dahulu, lalu jalankan dari root repository:
+
+```powershell
+npm.cmd run catalog:guestbook --workspace apps/api -- --apply
+$guestbookRelease = Join-Path (Get-Location) 'output/template-asset-migration/guestbook-addon.json'
+npm.cmd run catalog:check --workspace apps/api -- --file $guestbookRelease
+npm.cmd run catalog:publish --workspace apps/api -- --file $guestbookRelease --publisher-env .env.publisher.staging --target staging --apply
+npm.cmd run catalog:verify --workspace apps/api -- --file $guestbookRelease --publisher-env .env.publisher.staging --target staging --apply
+```
+
+`catalog:guestbook` tanpa `--apply` hanya menyiapkan packet tanpa menulis database.
+Dengan `--apply`, hanya master add-on pada database localhost yang di-upsert.
+Packet ini berisi satu add-on dan nol aset: tidak perlu upload gambar, reset DB,
+seed penuh, atau publish ulang layout template. Backup master add-on remote jika
+kode yang sama sudah ada. `verify --apply` merupakan pemeriksaan read-only.
+
+Setelah staging disetujui, publish packet yang sama ke production menggunakan
+`.env.publisher.production --target production --apply --confirm-production weddingletter.id`
+pada perintah publish dan verify. Token harus milik admin environment tujuan.
+Order dan snapshot undangan lama tetap tidak diubah.
+
+## Harga paket
+
 Harga katalog baru: Basic Rp20.000 (tetap), Standard Rp100.000, Premium Rp200.000.
 Catatan Kita, Sepucuk Cerita, dan Satu Frekuensi mendapat pilihan Standard terpisah;
 Basic tidak diubah menjadi Standard dan tidak dihapus.

@@ -27,6 +27,7 @@ import { RENDA_HENING_TEMPLATE } from "../src/templates/renda-hening.js";
 import { PITA_MERAH_TEMPLATE } from "../src/templates/pita-merah.js";
 import { SATIN_SERENADE_TEMPLATE } from "../src/templates/satin-serenade.js";
 import { PACKAGE_PRICES, STANDARD_SECTIONS, standardLayout } from "../src/templates/package-policy.js";
+import { GUESTBOOK_ADDON } from "../src/pricing/guestbook-addon.js";
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
@@ -131,6 +132,7 @@ function buildTemplates() {
 const templates = buildTemplates();
 
 const addOns = [
+  GUESTBOOK_ADDON,
   { code: "PHOTO_PACK_5", name: "Paket 5 foto tambahan", type: "FLAT" as const, price: 8_000, unit: "paket" },
   { code: "CUSTOM_SONG", name: "Musik custom upload", type: "FLAT" as const, price: 5_000, unit: null },
   { code: "RSVP_ONLINE", name: "RSVP online", type: "FLAT" as const, price: 10_000, unit: null },

@@ -9,7 +9,7 @@ export const MUSIK_SECTION: SectionDef = {
   fields: [{ key: 'lagu', label: 'Lagu latar', type: 'song', required: false }],
 };
 
-export const SELECTABLE = ['RSVP_ONLINE', 'DIGITAL_ENVELOPE', 'TRANSLATION_EN', 'CUSTOM_DOMAIN'] as const;
+export const SELECTABLE = ['RSVP_ONLINE', 'DIGITAL_ENVELOPE', 'GUEST_BOOK', 'TRANSLATION_EN', 'CUSTOM_DOMAIN'] as const;
 export type Selectable = (typeof SELECTABLE)[number];
 
 export const LIMITS = { photoMb: 30, videoMb: 500, songMb: 8, includedPhotoMb: 5, includedVideoMb: 20, maxWeeks: 52, maxFiles: 60 };
