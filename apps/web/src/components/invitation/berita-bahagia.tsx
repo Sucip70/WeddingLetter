@@ -7,6 +7,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import type { CoverProps } from './raster-cover';
 import { formatLocalDate, formatLocalTime, localToInstant, parseLocal } from '../../lib/format';
 import { parseYearlyStory } from '../../lib/invitation-content';
+import { planEditorialStory, storyWordCount } from '../../lib/story-presentation';
 import styles from './berita-bahagia.module.css';
 
 type Lang = 'id' | 'en';
@@ -72,9 +73,11 @@ export function BeritaCouple({ title, people, lang = 'id' }: { title: string; pe
 }
 export function BeritaStory({ title, story, quote }: { title: string; story: string; quote: string }) {
   const entries = parseYearlyStory(story);
+  const articles = entries ? planEditorialStory(entries) : null;
+  if (!quote.trim() && (articles ? !articles.length : !story.trim())) return null;
   return <section className={`${styles.story} wl-block`}><SectionHead label="03 / FEATURE" title={title} />
     {quote && <blockquote>{quote}</blockquote>}
-    {entries ? <ol className={styles.articles}>{entries.map((e, i) => <li className="wl-reveal" key={i}><span className={styles.byline}>{[e.year, String(i + 1).padStart(2, '0')].filter(Boolean).join(' / ')}</span><h3>{e.title || e.year}</h3>{e.text && <p>{e.text}</p>}</li>)}</ol> : <p className={styles.prose}>{story}</p>}
+    {articles ? <ol className={styles.articles}>{articles.map(({ entry: e, sourceIndex, layout, dropCap }, i) => <li className="wl-reveal" key={sourceIndex} data-story-layout={layout} data-title-length={e.title.trim().length > 90 ? 'extended' : e.title.trim().length > 50 ? 'long' : undefined} data-dropcap={dropCap || undefined}><span className={styles.byline}>{[e.year, String(i + 1).padStart(2, '0')].filter(Boolean).join(' / ')}</span>{(e.title || e.year) && <h3>{e.title || e.year}</h3>}{e.text && <p>{e.text}</p>}</li>)}</ol> : story.trim() && <p className={styles.prose} data-dropcap={storyWordCount(story) >= 8 || undefined}>{story}</p>}
   </section>;
 }
 export function beritaCountdownParts(target: string, now: number) {

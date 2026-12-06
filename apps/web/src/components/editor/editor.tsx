@@ -59,7 +59,8 @@ export function Editor({ template, addOns, initialUser, initialPalette, demoPhot
   const price = useMemo(() => Object.fromEntries(addOns.map((a) => [a.code, a.price])) as Record<string, number>, [addOns]);
 
   const [user, setUser] = useState(initialUser);
-  const [data, setData] = useState<InvitationData>(() => initialInvitationContent(template.layout.sections));
+  const previewStory = useMemo(() => sampleView(template.layout).data.cerita, [template.layout]);
+  const [data, setData] = useState<InvitationData>(() => initialInvitationContent(template.layout.sections, previewStory));
   const [weeks, setWeeks] = useState(template.includedWeeks);
   const [selected, setSelected] = useState<Selectable[]>([]);
   const [couponCode, setCouponCode] = useState('');
@@ -215,6 +216,8 @@ export function Editor({ template, addOns, initialUser, initialPalette, demoPhot
   }, []);
 
   const ctx: FieldCtx = {
+    storyDefault: typeof previewStory?.cerita === 'string' ? previewStory.cerita : undefined,
+    storyDesignId: template.layout.theme.motif ?? template.layout.theme.preset,
     data,
     files,
     charges,

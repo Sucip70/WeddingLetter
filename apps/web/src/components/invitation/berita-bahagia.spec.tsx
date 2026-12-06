@@ -50,6 +50,19 @@ describe('Berita Bahagia live stationery', () => {
     expect(beritaCountdownParts('2026-11-28T10:00', Date.parse('2026-12-04T00:00:00Z'))).toEqual([0, 0, 0, 0]);
     expect(beritaCountdownParts('invalid', Date.now())).toBeNull();
   });
+  it('renders long articles full width and omits blank rows without losing user text', () => {
+    const long = 'Kami memilih untuk terus tumbuh bersama. '.repeat(10);
+    const story = JSON.stringify({ type: 'yearly-story', entries: [{ year: '2022', title: 'Bertemu', text: 'Sebuah sapa.' }, { year: '', title: '', text: '' }, { year: '2024', title: 'Perjalanan kami', text: long }, { year: '2026', title: 'Menikah', text: 'Dengan restu keluarga.' }] });
+    const html = renderToStaticMarkup(createElement(BeritaStory, { title: 'Cerita Kami', story, quote: '' }));
+    expect((html.match(/data-story-layout="wide"/g) ?? []).length).toBe(2);
+    expect((html.match(/<li /g) ?? []).length).toBe(3);
+    expect(html).toContain(long);
+    expect(html).not.toContain('data-dropcap');
+    const longTitle = 'Perjalanan panjang untuk saling memahami dan memilih melangkah bersama';
+    const headline = renderToStaticMarkup(createElement(BeritaStory, { title: 'Cerita Kami', story: JSON.stringify({ type: 'yearly-story', entries: [{ year: '2024', title: longTitle, text: long }] }), quote: '' }));
+    expect(headline).toContain('data-title-length="long"'); expect(headline).toContain(longTitle);
+    expect(renderToStaticMarkup(createElement(BeritaStory, { title: 'Cerita Kami', story: JSON.stringify({ type: 'yearly-story', entries: [] }), quote: '' }))).toBe('');
+  });
   it('preserves separate event dates/maps and every uploaded gallery photo', () => {
     const html = renderToStaticMarkup(createElement(BeritaEvents, { title: 'Waktu & Tempat', lang: 'id', mapLabel: 'Lihat Lokasi', calendarLabel: 'Simpan', events: [{ title: 'Akad', when: '2027-11-27T10:00', place: 'Masjid', address: 'Bandung', maps: 'https://maps.google.com/a', calendar: 'https://calendar.google.com/a' }, { title: 'Resepsi', when: '2027-11-28T12:00', place: 'Gedung', address: 'Jakarta', maps: 'https://maps.google.com/b', calendar: '' }] }));
     for (const value of ['28 November 2027', 'Bandung', 'Jakarta', 'https://maps.google.com/a', 'https://maps.google.com/b', 'https://calendar.google.com/a']) expect(html).toContain(value);
