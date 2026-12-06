@@ -52,7 +52,17 @@ export function groupByDesign(all: Template[]): DesignEntry[] {
       [entries[a], entries[b]] = [entries[b], entries[a]];
     }
   }
-  return entries;
+  // Explicit catalog positions override legacy slots and categories. Old packets
+  // without positions retain their existing order; ties are stable across databases.
+  const rank = (entry: DesignEntry) => {
+    const orders = entry.rows.flatMap(row => typeof row.catalogOrder === 'number' ? [row.catalogOrder] : []);
+    return orders.length ? Math.min(...orders) : Infinity;
+  };
+  return entries.sort((a, b) => {
+    const left = rank(a), right = rank(b);
+    if (left !== right) return left < right ? -1 : 1;
+    return Number.isFinite(left) ? a.key.localeCompare(b.key) : 0;
+  });
 }
 
 // Home previews and links must use selected tiers only. The full catalog still
