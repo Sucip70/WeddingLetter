@@ -34,6 +34,7 @@
     "catalog:release": "tsx scripts/catalog.ts release",
     "catalog:packages": "tsx scripts/update-template-packages.ts",
     "catalog:guestbook": "tsx scripts/guestbook-addon.ts",
+    "promo:samples": "tsx scripts/promo-samples.ts",
     "catalog:commercial-release": "tsx scripts/catalog.ts commercial-release",
     "catalog:check": "tsx scripts/catalog.ts check",
     "catalog:sync": "tsx scripts/catalog.ts sync",

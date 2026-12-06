@@ -1,5 +1,6 @@
 import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { DAY_MS, PENDING_ORDER_TTL_HOURS, REMINDER_DAYS_BEFORE_EXPIRY } from '../config/constants.js';
+import { CUSTOMER_ORDERS } from '../templates/promo-sample.js';
 import { LifecycleService } from '../invitations/lifecycle.service.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
 import { OrdersService } from '../orders/orders.service.js';
@@ -63,6 +64,7 @@ export class MaintenanceService implements OnModuleInit, OnModuleDestroy {
     const due = await this.prisma.invitation.findMany({
       where: {
         status: 'ACTIVE',
+        order: CUSTOMER_ORDERS,
         reminderSentAt: null,
         expiresAt: { gt: now, lte: new Date(now.getTime() + REMINDER_DAYS_BEFORE_EXPIRY * DAY_MS) },
       },
@@ -81,7 +83,7 @@ export class MaintenanceService implements OnModuleInit, OnModuleDestroy {
 
   private async sendDraftReminders(now: Date) {
     const due = await this.prisma.order.findMany({
-      where: { kind: 'NEW', status: 'PAID', draftExpiresAt: { gt: now, lte: new Date(now.getTime() + 14 * DAY_MS) }, invitation: { status: 'DRAFT', publishedAt: null } },
+        where: { ...CUSTOMER_ORDERS, kind: 'NEW', status: 'PAID', draftExpiresAt: { gt: now, lte: new Date(now.getTime() + 14 * DAY_MS) }, invitation: { status: 'DRAFT', publishedAt: null } },
       include: { user: true, invitation: true },
     });
     let sent = 0;

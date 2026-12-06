@@ -8,6 +8,7 @@ import { EXT_BY_TYPE, newId } from '../orders/orders.service.js';
 import { PaymentsService } from '../payments/payments.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { StorageService } from '../storage/storage.service.js';
+import { CUSTOMER_ORDERS } from '../templates/promo-sample.js';
 import { adminAssetKey } from '../storage/storage-keys.js';
 import { SECTION_REGISTRY, normalizeLayout, toAuthoring } from '../templates/layout.js';
 import { artworkManifestSchema } from '../templates/artwork.js';
@@ -70,13 +71,13 @@ export class AdminService {
     const since = new Date(now.getTime() - 30 * DAY_MS);
     const soon = new Date(now.getTime() + 7 * DAY_MS);
     const [paid, paid30, orderGroups, invitationGroups, users, expiringSoon, awaitingPublish] = await Promise.all([
-      this.prisma.order.aggregate({ where: { status: 'PAID' }, _sum: { totalAmount: true }, _count: true }),
-      this.prisma.order.aggregate({ where: { status: 'PAID', paidAt: { gte: since } }, _sum: { totalAmount: true }, _count: true }),
-      this.prisma.order.groupBy({ by: ['status'], _count: true }),
-      this.prisma.invitation.groupBy({ by: ['status'], _count: true }),
+      this.prisma.order.aggregate({ where: { ...CUSTOMER_ORDERS, status: 'PAID' }, _sum: { totalAmount: true }, _count: true }),
+      this.prisma.order.aggregate({ where: { ...CUSTOMER_ORDERS, status: 'PAID', paidAt: { gte: since } }, _sum: { totalAmount: true }, _count: true }),
+      this.prisma.order.groupBy({ by: ['status'], where: CUSTOMER_ORDERS, _count: true }),
+      this.prisma.invitation.groupBy({ by: ['status'], where: { order: CUSTOMER_ORDERS }, _count: true }),
       this.prisma.user.count(),
-      this.prisma.invitation.count({ where: { status: 'ACTIVE', expiresAt: { gte: now, lte: soon } } }),
-      this.prisma.invitation.count({ where: { status: 'DRAFT', order: { status: 'PAID' } } }),
+      this.prisma.invitation.count({ where: { status: 'ACTIVE', order: CUSTOMER_ORDERS, expiresAt: { gte: now, lte: soon } } }),
+      this.prisma.invitation.count({ where: { status: 'DRAFT', order: { ...CUSTOMER_ORDERS, status: 'PAID' } } }),
     ]);
     return {
       revenue: { total: paid._sum.totalAmount ?? 0, orders: paid._count, last30Days: paid30._sum.totalAmount ?? 0, orders30Days: paid30._count },
