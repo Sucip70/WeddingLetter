@@ -103,6 +103,30 @@ export function templateFeatures(t: Pick<Template, 'layout' | 'includedWeeks'>) 
   return features;
 }
 
+// Package comparisons summarize every design, not whichever template comes first.
+// Design-specific details remain available through templateFeatures on template pages.
+export function packageFeatures(rows: Pick<Template, 'layout' | 'includedWeeks'>[]): string[] {
+  if (!rows.length) return [];
+  const features: string[] = [];
+  const allHave = (id: string) => rows.every(t => t.layout.sections.some(s => s.id === id));
+  if (allHave('galeri')) {
+    const photos = rows.map(t => t.layout.galeri.maxPhotos);
+    const videos = rows.map(t => t.layout.galeri.maxVideos);
+    const range = (values: number[]) => Math.min(...values) === Math.max(...values) ? `${values[0]}` : `${Math.min(...values)}–${Math.max(...values)}`;
+    features.push(`Galeri hingga ${range(photos)} foto${Math.max(...videos) > 0 ? ` + ${range(videos)} video` : ''}`);
+  }
+  if (rows.every(t => t.layout.musik.allowed)) features.push('Musik latar');
+  const effects = new Set(rows.map(t => t.layout.theme.fx));
+  if (effects.size === 1) features.push(FX_LABEL[rows[0].layout.theme.fx]);
+  else features.push('Animasi sesuai desain pilihan');
+  const hasGate = rows.map(t => !!t.layout.theme.gate && t.layout.theme.gate !== 'none');
+  if (hasGate.some(Boolean)) features.push(hasGate.every(Boolean) ? 'Gerbang animasi sesuai desain' : 'Gerbang animasi pada desain tertentu');
+  for (const id of ['cerita', 'countdown', 'rsvp', 'amplop_digital', 'buku_tamu']) if (allHave(id)) features.push(SECTION_LABEL[id]!);
+  const weeks = rows.map(t => t.includedWeeks);
+  features.push(Math.min(...weeks) === Math.max(...weeks) ? `Masa aktif ${weeks[0]} minggu` : `Masa aktif ${Math.min(...weeks)}–${Math.max(...weeks)} minggu, sesuai desain`);
+  return features;
+}
+
 // Deskripsi add-on untuk halaman harga.
 export const ADDON_DESC: Record<string, string> = {
   PHOTO_PACK_5: 'Foto galeri di atas kuota template, per paket 5 foto (maks. 5 MB per foto).',
