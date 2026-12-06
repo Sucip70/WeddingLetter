@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Alert, Badge, Card, LinkButton, PageHeader } from '@/components/ui';
-import { ADDON_DESC, TIER_LABEL, getAddOns, getTemplates, templateFeatures } from '@/lib/catalog';
+import { ADDON_DESC, TIER_LABEL, getAddOns, getTemplates, packageFeatures } from '@/lib/catalog';
 import { rupiah } from '@/lib/format';
 import type { AddOn, Template } from '@/lib/types';
 import { RentalCalculator } from './rental-calculator';
@@ -21,7 +21,7 @@ export default async function PricingPage() {
   const tiers = (['BASIC', 'STANDARD', 'PREMIUM'] as const)
     .map((tier) => {
       const rows = templates.filter((t) => t.tier === tier);
-      return { t: rows[0]!, designs: new Set(rows.map((r) => r.design?.id ?? r.id)).size };
+      return { t: rows[0]!, features: packageFeatures(rows), designs: new Set(rows.map((r) => r.design?.id ?? r.id)).size };
     })
     .filter((x) => x.t);
   const rate = addOns.find((a) => a.code === 'MEDIA_RENTAL_WEEK')?.price ?? 700;
@@ -36,7 +36,7 @@ export default async function PricingPage() {
         <h2 id="tpl" className="font-display text-2xl text-ink">Template</h2>
         <p className="mt-1 text-sm text-ink-soft">Sekali bayar, harga sama untuk semua desain di paket yang sama. Sudah termasuk kuota foto dan masa aktif awal.</p>
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {tiers.map(({ t, designs }) => (
+          {tiers.map(({ t, designs, features }) => (
             <Card key={t.id} className="flex flex-col p-6">
               <div className="flex items-center justify-between gap-3">
                 <p className="font-semibold text-ink">Paket {TIER_LABEL[t.tier]}</p>
@@ -44,13 +44,14 @@ export default async function PricingPage() {
               </div>
               <p className="mt-3 font-display text-4xl text-rose">{rupiah(t.price)}</p>
               <ul className="mt-4 flex-1 space-y-1.5 text-sm text-ink-soft">
-                {templateFeatures(t).map((f) => <li key={f}>✓ {f}</li>)}
+                {features.map((f) => <li key={f}>✓ {f}</li>)}
               </ul>
               <LinkButton href={`/templates?tier=${t.tier.toLowerCase()}`} variant="secondary" size="sm" className="mt-5">Lihat desain {TIER_LABEL[t.tier]}</LinkButton>
             </Card>
           ))}
         </div>
-        <p className="mt-4 text-sm text-ink-soft">Butuh desain khusus di atas Premium? Pilih <Link href="/#faq" className="font-medium text-rose">jalur custom</Link> (mulai Rp500.000, dikerjakan tim kami).</p>
+        <p className="mt-4 text-sm text-ink-soft">Pilihan warna, komposisi sampul, dan bentuk animasi mengikuti desain yang dipilih. Lihat demo desain sebelum memesan.</p>
+        <p className="mt-2 text-sm text-ink-soft">Butuh desain khusus di atas Premium? Pilih <Link href="/#faq" className="font-medium text-rose">jalur custom</Link> (mulai Rp500.000, dikerjakan tim kami).</p>
       </section>
 
       <section className="mt-16" aria-labelledby="addon">

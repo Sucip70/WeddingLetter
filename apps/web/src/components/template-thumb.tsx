@@ -1,5 +1,7 @@
 'use client';
 
+import { TemplateAssetsProvider } from './invitation/template-assets';
+
 // Client Component: CoverLayout (cover.tsx) dan orn.Corner/orn.Divider dirender di sini bersama-sama sebagai
 // satu pohon client, menghindari batas Server/Client di tengah (fungsi komponen & elemen React yang dikirim
 // lewat props tidak aman melewati batas itu). Dipanggil dari Server Component (halaman katalog) seperti biasa.
@@ -29,6 +31,23 @@ import { wisteriaPalette } from './invitation/wisteria-stationery';
 import { marigoldPalette } from './invitation/marigold-stationery';
 import { gardenPalette } from './invitation/garden-stationery';
 import { HortensiaCover, hortensiaPalette } from './invitation/hortensia-stationery';
+import { CatatanCover } from './invitation/catatan-kita';
+import { SepucukCover } from './invitation/sepucuk-cerita';
+import { FrekuensiCover } from './invitation/satu-frekuensi';
+import { SimpulCover } from './invitation/simpul-bahagia';
+import { RuangCover } from './invitation/ruang-temu';
+import { StarryCover } from './invitation/starry-night';
+import { CoffeeCover } from './invitation/coffee-books';
+import { FairyCover } from './invitation/fairytale';
+import { SenjaCover } from './invitation/taman-senja';
+import { MejaCover } from './invitation/meja-kita';
+import { BeritaCover } from './invitation/berita-bahagia';
+import { TujuanCover } from './invitation/satu-tujuan';
+import { SisiCover } from './invitation/sisi-a-sisi-b';
+import { SketsaCover } from './invitation/sketsa-janji';
+import { RendaCover } from './invitation/renda-hening';
+import { PitaCover } from './invitation/pita-merah';
+import { SatinCover } from './invitation/satin-serenade';
 
 // Miniatur sampul template (statis, ringan) untuk kartu katalog. Memakai motif desain: ornamen sudut,
 // pola latar, dan font judul yang sama dengan undangan sungguhan.
@@ -36,7 +55,11 @@ import { HortensiaCover, hortensiaPalette } from './invitation/hortensia-station
 // Bila template punya pilihan tata letak sampul (Standard/Premium, `coverLayouts`) dan foto demo (`photos`) tersedia, kartu
 // memakai tata letak yang sama dengan demo template & editor: `coverDefault` pilihan admin, kalau kosong yang khusus tema,
 // kalau tidak ada "Foto berbingkai". Tanpa foto (atau layout = "ornamen") jatuh ke tampilan ornamen statis.
-export function TemplateThumb({
+export function TemplateThumb(props: Parameters<typeof TemplateThumbContent>[0]) {
+  return <TemplateAssetsProvider manifest={props.designAssets}><TemplateThumbContent {...props} /></TemplateAssetsProvider>;
+}
+
+function TemplateThumbContent({
   theme,
   imageUrl,
   className = '',
@@ -45,6 +68,7 @@ export function TemplateThumb({
   photos,
   samplePhotos,
   artwork,
+  designAssets,
   phone = false,
 }: {
   theme: Theme;
@@ -55,6 +79,7 @@ export function TemplateThumb({
   photos?: DemoPhotos;
   samplePhotos?: Layout['samplePhotos'];
   artwork?: Layout['artwork'];
+  designAssets?: Layout['designAssets'];
   // true = ukuran sampul ponsel sungguhan (font, sudut, tombol sama dengan undangan; wadah harus ±390px lebar lalu diskalakan,
   // lihat katalog). false = miniatur sangat kecil (daftar admin, beranda) dengan ukuran dikecilkan.
   phone?: boolean;
@@ -62,6 +87,76 @@ export function TemplateThumb({
   seed?: string;
 }) {
   const liveCultural = usesLiveCulturalThumbnail(artwork?.designId, theme);
+  if ((theme.motif ?? theme.preset) === 'satin-serenade') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos, designAssets }, photos);
+    return <div className={`relative h-full w-full ${className}`}><SatinCover kind={defaultCoverLayout(coverLayouts.length ? coverLayouts : ['bingkai'], coverDefault ?? 'bingkai')} thumbnail decorative animated={false} photo={demo.cover} groom={demo.groom} bride={demo.bride} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;
+  }
+  if ((theme.motif ?? theme.preset) === 'pita-merah') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos, designAssets }, photos);
+    return <div className={`relative h-full w-full ${className}`}><PitaCover kind={defaultCoverLayout(coverLayouts.length ? coverLayouts : ['bingkai'], coverDefault ?? 'bingkai')} thumbnail decorative animated={false} photo={demo.cover} groom={demo.groom} bride={demo.bride} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;
+  }
+  if ((theme.motif ?? theme.preset) === 'renda-hening') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos, designAssets }, photos);
+    return <div className={`relative h-full w-full ${className}`}><RendaCover kind={defaultCoverLayout(coverLayouts.length ? coverLayouts : ['bingkai'], coverDefault ?? 'bingkai')} thumbnail decorative animated={false} photo={demo.cover} groom={demo.groom} bride={demo.bride} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;
+  }
+  if ((theme.motif ?? theme.preset) === 'sketsa-janji') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos, designAssets }, photos);
+    return <div className={`relative h-full w-full ${className}`}><SketsaCover kind={defaultCoverLayout(coverLayouts.length ? coverLayouts : ['bingkai'], coverDefault ?? 'bingkai')} thumbnail decorative animated={false} photo={demo.cover} groom={demo.groom} bride={demo.bride} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;
+  }
+  if ((theme.motif ?? theme.preset) === 'sisi-a-sisi-b') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos, designAssets }, photos);
+    return <div className={`relative h-full w-full ${className}`}><SisiCover kind={defaultCoverLayout(coverLayouts.length ? coverLayouts : ['bingkai'], coverDefault ?? 'bingkai')} thumbnail decorative animated={false} photo={demo.cover} groom={demo.groom} bride={demo.bride} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;
+  }
+  if ((theme.motif ?? theme.preset) === 'satu-tujuan') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos, designAssets }, photos);
+    return <div className={`relative h-full w-full ${className}`}><TujuanCover kind={defaultCoverLayout(coverLayouts.length ? coverLayouts : ['bingkai'], coverDefault ?? 'bingkai')} thumbnail decorative animated={false} photo={demo.cover} groom={demo.groom} bride={demo.bride} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;
+  }
+  if ((theme.motif ?? theme.preset) === 'berita-bahagia') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos, designAssets }, photos);
+    return <div className={`relative h-full w-full ${className}`}><BeritaCover kind={defaultCoverLayout(coverLayouts.length ? coverLayouts : ['bingkai'], coverDefault ?? 'bingkai')} thumbnail decorative animated={false} photo={demo.cover} groom={demo.groom} bride={demo.bride} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;
+  }
+  if ((theme.motif ?? theme.preset) === 'meja-kita') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos, designAssets }, photos);
+    return <div className={`relative h-full w-full ${className}`}><MejaCover kind={defaultCoverLayout(coverLayouts.length ? coverLayouts : ['ornamen'], coverDefault ?? 'ornamen')} thumbnail decorative animated={false} photo={demo.cover} groom={demo.groom} bride={demo.bride} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;
+  }
+  if ((theme.motif ?? theme.preset) === 'taman-senja') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos, designAssets }, photos);
+    return <div className={`relative h-full w-full ${className}`}><SenjaCover kind={defaultCoverLayout(coverLayouts.length ? coverLayouts : ['ornamen'], coverDefault ?? 'ornamen')} thumbnail decorative animated={false} photo={demo.cover} groom={demo.groom} bride={demo.bride} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;
+  }
+  if ((theme.motif ?? theme.preset) === 'fairytale') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos, designAssets }, photos);
+    return <div className={`relative h-full w-full ${className}`}><FairyCover kind={defaultCoverLayout(coverLayouts, coverDefault)} thumbnail decorative animated={false} photo={demo.cover} groom={demo.groom} bride={demo.bride} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;
+  }
+  if ((theme.motif ?? theme.preset) === 'coffee-books') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos, designAssets }, photos);
+    return <div className={`relative h-full w-full ${className}`}><CoffeeCover kind={defaultCoverLayout(coverLayouts, coverDefault)} thumbnail decorative animated={false} photo={demo.cover} groom={demo.groom} bride={demo.bride} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Cerita Kami" /></div>;
+  }
+  if ((theme.motif ?? theme.preset) === 'starry-night') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos, designAssets }, photos);
+    return <div className={`relative h-full w-full ${className}`}><StarryCover kind={defaultCoverLayout(coverLayouts, coverDefault)} thumbnail decorative animated={false} photo={demo.cover} groom={demo.groom} bride={demo.bride} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;
+  }
+  if ((theme.motif ?? theme.preset) === 'ruang-temu') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos, designAssets }, photos);
+    return <div className={`relative h-full w-full ${className}`}><RuangCover kind={defaultCoverLayout(coverLayouts, coverDefault)} thumbnail decorative animated={false} photo={demo.cover} groom={demo.groom} bride={demo.bride} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;
+  }
+  if ((theme.motif ?? theme.preset) === 'simpul-bahagia') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos, designAssets }, photos);
+    return <div className={`relative h-full w-full ${className}`}><SimpulCover kind={defaultCoverLayout(coverLayouts, coverDefault)} thumbnail decorative animated={false} photo={demo.cover} groom={demo.groom} bride={demo.bride} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;
+  }
+  if ((theme.motif ?? theme.preset) === 'satu-frekuensi') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos, designAssets }, photos);
+    return <div className={`relative h-full w-full ${className}`}><FrekuensiCover thumbnail decorative animated={false} photo={demo.cover} photos={[demo.gallery1, demo.gallery2, demo.gallery3, demo.gallery4].filter(Boolean)} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;
+  }
+  if ((theme.motif ?? theme.preset) === 'sepucuk-cerita') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos, designAssets }, photos);
+    return <div className={`relative h-full w-full ${className}`}><SepucukCover thumbnail decorative animated={false} photo={demo.cover} kicker="Undangan Pernikahan" names="Andi & Sinta" dateText="28 . 11 . 2026" guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;
+  }
+  if ((theme.motif ?? theme.preset) === 'catatan-kita') {
+    const demo = resolveTemplateSamplePhotos({ theme, samplePhotos, designAssets }, photos);
+    return <div className={`relative h-full w-full ${className}`}><CatatanCover thumbnail decorative animated={false}
+      photo={demo.cover} secondary={demo.gallery1} kicker="sebuah cerita tentang kita" names="Andi & Sinta" dateText="28 NOVEMBER 2026"
+      guest={{ dear: 'Kepada Yth.', name: 'Bapak/Ibu Rahmat & Keluarga' }} openLabel="Buka Undangan" /></div>;
+  }
   const wisteria = (theme.motif ?? theme.preset) === 'wisteria';
   const marigold = (theme.motif ?? theme.preset) === 'marigold';
   const serambi = (theme.motif ?? theme.preset) === 'garden';
@@ -73,7 +168,7 @@ export function TemplateThumb({
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={imageUrl} alt="" className={`h-full w-full ${imageFit} ${className}`} />;
   }
-  const effectivePhotos = resolveTemplateSamplePhotos({ artwork, samplePhotos, theme }, photos);
+  const effectivePhotos = resolveTemplateSamplePhotos({ artwork, samplePhotos, theme, designAssets }, photos);
   if (lavender) {
     const kind = coverLayouts.length ? resolveCover(defaultCoverLayout(coverLayouts, coverDefault), effectivePhotos) : 'ornamen';
     const BotanicalCover = hortensia ? HortensiaCover : LavenderCover;

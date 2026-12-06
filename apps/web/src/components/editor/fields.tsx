@@ -14,6 +14,8 @@ import { StoryField } from './story-field';
 import { DEFAULT_INVITATION_TEXT } from '@/lib/invitation-content';
 
 export interface FieldCtx {
+  storyDefault?: string;
+  storyDesignId?: string;
   data: InvitationData;
   files: Record<string, LocalFile>;
   charges: Record<string, MediaCharge>;
@@ -287,7 +289,7 @@ export function FieldInput({ section, field, ctx }: { section: string; field: Fi
   const text = typeof v === 'string' ? v : '';
   const error = ctx.errors[`${section}.${field.key}`];
   const set = (val: string) => ctx.onChange(section, field.key, val);
-  if (section === 'cerita' && field.key === 'cerita') return <StoryField value={text} label={field.label} required={field.required} maxLength={field.maxLength} error={error} onChange={set} />;
+  if (section === 'cerita' && field.key === 'cerita') return <StoryField value={text} label={field.label} required={field.required} maxLength={field.maxLength} error={error} onChange={set} designId={ctx.storyDesignId} defaultValue={ctx.storyDefault} />;
 
   switch (field.type) {
     case 'text':

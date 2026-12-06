@@ -34,7 +34,7 @@ export interface InvitationView {
   slug: string;
   status: string;
   templateName: string;
-  layout: { theme: TemplateLayout['theme']; sections: SectionDef[]; musik: { presets: { name: string; url: string }[] }; coverLayouts: string[]; artwork?: TemplateLayout['artwork'] };
+  layout: { theme: TemplateLayout['theme']; sections: SectionDef[]; musik: { presets: { name: string; url: string }[] }; coverLayouts: string[]; artwork?: TemplateLayout['artwork']; designAssets?: TemplateLayout['designAssets'] };
   features: InvitationFeatures;
   data: Invitation['data'];
   media: Record<string, { url: string; type: string }>;
@@ -97,13 +97,13 @@ export class InvitationsService {
       templateName: inv.template.name,
       data: inv.data,
       features: inv.features as InvitationFeatures,
-      layout: { theme: layout.theme, sections: layout.sections, galeri: layout.galeri, musik: layout.musik, palettes: layout.palettes ?? [], coverLayouts: layout.coverLayouts ?? [], artwork: layout.artwork },
+      layout: { theme: layout.theme, sections: layout.sections, galeri: layout.galeri, musik: layout.musik, palettes: layout.palettes ?? [], coverLayouts: layout.coverLayouts ?? [], artwork: layout.artwork, designAssets: layout.designAssets },
       publishedAt: inv.publishedAt,
       expiresAt: inv.expiresAt,
       pausedAt: inv.pausedAt,
       remainingDays: inv.remainingDays,
       viewCount: inv.viewCount,
-      order: { id: inv.order.id, status: inv.order.status, paidAt: inv.order.paidAt, activeWeeks: inv.order.activeWeeks, totalAmount: inv.order.totalAmount },
+      order: { id: inv.order.id, status: inv.order.status, paidAt: inv.order.paidAt, activeWeeks: inv.order.activeWeeks, totalAmount: inv.order.totalAmount, draftExpiresAt: inv.order.draftExpiresAt },
       // Refund penuh: hanya sebelum publish & dalam jendela waktu (ditangani admin/CS).
       refundEligible:
         inv.order.status === 'PAID' && !inv.publishedAt && !!inv.order.paidAt && now - inv.order.paidAt.getTime() <= REFUND_WINDOW_HOURS * 3600 * 1000,
@@ -258,7 +258,7 @@ export class InvitationsService {
       slug: inv.slug,
       status: inv.status,
       templateName: inv.template.name,
-      layout: { theme: layout.theme, sections: layout.sections, musik: { presets: layout.musik?.presets ?? [] }, coverLayouts: layout.coverLayouts ?? [], artwork: layout.artwork },
+      layout: { theme: layout.theme, sections: layout.sections, musik: { presets: layout.musik?.presets ?? [] }, coverLayouts: layout.coverLayouts ?? [], artwork: layout.artwork, designAssets: layout.designAssets },
       features: inv.features as InvitationFeatures,
       data: inv.data,
       media: Object.fromEntries(media.map((m) => [m.id, { url: this.storage.publicUrl(m.storageKey), type: m.type }])),

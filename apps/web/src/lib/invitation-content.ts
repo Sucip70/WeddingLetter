@@ -8,11 +8,16 @@ export const DEFAULT_INVITATION_TEXT = {
   rsvp: { pengantar: 'Kehadiran dan doa restu Anda sangat berarti bagi kami. Mohon konfirmasikan kehadiran Anda melalui formulir berikut.' },
 } as const;
 
-export function initialInvitationContent(sections: SectionDef[]): InvitationData {
+export function initialInvitationContent(sections: SectionDef[], previewStory?: InvitationData[string]): InvitationData {
   const data: InvitationData = {};
   for (const section of sections) for (const field of section.fields) {
     const defaults = DEFAULT_INVITATION_TEXT[section.id as keyof typeof DEFAULT_INVITATION_TEXT] as Record<string, string> | undefined;
-    if (defaults?.[field.key]) data[section.id] = { ...data[section.id], [field.key]: defaults[field.key] };
+    const preview = section.id === 'cerita' ? previewStory?.[field.key] : undefined;
+    // Catalog previews omit empty text fields; keep these empty instead of adding a generic quote.
+    const value = section.id === 'cerita' && previewStory
+      ? typeof preview === 'string' ? preview : defaults?.[field.key] !== undefined ? '' : undefined
+      : defaults?.[field.key];
+    if (value !== undefined) data[section.id] = { ...data[section.id], [field.key]: value };
   }
   return data;
 }

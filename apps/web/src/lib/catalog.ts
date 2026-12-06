@@ -40,14 +40,25 @@ export function groupByDesign(all: Template[]): DesignEntry[] {
     const i = GROUP_ORDER.indexOf(g as ThemeGroup);
     return i === -1 ? GROUP_ORDER.length : i;
   };
-  return [...map.values()]
+  const entries = [...map.values()]
     .map((e) => ({ ...e, rows: e.rows.sort((a, b) => a.price - b.price) }))
     .sort((a, b) => groupRank(a.group) - groupRank(b.group));
+  // Tukar slot katalog, bukan identitas, harga, atau timestamp template.
+  // Bila salah satu desain tidak tersedia, pertahankan urutan yang ada.
+  for (const [first, second] of [['satin-serenade', 'marigold'], ['pita-merah', 'hortensia']]) {
+    const a = entries.findIndex((e) => e.key === first);
+    const b = entries.findIndex((e) => e.key === second);
+    if (a !== -1 && b !== -1 && entries[a].group === entries[b].group) {
+      [entries[a], entries[b]] = [entries[b], entries[a]];
+    }
+  }
+  return entries;
 }
 
-// One card per selected design; preserve all its published tiers and starting price.
+// Home previews and links must use selected tiers only. The full catalog still
+// groups every published tier through groupByDesign without this filtering.
 export function homeShowcase(all: Template[]): DesignEntry[] {
-  const ranked = groupByDesign(all.filter((t) => t.status === 'PUBLISHED'))
+  const ranked = groupByDesign(all.filter((t) => t.status === 'PUBLISHED' && t.showOnHome))
     .flatMap((entry) => {
       const selected = entry.rows.filter((t) => t.showOnHome);
       return selected.length ? [{ entry, order: Math.min(...selected.map((t) => t.homeOrder ?? 0)) }] : [];
@@ -73,7 +84,7 @@ const SECTION_LABEL: Record<string, string> = {
   countdown: 'Hitung mundur',
   rsvp: 'RSVP online',
   amplop_digital: 'Amplop digital',
-  buku_tamu: 'Buku tamu',
+  buku_tamu: 'Buku Tamu + QR Scan',
 };
 
 // Ringkasan fitur template untuk kartu & halaman detail.
@@ -92,12 +103,37 @@ export function templateFeatures(t: Pick<Template, 'layout' | 'includedWeeks'>) 
   return features;
 }
 
+// Package comparisons summarize every design, not whichever template comes first.
+// Design-specific details remain available through templateFeatures on template pages.
+export function packageFeatures(rows: Pick<Template, 'layout' | 'includedWeeks'>[]): string[] {
+  if (!rows.length) return [];
+  const features: string[] = [];
+  const allHave = (id: string) => rows.every(t => t.layout.sections.some(s => s.id === id));
+  if (allHave('galeri')) {
+    const photos = rows.map(t => t.layout.galeri.maxPhotos);
+    const videos = rows.map(t => t.layout.galeri.maxVideos);
+    const range = (values: number[]) => Math.min(...values) === Math.max(...values) ? `${values[0]}` : `${Math.min(...values)}–${Math.max(...values)}`;
+    features.push(`Galeri hingga ${range(photos)} foto${Math.max(...videos) > 0 ? ` + ${range(videos)} video` : ''}`);
+  }
+  if (rows.every(t => t.layout.musik.allowed)) features.push('Musik latar');
+  const effects = new Set(rows.map(t => t.layout.theme.fx));
+  if (effects.size === 1) features.push(FX_LABEL[rows[0].layout.theme.fx]);
+  else features.push('Animasi sesuai desain pilihan');
+  const hasGate = rows.map(t => !!t.layout.theme.gate && t.layout.theme.gate !== 'none');
+  if (hasGate.some(Boolean)) features.push(hasGate.every(Boolean) ? 'Gerbang animasi sesuai desain' : 'Gerbang animasi pada desain tertentu');
+  for (const id of ['cerita', 'countdown', 'rsvp', 'amplop_digital', 'buku_tamu']) if (allHave(id)) features.push(SECTION_LABEL[id]!);
+  const weeks = rows.map(t => t.includedWeeks);
+  features.push(Math.min(...weeks) === Math.max(...weeks) ? `Masa aktif ${weeks[0]} minggu` : `Masa aktif ${Math.min(...weeks)}–${Math.max(...weeks)} minggu, sesuai desain`);
+  return features;
+}
+
 // Deskripsi add-on untuk halaman harga.
 export const ADDON_DESC: Record<string, string> = {
   PHOTO_PACK_5: 'Foto galeri di atas kuota template, per paket 5 foto (maks. 5 MB per foto).',
   CUSTOM_SONG: 'Unggah lagu pilihan Anda sendiri (maks. 8 MB, 1 lagu).',
   RSVP_ONLINE: 'Tamu bisa konfirmasi hadir langsung dari undangan. Gratis di template yang sudah menyertakannya.',
   DIGITAL_ENVELOPE: 'Rekening / e-wallet untuk tanda kasih digital. Gratis di template Premium.',
+  GUEST_BOOK: 'Ucapan dan doa dari tamu, QR personal tamu, serta scan kehadiran di hari acara. Sudah termasuk jika template menyediakan Buku Tamu.',
   CUSTOM_DOMAIN: 'Link undangan pendek pilihan Anda, mis. weddingletter.id/u/andi-sinta.',
   TRANSLATION_EN: 'Tombol ganti bahasa Indonesia ↔ Inggris di halaman undangan.',
   MEDIA_RENTAL_WEEK: 'Video & foto besar dihitung seperti sewa penyimpanan: ukuran (MB) × lama tayang (minggu) × tarif.',

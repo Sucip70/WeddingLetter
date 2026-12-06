@@ -58,6 +58,12 @@ describe('normalizeLayout', () => {
 
 describe('effectiveSections (add-on membuka section)', () => {
   const layout = normalizeLayout(legacy);
+  it('unlocks Buku Tamu through the add-on without duplicates', () => {
+    const sections = effectiveSections(layout, { guestbook: true });
+    expect(sections.filter(s => s.id === 'buku_tamu')).toHaveLength(1);
+    expect(effectiveSections({ ...layout, sections }, { guestbook: true }).filter(s => s.id === 'buku_tamu')).toHaveLength(1);
+    expect(layout.sections.some(s => s.id === 'buku_tamu')).toBe(false);
+  });
   it('menyisipkan RSVP & amplop digital di posisi baku, dan musik jika diizinkan', () => {
     const ids = effectiveSections({ ...layout, musik: { allowed: true, presets: [] } }, { rsvp: true, envelope: true }).map((s) => s.id);
     expect(ids).toEqual(['cover', 'musik', 'mempelai', 'tanggal_lokasi', 'galeri', 'rsvp', 'amplop_digital']);

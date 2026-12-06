@@ -26,6 +26,7 @@ export interface Authoring {
   // Tata letak sampul bawaan (kosong = otomatis). Lihat coverDefault di apps/api/src/templates/layout.ts.
   coverDefault?: string;
   artwork?: ArtworkManifest;
+  designAssets?: Layout['designAssets'];
   samplePhotos?: Layout['samplePhotos'];
 }
 export interface TemplateForm {
@@ -115,6 +116,7 @@ function toPreviewLayout(l: Authoring) {
     sections: l.sections.filter((s) => s.enabled).map((s) => ({ id: s.id, title: s.title, fields: s.fields.filter((f) => f.enabled).map((f) => ({ key: f.key, label: f.label, type: f.type, required: f.required })) })),
     musik: l.musik,
     artwork: l.artwork,
+    designAssets: l.designAssets,
     samplePhotos: l.samplePhotos,
   };
 }
@@ -136,7 +138,7 @@ export function TemplateBuilder({ meta, initial, photos = {}, siblings = [] }: {
 
   const layout = form.layout;
   const setLayout = (patch: Partial<Authoring>) => setForm((f) => ({ ...f, layout: { ...f.layout, ...patch } }));
-  const setTheme = (patch: Partial<Theme>) => setLayout({ theme: { ...layout.theme, ...patch } });
+  const setTheme = (patch: Partial<Theme>) => setLayout({ theme: { ...layout.theme, ...patch }, ...(patch.motif && patch.motif !== layout.theme.motif ? { designAssets: undefined } : {}) });
   const patchSection = (id: string, patch: Partial<AuthSection>) => setLayout({ sections: layout.sections.map((s) => (s.id === id ? { ...s, ...patch } : s)) });
   const patchField = (sid: string, key: string, patch: Partial<AuthField>) =>
     setLayout({ sections: layout.sections.map((s) => (s.id === sid ? { ...s, fields: s.fields.map((f) => (f.key === key ? { ...f, ...patch } : f)) } : s)) });
@@ -263,6 +265,7 @@ export function TemplateBuilder({ meta, initial, photos = {}, siblings = [] }: {
         musik: layout.musik,
         palettes: layout.palettes,
         artwork: layout.artwork,
+        designAssets: layout.designAssets,
         coverDefault,
         samplePhotos: layout.samplePhotos,
       },
@@ -333,7 +336,7 @@ export function TemplateBuilder({ meta, initial, photos = {}, siblings = [] }: {
               <div className="space-y-3 rounded-xl border border-line p-4">
                 <Toggle checked={form.showOnHome ?? false} onChange={(showOnHome) => setForm({ ...form, showOnHome })} label="Tampilkan di Home" />
                 <p className="text-xs text-ink-soft">Tema tampil jika paket ini dipublikasikan. Cukup aktifkan pada satu paket per tema; katalog lengkap tidak terpengaruh.</p>
-                <Field label="Urutan di Home" hint="Angka lebih kecil tampil lebih dulu. Jika beberapa paket dipilih, urutan terkecil digunakan."><Input type="number" min={0} max={9999} step={1} disabled={!form.showOnHome} value={form.homeOrder ?? 0} onChange={(e) => setForm({ ...form, homeOrder: Number(e.target.value) })} /></Field>
+                <Field label="Urutan di Home" hint="Hanya paket yang dipilih tampil di Home. Jika beberapa paket dalam satu tema dipilih, pratinjau memakai paket terpilih termurah dan urutan terkecil."><Input type="number" min={0} max={9999} step={1} disabled={!form.showOnHome} value={form.homeOrder ?? 0} onChange={(e) => setForm({ ...form, homeOrder: Number(e.target.value) })} /></Field>
               </div>
               {!form.id && <Field label="Status"><Select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value as TemplateForm['status'] })}><option value="DRAFT">Draf (tidak tampil)</option><option value="PUBLISHED">Dipublikasikan</option><option value="ARCHIVED">Diarsipkan</option></Select></Field>}
               <Field label="Gambar thumbnail (opsional)" className="sm:col-span-2" hint="Kosongkan untuk memakai miniatur otomatis dari tema.">

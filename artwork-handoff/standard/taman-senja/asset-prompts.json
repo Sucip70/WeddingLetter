@@ -1,0 +1,91 @@
+{
+  "tool": "built-in imagegen",
+  "sources": {
+    "cover": "exec-d5edbb63-fde9-4164-b6fe-d20ed135429c.png",
+    "corner": "exec-7d99a4a2-7ce8-4a5c-944a-a23d610cf85a.png",
+    "paper": "exec-dee491ed-d326-4460-89fd-6f52e421ba62.png",
+    "panel": "exec-1a4baca7-044c-46e9-962b-53d0148ed5cb.png",
+    "photos": "exec-e1b9a000-60e9-445e-835a-580d01cd8acb.png"
+  },
+  "prompts": {
+    "cover": "Use case: illustration-story. Production text-free wedding stationery BACKGROUND for approved TAMAN SENJA. Portrait 440:956 ratio. Rich matte plum #552C48 outer paper. One large hand-painted irregular wavy-edged apricot #EDAC7D paper inset with lovely cotton/gouache texture. Lower 24% of the inset is warm ivory #FFF3DD irregular recipient area. Refined opaque gouache orange branches with 2 ripe oranges, white cosmos and wine-red poppies flow along extreme upper LEFT outer edge and lower RIGHT outside edge, muted olive leaves. Wedding stationery not food poster. Central 72% width from y20% to88% must remain completely unillustrated quiet paper for live names,date,guest and CTA. Flowers never enter that corridor. Rich visible painterly brushwork, flat matte not watercolor. No typography, letters, numbers, people, photographs, gold, butterflies, arches or palace frames. Full canvas paper, no checkerboard, no UI.",
+    "corner": "Use case: illustration-story. One refined hand-painted opaque GOUACHE citrus/cosmos branch on TRUE TRANSPARENT background for TAMAN SENJA wedding stationery. Landscape 3:2. Branch enters from lower right and extends along bottom and right edge; 2 small ripe oranges, 2 wine red poppies, 2 ivory cosmos, muted olive leaves. Rich brushwork with visible matte paint and paper-like strokes on objects only. Colors plum #552C48, orange #C96745, apricot #EDAC7D, ivory #FFF3DD, olive #68704D. Upper left 55% fully empty transparent. Elegant contemporary commissioned wedding stationery, not vector clipart, no borders/text/people/shadows/scene.",
+    "paper": "Use case: stylized-concept. Text-free reusable warm ivory #FFF3DD matte cotton stationery paper, portrait 2:3, very fine subtle visible handmade fibers and gentle warm irregular pigment with low contrast, evenly lit flat frontal scan. Absolutely empty, no motifs, flowers, edges, text, photos, gradient scenery or objects. Designed for highly legible wedding invitation content.",
+    "panel": "Use case: stylized-concept. Text-free reusable irregular deckle-edged warm ivory #FFF3DD cotton paper panel on TRUE transparent background, portrait 2:3, paper covers central 94% width and96%height, soft uneven torn natural edges, quiet completely empty center, subtle fine cotton texture, evenly lit matte, very minimal edge depth, no shadow outside paper, no ornaments, no letters, no photos. Wedding stationery production layer.",
+    "photos": "Use case: photorealistic-natural. Create a clean PHOTO CONTACT SHEET, 2 columns by3rows of equally sized square photographs, edge-to-edge NO gutters, NO frames or text. SAME fictional adult Indonesian couple throughout: man taupe tailored suit open collar ivory shirt, woman pale warm blush hijab and ivory modest embellished wedding dress, wine-red and ivory garden bouquet. Natural joyful late-afternoon citrus garden prewedding editorial photography, believable hands and proportions, lush dark olive blurred foliage and orange/ivory blooms, warm natural light. Top-left couple walking close laughing full body to knees with ample headroom upper20%; top-right groom solo chest-up; middle-left bride solo chest-up; middle-right couple seated laughing wide knees-up; bottom-left couple walking wide garden path; bottom-right couple seated close smiling warmly shoulders touching, waist-up ampleheadroom. All faces stay in central area of each square, never clipped. Photos only, no invitation graphics, no titles, no collage overlaps. Portrait whole canvas 2:3."
+  },
+  "assets": [
+    {
+      "name": "cover",
+      "format": "webp",
+      "mediaType": "image/webp",
+      "width": 1200,
+      "height": 2612,
+      "space": "srgb",
+      "channels": 3,
+      "depth": "uchar",
+      "isProgressive": false,
+      "isPalette": false,
+      "hasProfile": false,
+      "hasAlpha": false,
+      "autoOrient": {
+        "width": 1200,
+        "height": 2612
+      }
+    },
+    {
+      "name": "corner",
+      "format": "webp",
+      "mediaType": "image/webp",
+      "width": 1200,
+      "height": 800,
+      "space": "srgb",
+      "channels": 4,
+      "depth": "uchar",
+      "isProgressive": false,
+      "isPalette": false,
+      "hasProfile": false,
+      "hasAlpha": true,
+      "autoOrient": {
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "name": "paper",
+      "format": "webp",
+      "mediaType": "image/webp",
+      "width": 1200,
+      "height": 1800,
+      "space": "srgb",
+      "channels": 3,
+      "depth": "uchar",
+      "isProgressive": false,
+      "isPalette": false,
+      "hasProfile": false,
+      "hasAlpha": false,
+      "autoOrient": {
+        "width": 1200,
+        "height": 1800
+      }
+    },
+    {
+      "name": "panel",
+      "format": "webp",
+      "mediaType": "image/webp",
+      "width": 1200,
+      "height": 1800,
+      "space": "srgb",
+      "channels": 4,
+      "depth": "uchar",
+      "isProgressive": false,
+      "isPalette": false,
+      "hasProfile": false,
+      "hasAlpha": true,
+      "autoOrient": {
+        "width": 1200,
+        "height": 1800
+      }
+    }
+  ]
+}

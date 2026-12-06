@@ -1,0 +1,34 @@
+{
+  "tool": "built-in imagegen",
+  "sources": {
+    "hands": "exec-385eea36-5b9b-45e9-845f-dfdbf77a8063.png",
+    "sprig": "exec-67633918-8bd5-417b-9318-673ef6e48228.png",
+    "photos": "exec-9b8c28c9-7bfc-4d13-bf57-c37d38424fca.png"
+  },
+  "prompts": {
+    "hands": "Use case: illustration-story. One elegant FLAT PEN LINE DRAWING on a PURE WHITE #FFFFFF background, landscape 3:2. Two adult hands gently holding each other in a natural tender gesture, entering diagonally from lower-left and upper-right. Correct natural anatomy. Draw only the external hand contours and a few finger lines, using solid opaque warm cocoa-brown #674737 ink, clear crisp confident 3-4px pen strokes at 1536px width. The hands interiors are unfilled WHITE exactly like the white paper surrounding them. ZERO fills, ZERO shadows, ZERO haze, ZERO gradients, ZERO soft brushwork, ZERO watercolor, ZERO lighting or vignette. NOT photorealistic hands, not skin tone, no atmosphere. Think of a clean spare pen illustration printed on clean white paper for premium wedding stationery, centered with generous white margins. No text, faces, other objects, background texture, logos or border.",
+    "sprig": "Use case: illustration-story. Asset type: one delicate original botanical edge ornament for cream-and-brown wedding stationery, TRUE transparent background, tall portrait 1:2 composition. A single graceful gently curved cosmos stem with TWO small open flowers, one little bud and a few very fine airy leaf contours. Fine warm cocoa-brown ink #674737, slender confident hand-etched lines, lots of open negative space, fully transparent petals and surrounding space rather than a solid colored silhouette. Tiny irregular line variation, no photorealism, no watercolor, no shading or gray smudges, no background, no large dense bouquet or extra floral objects, no words, letters, logos or border. Grows gently upward, discreet lower corner decoration, not a full-page frame.",
+    "photos": "Use case: photorealistic-natural. Six separate natural editorial prewedding photographs in a clean 2-column by 3-row contact sheet with equal square cells, no gutters, no frames or typography. SAME fictional adult Indonesian couple in all six cells: man short neatly styled dark hair in a light beige suit and ivory open-collar shirt; woman ivory hijab and understated ivory long-sleeve dress. Sunlit cream artist's studio with soft linen curtains, a simple dark wooden chair, plaster floor and no paintings or identifiable place. Muted warm neutral photography with natural skin texture and very subtle fine grain, elegant quiet intimacy, no extravagant scenery or drawn flowers. Top-left couple standing close, smiling softly at each other, knees-up with generous headroom and both faces inside central 60%; top-right groom solo waist-up; middle-left bride solo waist-up; middle-right couple seated side by side, relaxed candid smiles; bottom-left close-up of their naturally joined hands and modest sleeves with wedding rings, no objects; bottom-right couple standing shoulders touching with gentle happy expressions, waist-up with generous headroom and centered faces for wide crops. No illustration, text, logos, fake documents, venue branding or watermark. Whole atlas portrait 2:3."
+  },
+  "exports": {
+    "hands": {
+      "width": 1200,
+      "format": "webp",
+      "alpha": false,
+      "note": "Opaque white plate; CSS multiply blends the white into ivory. Two foggy transparent attempts were rejected."
+    },
+    "sprig": {
+      "height": 1400,
+      "format": "webp",
+      "alpha": true,
+      "note": "Trimmed transparent margins."
+    },
+    "photos": {
+      "width": 900,
+      "height": 900,
+      "format": "webp",
+      "alpha": false,
+      "note": "Six contact-sheet cells cropped/upscaled; not native 900px photographs."
+    }
+  }
+}

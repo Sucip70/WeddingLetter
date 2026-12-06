@@ -15,16 +15,24 @@ import { parseCatalogTemplate, resolveCatalog } from '../src/admin/catalog.js';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { ARTWORK_SLOTS, artworkSourceSchema } from '../src/templates/artwork.js';
-import { assertPublisherApi, assertPublisherBucket, publisherTarget, PUBLISHER_TARGETS } from '../src/admin/publisher-target.js';
+import { designAssetsSchema } from '../src/templates/design-assets.js';
+import { applyPublisherEnv, assertPublisherApi, assertPublisherBucket, assertPublisherSourceSeparation, publisherEnvPath, publisherTarget, PUBLISHER_TARGETS } from '../src/admin/publisher-target.js';
+import { createDesignAssetPacket } from '../src/admin/design-asset-packet.js';
+import { catalogDependencyPacket, staticDesignRelease } from '../src/admin/static-design-release.js';
+import { PACKAGE_PRICES } from '../src/templates/package-policy.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const publicDir = path.join(root, 'apps/web/public');
+const sourceAssetsDir = path.join(root, 'apps/web/src/components/invitation/assets');
 const args = process.argv.slice(2);
 const command = args[0];
 const option = (name: string, fallback = '') => args[args.indexOf(name) + 1] && args.includes(name) ? args[args.indexOf(name) + 1]! : fallback;
-const output = path.resolve(option('--file', path.join(root, 'output/catalog.json')));
+const output = path.resolve(option('--file', path.join(root, command === 'assets' ? 'output/template-asset-migration/assets-only.json' : command === 'release' ? 'output/template-asset-migration/static-design-release.json' : command === 'commercial-release' ? 'output/template-asset-migration/package-release.json' : 'output/catalog.json')));
 const apply = args.includes('--apply');
-config({ path: path.resolve(root, option('--env-file', '.env.publisher')), quiet: true });
+const publisherEnvFile = publisherEnvPath(args, root);
+const loadedPublisherEnv = config({ path: publisherEnvFile, quiet: true, processEnv: {} });
+if (loadedPublisherEnv.error && args.includes('--publisher-env')) throw new Error(`Cannot load publisher env file: ${publisherEnvFile}`);
+applyPublisherEnv(loadedPublisherEnv.parsed ?? {});
 const targetName = publisherTarget(option('--target', 'staging'), apply, option('--confirm-production'));
 const assetSchema = z.object({ key: catalogKey, file: z.string().optional(), sourceKey: catalogKey.optional(), sizeBytes: z.number().int().positive(), contentType: z.string(), sha256: z.string().regex(/^[a-f0-9]{64}$/) }).refine((a) => !!a.file !== !!a.sourceKey, 'Each asset needs exactly one source');
 const packageSchema = z.object({ schemaVersion: z.literal(1), assets: z.array(assetSchema), entries: z.array(catalogEntrySchema), localFiles: z.array(z.object({ file: z.string(), sha256: z.string() })).default([]) });
@@ -37,6 +45,19 @@ async function exportCatalog() {
   const storage = new StorageService();
   const assets = new Map<string, Asset>();
   const localUrls = new Map<string, string>();
+  const designRegistry = z.object({ schemaVersion: z.literal(1), designs: z.record(z.string(), designAssetsSchema) })
+    .parse(JSON.parse(await readFile(path.join(publicDir, 'themes/static-design-assets.json'), 'utf8')));
+  const registeredSources = new Map(Object.values(designRegistry.designs).flatMap(manifest => Object.values(manifest.assets).map(source => [source.storageKey, source] as const)));
+  async function sourceFileAsset(url: string, key: string) {
+    const source = registeredSources.get(key);
+    if (!source || source.url !== url) throw new Error(`Unregistered source asset: ${url}`);
+    const filename = path.resolve(sourceAssetsDir, url.slice('source-asset://'.length));
+    if (!filename.startsWith(`${sourceAssetsDir}${path.sep}`)) throw new Error('Source asset escapes asset directory');
+    const body = await readFile(filename);
+    if (hash(body) !== source.sha256 || body.length !== source.sizeBytes) throw new Error(`Source asset changed: ${url}. Regenerate design manifests first.`);
+    assets.set(source.storageKey, { key: source.storageKey, file: path.relative(root, filename).replaceAll('\\', '/'), sizeBytes: body.length, contentType: source.contentType, sha256: source.sha256 });
+    return source.storageKey;
+  }
   async function localAsset(url: string) {
     if (localUrls.has(url)) return localUrls.get(url)!;
     const filename = path.resolve(publicDir, `.${url}`);
@@ -62,6 +83,7 @@ async function exportCatalog() {
   }
   async function portable(value: unknown): Promise<unknown> {
     if (typeof value === 'string') {
+      if (value.startsWith('source-asset://')) throw new Error('Source asset reference must include registered metadata');
       if (/^\/(themes|samples|audio)\//.test(value)) return `storage://${await localAsset(value)}`;
       const base = process.env.R2_PUBLIC_URL?.replace(/\/$/, '');
       if (base && value.startsWith(`${base}/`)) return `storage://${await sourceAsset(decodeURIComponent(value.slice(base.length + 1)))}`;
@@ -73,8 +95,11 @@ async function exportCatalog() {
     if (value && typeof value === 'object') {
       const original = value as Record<string, unknown>;
       const result: Record<string, unknown> = {};
-      for (const [key, item] of Object.entries(original)) result[key] = await portable(item);
-      if (typeof original.storageKey === 'string' && typeof original.url === 'string' && !original.url.startsWith('/')) {
+      for (const [key, item] of Object.entries(original)) {
+        result[key] = key === 'url' && typeof item === 'string' && item.startsWith('source-asset://')
+          ? `storage://${await sourceFileAsset(item, String(original.storageKey))}` : await portable(item);
+      }
+      if (typeof original.storageKey === 'string' && typeof original.url === 'string' && /^https?:\/\//.test(original.url)) {
         result.url = `storage://${await sourceAsset(original.storageKey)}`;
       }
       // Every artwork source is paired with its portable object key and actual metadata.
@@ -118,6 +143,7 @@ async function exportCatalog() {
       const { id, name, category, tier, price, includedWeeks, status, thumbnailUrl, showOnHome, homeOrder } = row;
       const layout = structuredClone(row.layoutSchema) as Record<string, any>;
       const designId = layout.artwork?.designId ?? layout.theme?.motif ?? layout.theme?.preset;
+      if (designRegistry.designs[designId]) layout.designAssets = structuredClone(designRegistry.designs[designId]);
       if (!layout.artwork && revisions.designs[designId]) layout.artwork = { schemaVersion: 1, designId, artworkVersion: 1, assets: {}, fallback: {} };
       const artwork = layout.artwork;
       if (artwork) {
@@ -179,11 +205,13 @@ async function exportCatalog() {
   } finally { await prisma.$disconnect(); }
 }
 
-function targetStorage() {
+function targetStorage(packet: z.infer<typeof packageSchema>) {
   const required = ['TARGET_R2_ACCOUNT_ID', 'TARGET_R2_ACCESS_KEY_ID', 'TARGET_R2_SECRET_ACCESS_KEY', 'TARGET_R2_PUBLIC_URL'] as const;
   for (const key of required) if (!process.env[key]) throw new Error(`Missing ${key}`);
   assertPublisherBucket(process.env.TARGET_R2_BUCKET_NAME, process.env.TARGET_R2_PUBLIC_URL!, targetName);
-  if (process.env.R2_BUCKET_NAME === process.env.TARGET_R2_BUCKET_NAME && process.env.R2_ACCOUNT_ID === process.env.TARGET_R2_ACCOUNT_ID) throw new Error('Source and target buckets must differ');
+  assertPublisherSourceSeparation(targetName,
+    process.env.R2_BUCKET_NAME === process.env.TARGET_R2_BUCKET_NAME && process.env.R2_ACCOUNT_ID === process.env.TARGET_R2_ACCOUNT_ID,
+    packet.entries.length === 0 && packet.assets.every(asset => !!asset.file && !asset.sourceKey));
   return new R2Driver(process.env.TARGET_R2_ACCOUNT_ID!, process.env.TARGET_R2_ACCESS_KEY_ID!, process.env.TARGET_R2_SECRET_ACCESS_KEY!, process.env.TARGET_R2_BUCKET_NAME!, process.env.TARGET_R2_PUBLIC_URL!);
 }
 
@@ -193,7 +221,7 @@ async function sync(packet: z.infer<typeof packageSchema>, verifyOnly = false) {
     console.log(`Planned ${packet.assets.length} objects to ${PUBLISHER_TARGETS[targetName].bucket}`);
     return;
   }
-  const target = targetStorage();
+  const target = targetStorage(packet);
   const source = new StorageService();
   for (const asset of packet.assets) {
     const existing = await target.get(asset.key);
@@ -205,7 +233,8 @@ async function sync(packet: z.infer<typeof packageSchema>, verifyOnly = false) {
     let body: Buffer | null;
     if (asset.file) {
       const filename = path.resolve(root, asset.file);
-      if (!filename.startsWith(`${publicDir}${path.sep}`)) throw new Error('Asset file must be inside public');
+      const approvedSourceAsset = filename.startsWith(`${sourceAssetsDir}${path.sep}`) && /\.(webp|png|avif)$/.test(filename);
+      if (!filename.startsWith(`${publicDir}${path.sep}`) && !approvedSourceAsset) throw new Error('Asset file must be inside public or the source image directory');
       body = await readFile(filename);
     } else body = await source.read(asset.sourceKey!);
     if (!body || body.length !== asset.sizeBytes || hash(body) !== asset.sha256) throw new Error(`Source changed, export again: ${asset.key}`);
@@ -220,7 +249,7 @@ async function sync(packet: z.infer<typeof packageSchema>, verifyOnly = false) {
 async function publish(packet: z.infer<typeof packageSchema>, verifyOnly = false) {
   const base = option('--api', PUBLISHER_TARGETS[targetName].api).replace(/\/$/, '');
   assertPublisherApi(base, targetName);
-  if (apply && !process.env.PUBLISHER_TOKEN) throw new Error('Set PUBLISHER_TOKEN to an admin bearer token');
+  if (apply && packet.entries.length && !process.env.PUBLISHER_TOKEN) throw new Error('Set PUBLISHER_TOKEN to an admin bearer token');
   // Shared media first, so templates never reference absent music IDs.
   const entries = [...packet.entries].sort((a, b) => Number(a.kind === 'template') - Number(b.kind === 'template'));
   for (const entry of entries) {
@@ -233,6 +262,40 @@ async function publish(packet: z.infer<typeof packageSchema>, verifyOnly = false
 }
 
 async function main() {
+  if (command === 'commercial-release') {
+    const input = path.resolve(option('--from', path.join(root, 'output/catalog.json')));
+    if (input === output) throw new Error('Release output must not overwrite its source packet');
+    const packet = packageSchema.parse(JSON.parse(await readFile(input, 'utf8')));
+    const templates = packet.entries.filter(entry => entry.kind === 'template' && entry.data.status === 'PUBLISHED' && (entry.data.tier === 'STANDARD' || entry.data.tier === 'PREMIUM'));
+    if (!templates.length) throw new Error('No published Standard/Premium offerings in source packet');
+    for (const entry of templates) {
+      const tier = entry.data.tier as 'STANDARD' | 'PREMIUM';
+      if (entry.data.price !== PACKAGE_PRICES[tier]) throw new Error(`Update local package prices before export: ${entry.id}`);
+    }
+    const release = packageSchema.parse(catalogDependencyPacket(packet, templates));
+    await mkdir(path.dirname(output), { recursive: true });
+    await writeFile(output, JSON.stringify(release, null, 2));
+    console.log(`Prepared ${templates.length} Standard/Premium templates, ${release.assets.length} objects: ${output}`);
+    return;
+  }
+  if (command === 'release') {
+    const input = path.resolve(option('--from', path.join(root, 'output/catalog.json')));
+    if (input === output) throw new Error('Release output must not overwrite its source packet');
+    const packet = packageSchema.parse(JSON.parse(await readFile(input, 'utf8')));
+    const registry = z.object({ designs: z.record(z.string(), designAssetsSchema) }).parse(JSON.parse(await readFile(path.join(publicDir, 'themes/static-design-assets.json'), 'utf8')));
+    const release = packageSchema.parse(staticDesignRelease(packet, Object.keys(registry.designs)));
+    await mkdir(path.dirname(output), { recursive: true });
+    await writeFile(output, JSON.stringify(release, null, 2));
+    console.log(`Prepared ${release.entries.filter(entry => entry.kind === 'template').length} templates, ${release.entries.length} entries, ${release.assets.length} objects: ${output}`);
+    return;
+  }
+  if (command === 'assets') {
+    const packet = packageSchema.parse(await createDesignAssetPacket(root));
+    await mkdir(path.dirname(output), { recursive: true });
+    await writeFile(output, JSON.stringify(packet, null, 2));
+    console.log(`Prepared ${packet.assets.length} local asset objects, 0 catalog entries: ${output}`);
+    return;
+  }
   if (command === 'export') return exportCatalog();
   const packet = packageSchema.parse(JSON.parse(await readFile(output, 'utf8')));
   const inventoryKeys = new Set(packet.assets.map((a) => a.key));
@@ -252,7 +315,8 @@ async function main() {
   if (command === 'verify') {
     if (!apply) throw new Error('Use --apply to perform read-only remote verification');
     await sync(packet, true);
-    return publish(packet, true);
+    if (packet.entries.length) return publish(packet, true);
+    return;
   }
   if (command === 'retire-local') {
     if (!packet.localFiles.length) throw new Error('Export again to include the complete local file inventory');
@@ -271,6 +335,6 @@ async function main() {
     console.log('Media files untracked. Local copies retained. Review and commit the staged removals.');
     return;
   }
-  throw new Error('Usage: catalog.ts export|check|sync|publish|verify [--file path] [--env-file path] [--target staging|production] [--apply] [--confirm-production weddingletter.id] [--api URL]');
+  throw new Error('Usage: catalog.ts assets|export|release|commercial-release|check|sync|publish|verify [--from source-packet] [--file path] [--publisher-env path] [--target development|staging|production] [--apply] [--confirm-production weddingletter.id] [--api URL]');
 }
 main().catch((error: unknown) => { console.error(error instanceof Error ? error.message : error); process.exitCode = 1; });

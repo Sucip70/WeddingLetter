@@ -1,0 +1,25 @@
+{
+  "tool": "built-in imagegen",
+  "sources": {
+    "photos": "exec-42daf11d-322a-4f04-8dfb-4097be9824d3.png",
+    "paper": "exec-5a69e24a-3dd9-45f2-8207-0331a0596b13.png"
+  },
+  "prompts": {
+    "paper": "Use case: product-mockup. Asset type: seamless-like full-bleed flat bookcloth paper texture for an elegant contemporary wedding travel stationery UI. Portrait 2:3 composition. Uniform deep midnight forest-teal #173e40 dyed linen bookcloth with very fine subtle woven grain and sparse natural paper fibers, perfectly flat front-on, even studio lighting. Muted luxurious tactile surface, not glossy leather. No physical book object, no borders, no vignette, no folds or shadows, no gold marks, no emblem, no letters or symbols, no graphic composition, no people or photos. Keep tonal contrast extremely restrained so ivory live text remains easy to read anywhere. The output is only the material surface, not a mockup of an invitation.",
+    "photos": "Use case: photorealistic-natural. Six distinct prewedding photos in a clean 2-column by 3-row contact sheet of equal square cells, no gutters, no frames, no typography. SAME fictional adult Indonesian couple in all six photos: man short neat dark hair, light taupe relaxed suit, ivory shirt; woman ivory long-sleeve dress and ivory hijab. Contemporary understated travel journal editorial shoot at a quiet elegant old train-station platform and cream window-lit waiting room, muted warm natural colors, subtle film grain. No specific named destination, recognizable landmarks, transport logos or uniformed officials, no actual tickets or identity documents. Top-left: couple walking side by side holding hands, knees-up crop with generous headroom, small vintage brown suitcase to one side. Top-right: groom alone waist-up by a cream window. Middle-left: bride alone waist-up near window. Middle-right: couple seated next to each other on a wooden bench, smiling warmly at each other, waist-up. Bottom-left: close detail of their joined hands on a small leather suitcase handle, sleeves and rings visible. Bottom-right: couple standing close in soft afternoon light, both faces smiling naturally with generous headroom, shoulders-up. Respectful modest romantic wedding mood, candid and unforced. No illustrations, no watermarks, no type. Whole atlas portrait 2:3."
+  },
+  "exports": {
+    "cloth": {
+      "width": 1200,
+      "format": "webp",
+      "alpha": false
+    },
+    "photos": {
+      "width": 900,
+      "height": 900,
+      "format": "webp",
+      "alpha": false,
+      "note": "Cropped/upscaled from six-cell generated atlas."
+    }
+  }
+}

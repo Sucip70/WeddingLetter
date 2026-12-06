@@ -1,0 +1,95 @@
+{
+  "tool": "built-in imagegen",
+  "sources": {
+    "heart": "exec-83277cb7-932e-4245-8fc9-8857b3265c8c.png",
+    "table": "exec-53a2726e-15aa-48b7-95b7-62811d4bdf60.png",
+    "lamp": "exec-16e44480-11cb-4411-b0a8-48160ad15a33.png",
+    "divider": "exec-2e7e434f-dd15-403c-a928-6d6987e015d3.png",
+    "photos": "exec-31729058-b5c1-4d0b-8d28-9b82eda4b722.png"
+  },
+  "heartCorrection": {
+    "reference": "exec-77c13ccd-36f3-40d6-9198-23447b46f2cd.png",
+    "prompt": "Edit ONLY this black ink doodle heart place-card illustration. Preserve the exact heart outline, its small hands and sleeves, size, layout, hand drawn line quality. REMOVE EVERY grey smudge/shadow/pigment inside the heart. Fill the heart interior SOLID PURE WHITE #FFFFFF completely uniformly. No grey shading, no texture, no gradients, no shadows, no text or symbols inside the heart. The whole heart interior must be completely empty opaque pure white paper for live typography. Keep outside of the heart/hands transparent alpha, crisp black ink outline and white hands/cuffs. Do not add anything. Raster transparent PNG."
+  },
+  "prompts": {
+    "heart": "Use case: illustration-story. Brand-new original production asset for MEJA KITA Indonesian wedding invitation, not a recreation of any existing illustration. A large empty hand-drawn HEART-SHAPED PAPER PLACE CARD with gently lopsided lobes, held from lower left and lower right by two small charming sketched hands. Only abstract little jacket-cuff and dress-sleeve hints below the card, no people, faces, bodies or shoes. Heart spans 90% canvas width and80%height; generous completely EMPTY central region for large LIVE couple names. Single confident wobbly black ink contour, handmade felt-tip/pen doodle on true transparent background, white opaque heart interior. Heart top notch shallow and middle field wide. Contemporary whimsical wedding dinner stationery illustration, simple charming bold silhouette, not clipart, not vector perfection, no shading, no gray fills, no flower arrangement, no text/letters/numbers/logos, no photos, no other objects. Portrait 4:5 canvas, clean edges.",
+    "table": "Use case: illustration-story. Brand-new original hand-inked illustration on TRUE transparent background for an intimate wedding dinner invitation. Wide 3:2 canvas, one small elegant table for two with draped slightly wavy linen, two opposite place settings, narrow candlestick centerpiece with 3 candles at different heights, simple empty tumblers, a little bread plate, folded napkins and two bentwood chairs. View slightly above table edge, graceful playful wobbly black pen lines and a few sparse black hatching strokes, very clean graphic BLACK-AND-WHITE doodle, no gray paint or photorealism. Warm ceremonial celebratory mood, grown-up stationery not cartoon restaurant menu. All objects lie in lower75% of canvas; open transparency above. No humans, no faces, no text/words/numbers, no alcohol bottles, no hearts or flowers covering every surface, no background scene, no border or watermark.",
+    "lamp": "Use case: illustration-story. One original charming modest hanging chandelier with three candle arms for black-and-white wedding dinner stationery, portrait 3:4 canvas, transparent background. Wobbly confident black pen drawing with spare loops, long thin suspension cord at top, a little knotted ribbon at the neck, gently curved arms and three small candle flames. Elegant naive ink doodle, ceremonial and playful, not baroque palace complexity or industrial lamp. Clean plain lineart, generous empty transparent surroundings, no type/text/numbers, no people, no stars, no dense flowers, no photo/gray shading, not pixel art.",
+    "divider": "Use case: illustration-story. A single small original hand-drawn black ink ribbon bow connected to two short gently wobbly horizontal pen strokes, on TRUE transparent background. Landscape 3:1. Thin handmade linework, small looped bow centered, quiet refined modern wedding dinner stationery divider. Spare, slightly imperfect, no hearts, no letters/text/numbers/logos, no gray shadow, no textured background. All geometry centered with ample transparency around.",
+    "photos": "Use case: photorealistic-natural. Six separate photographs in a clean 2-column by3-row atlas of equally sized square cells, no gutters, no frames, no typography, no graphic doodles. SAME fictional adult Indonesian couple throughout: man black tailored dinner suit white shirt no tie, woman ivory modest wedding dress and ivory hijab, natural happy faces. Elegant intimate cafe/dinner prewedding shoot with light plaster walls, dark bentwood chairs, linen table and soft window light, tasteful black-and-white photography, candid editorial not restaurant advertising. Top-left couple seated next to each other laughing waist-up with 20% headroom; top-right man solo waist-up; middle-left woman solo waist-up; middle-right couple at table sharing a smile, landscape-friendly framed within square; bottom-left couple walking hand-in-hand full body in indoor courtyard; bottom-right couple standing close leaning together shoulders touching waist-up. Believable anatomy/hands. Every face entirely inside central image area. Portrait whole atlas2:3. No drinks branding, no text or watermarks."
+  },
+  "assets": [
+    {
+      "name": "heart",
+      "format": "webp",
+      "mediaType": "image/webp",
+      "width": 1200,
+      "height": 1499,
+      "space": "srgb",
+      "channels": 4,
+      "depth": "uchar",
+      "isProgressive": false,
+      "isPalette": false,
+      "hasProfile": false,
+      "hasAlpha": true,
+      "autoOrient": {
+        "width": 1200,
+        "height": 1499
+      }
+    },
+    {
+      "name": "table",
+      "format": "webp",
+      "mediaType": "image/webp",
+      "width": 1200,
+      "height": 800,
+      "space": "srgb",
+      "channels": 4,
+      "depth": "uchar",
+      "isProgressive": false,
+      "isPalette": false,
+      "hasProfile": false,
+      "hasAlpha": true,
+      "autoOrient": {
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "name": "lamp",
+      "format": "webp",
+      "mediaType": "image/webp",
+      "width": 1200,
+      "height": 1600,
+      "space": "srgb",
+      "channels": 4,
+      "depth": "uchar",
+      "isProgressive": false,
+      "isPalette": false,
+      "hasProfile": false,
+      "hasAlpha": true,
+      "autoOrient": {
+        "width": 1200,
+        "height": 1600
+      }
+    },
+    {
+      "name": "divider",
+      "format": "webp",
+      "mediaType": "image/webp",
+      "width": 900,
+      "height": 138,
+      "space": "srgb",
+      "channels": 4,
+      "depth": "uchar",
+      "isProgressive": false,
+      "isPalette": false,
+      "hasProfile": false,
+      "hasAlpha": true,
+      "autoOrient": {
+        "width": 900,
+        "height": 138
+      }
+    }
+  ]
+}

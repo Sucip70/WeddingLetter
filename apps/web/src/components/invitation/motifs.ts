@@ -53,12 +53,29 @@ const m = (
 ): Motif => ({ ornament, pattern, frame, countdown, cover, particles: { kind: particles[0], count: particles[1], mode: particles[2] }, radius, reveal, copy });
 
 export const MOTIFS: Record<string, Motif> = {
+  'sepucuk-cerita': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'serif', names: 'serif', body: 'source', copy: { kicker: 'Undangan Pernikahan', open: 'Buka Undangan' } },
+  'satu-frekuensi': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'serif', names: 'serif', body: 'sans', copy: { kicker: 'Undangan Pernikahan', open: 'Buka Undangan' } },
+  'simpul-bahagia': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'serif', names: 'serif', body: 'source', copy: { kicker: 'Undangan Pernikahan', open: 'Buka Undangan' } },
+  'ruang-temu': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'sans', names: 'sans', body: 'source', copy: { kicker: 'Undangan Pernikahan', open: 'Buka Undangan' } },
+  'starry-night': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'serif', names: 'serif', body: 'source', copy: { kicker: 'Undangan Pernikahan', open: 'Buka Undangan' } },
+  'coffee-books': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'serif', names: 'serif', body: 'source', copy: { kicker: 'Undangan Pernikahan', open: 'Buka Cerita Kami' } },
+  'fairytale': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'serif', names: 'script', body: 'source', copy: { kicker: 'Undangan Pernikahan', open: 'Buka Undangan' } },
+  'taman-senja': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'serif', names: 'serif', body: 'source', copy: { kicker: 'Undangan Pernikahan', open: 'Buka Undangan' } },
+  'meja-kita': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'serif', names: 'serif', body: 'source', copy: { kicker: 'Undangan Pernikahan', open: 'Buka Undangan' } },
+  'berita-bahagia': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'serif', names: 'serif', body: 'source', copy: { kicker: 'Undangan Pernikahan', open: 'Buka Undangan' } },
+  'satu-tujuan': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'serif', names: 'serif', body: 'source', copy: { kicker: 'Undangan Pernikahan', open: 'Buka Undangan' } },
+  'sisi-a-sisi-b': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'serif', names: 'serif', body: 'source', copy: { kicker: 'Undangan Pernikahan', open: 'Buka Undangan' } },
+  'sketsa-janji': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'serif', names: 'serif', body: 'source', copy: { kicker: 'Undangan Pernikahan', open: 'Buka Undangan' } },
+  'renda-hening': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'serif', names: 'serif', body: 'source', copy: { kicker: 'Undangan Pernikahan', open: 'Buka Undangan' } },
+  'pita-merah': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'serif', names: 'serif', body: 'source', copy: { kicker: 'Undangan Pernikahan', open: 'Buka Undangan' } },
+  'satin-serenade': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'serif', names: 'serif', body: 'source', copy: { kicker: 'Undangan Pernikahan', open: 'Buka Undangan' } },
   // Klasik
   rustic: { ...m('twig', 'none', 'polaroid', 'ticket', 'none', ['leaf', 10, 'fall'], 'mid'), skin: 'kraft', heading: 'display' },
   // Floral Romantis: karangan mawar & peony merah muda di sudut/pemisah (ornamen 'romantic'), sudut dibuat besar seperti Buket.
   floral: { ...m('romantic', 'leaves', 'oval', 'soft', 'none', ['petal', 14, 'fall']), cornerSize: { top: 'w-36 [@media(max-height:700px)]:w-28', bottom: 'w-28 [@media(max-height:700px)]:w-24' } },
   // Taman Botani: kertas gading berbintik, bingkai berukir bersudut filigran, ranting daun teh & bunga liar hijau (skin 'garden').
   garden: { ...m('botani', 'none', 'garden', 'outline', 'none', ['leaf', 12, 'fall']), skin: 'garden', heading: 'display', names: 'display', cornerSize: { top: 'w-40 [@media(max-height:700px)]:w-28', bottom: 'w-36 [@media(max-height:700px)]:w-24' } },
+  'catatan-kita': { ...m('botani', 'none', 'square', 'outline', 'none', ['leaf', 0, 'fall'], 'sharp'), heading: 'libre', names: 'libre', body: 'source', copy: { kicker: 'sebuah cerita tentang kita', open: 'Buka Undangan' } },
   elegant: { ...m('deco', 'diamond', 'deco', 'luxe', 'halo', ['dust', 22, 'rise'], 'mid', 'blur'), skin: 'gilded', heading: 'cinzel', names: 'script' },
 
   // Buket Pengantin: putih bersih dihiasi bunga warna-warni (mawar, peony, aster, anemon, kosmos)

@@ -1,0 +1,34 @@
+{
+  "name": "Fairytale",
+  "status": "new-template-visual-concept-only",
+  "tier": "STANDARD",
+  "proposedPrice": 75000,
+  "visualRevision": "concept-v1",
+  "direction": "Luminous watercolor/gouache storybook garden journey with full-bleed replaceable photography, paper-wash transitions, large calligraphic couple names, readable Roman headings and sans body.",
+  "palette": [
+    "#B9A9C8",
+    "#51634F",
+    "#EEDDD9",
+    "#F5EBCF",
+    "#49354F"
+  ],
+  "layoutChanges": [
+    "Cover begins with dominant full-bleed photo dissolving into stationery; names below faces",
+    "Couple portraits share an equal side-by-side band, not alternating rows",
+    "Story timeline follows a quiet illustrated path",
+    "Events use a horizontal date treatment and two individual paper notes, not a giant day-number card",
+    "Gallery and RSVP compose the fourth screen; closing is a separate final screen"
+  ],
+  "rules": [
+    "No permanently illustrated couple; user photos replaceable",
+    "No arch/window-shaped photo frames",
+    "No decoration behind live text, guest, CTA or RSVP fields",
+    "Any tiny fantasy tower or garden bridge is clearly decorative, not a real event venue",
+    "Watercolor artwork must be reusable text-free raster layers in production",
+    "Vertical scroll, no bottom nav or Premium gate",
+    "Only visual preview; no app changes or production asset generation before approval"
+  ],
+  "imagegen": {
+    "mode": "built-in"
+  }
+}

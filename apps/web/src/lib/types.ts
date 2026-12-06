@@ -107,6 +107,12 @@ export interface MusicPreset {
   credit?: string;
 }
 
+export interface DesignAssets {
+  schemaVersion: 1;
+  designId: string;
+  assets: Record<string, { url: string; storageKey: string; contentType: 'image/webp' | 'image/png' | 'image/avif'; width: number; height: number; sizeBytes: number; sha256: string }>;
+}
+
 export interface Layout {
   theme: Theme;
   sections: SectionDef[];
@@ -119,6 +125,7 @@ export interface Layout {
   // Tata letak sampul bawaan pilihan admin (kosong = otomatis: khusus tema / Foto berbingkai).
   coverDefault?: string;
   artwork?: ArtworkManifest;
+  designAssets?: DesignAssets;
   // Foto contoh khusus template; slot kosong jatuh ke foto demo global.
   samplePhotos?: TemplateSamplePhotos;
 }
@@ -156,6 +163,7 @@ export interface AddOn {
 export type InvitationData = Record<string, Record<string, string | string[]>>;
 
 export interface InvitationFeatures {
+  guestbook?: boolean;
   rsvp?: boolean;
   envelope?: boolean;
   english?: boolean;
@@ -173,7 +181,7 @@ export interface InvitationViewData {
   slug: string;
   status?: string;
   templateName?: string;
-  layout: { theme: Theme; sections: SectionDef[]; musik: { presets: MusicPreset[] }; coverLayouts?: string[]; artwork?: ArtworkManifest };
+  layout: { theme: Theme; sections: SectionDef[]; musik: { presets: MusicPreset[] }; coverLayouts?: string[]; artwork?: ArtworkManifest; designAssets?: DesignAssets };
   features: InvitationFeatures;
   data: InvitationData;
   media: Record<string, MediaRef>;
@@ -231,6 +239,8 @@ export interface OrderSummary {
 }
 
 export interface OrderDetail extends OrderSummary {
+  agreement?: { acceptedAt: string; version: string; policy: import('./legal').LegalPolicy } | null;
+  draftExpiresAt?: string | null;
   coupon: string | null;
   lines: QuoteLine[];
   media: { id: string; type: string; status: string; sizeBytes: number }[];
@@ -285,7 +295,7 @@ export interface InvitationDetail {
   pausedAt: string | null;
   remainingDays: number | null;
   viewCount: number;
-  order: { id: string; status: OrderStatus; paidAt: string | null; activeWeeks: number; totalAmount: number };
+  order: { id: string; status: OrderStatus; paidAt: string | null; activeWeeks: number; totalAmount: number; draftExpiresAt?: string | null };
   refundEligible: boolean;
   media: InvitationMedia[];
 }
